@@ -1,0 +1,70 @@
+# Explicação da classe `GlobalExceptionHandler`
+
+**Caminho:** `src/main/java/com/senai/bebidas/exception/GlobalExceptionHandler.java`  
+**Pacote:** `com.senai.bebidas.exception`  
+**Tipo:** Tratador global de exceções — converte exceções da aplicação em respostas HTTP padronizadas  
+**Camada:** Exceção / Controller Advice
+
+## Resumo para quem não sabe nada de código
+
+Este é o "tratador central de erros" da API. Sempre que algo dá errado em qualquer controlador ou serviço (campo obrigatório faltando, dados com formato errado, recurso não encontrado, regra de negócio violada, erro de integridade do banco, ou qualquer erro inesperado), esta classe captura a exceção e devolve uma resposta HTTP padronizada no formato do contrato: `{ "status": ..., "mensagem": "...", "timestamp": "..." }`. Isso evita que stack traces ou detalhes internos vazem para o cliente (segurança) e deixa a API previsível para o front-end.
+
+---
+
+## Explicação linha por linha (sem imports)
+
+**Linha 18:** `@RestControllerAdvice`  
+Marca esta classe como um tratador de exceções global para todos os controllers REST. Os métodos anotados com `@ExceptionHandler` são chamados automaticamente quando a respectiva exceção é lançada em qualquer controller.
+
+**Linha 21-33:** `@ExceptionHandler(MethodArgumentNotValidException.class)`  
+Trata erros de validação dos DTOs de entrada (quando `@Valid` falha, ex: nome obrigatório faltando, senha muito curta):
+- Extrai todas as mensagens de erro de campos do resultado de validação.
+- Junta as mensagens distintas em uma única string separada por "; ".
+- Se não houver mensagem legível, usa "Erro de validação de entrada".
+- Devolve HTTP 400 Bad Request.
+
+**Linha 35-38:** `@ExceptionHandler(ValidationException.class)`  
+Trata exceções de validação de entrada customizadas (ex: parâmetro `ativo` inválido, data de início posterior à data de fim). Devolve HTTP 400 com a mensagem da exceção.
+
+**Linha 40-43:** `@ExceptionHandler(HttpMessageNotReadableException.class)`  
+Trata quando o corpo da requisição não pode ser lido (ex: JSON malformado, campo com formato incorreto). Devolve HTTP 400 com mensagem genérica.
+
+**Linha 45-48:** `@ExceptionHandler(MethodArgumentTypeMismatchException.class)`  
+Trata quando um parâmetro da URL ou query string tem tipo errado (ex: enviou texto onde deveria ser número). Devolve HTTP 400 com "Parâmetro inválido: <nome>".
+
+**Linha 50-53:** `@ExceptionHandler(MissingServletRequestParameterException.class)`  
+Trata quando um parâmetro obrigatório da query string está faltando. Devolve HTTP 400 com "O parâmetro <nome> é obrigatório".
+
+**Linha 55-58:** `@ExceptionHandler(EntityNotFoundException.class)`  
+Trata quando um recurso não é encontrado no banco (ex: insumo, fornecedor, setor, usuário, movimentação inexistente). Devolve HTTP 404 Not Found com a mensagem da exceção.
+
+**Linha 60-63:** `@ExceptionHandler(BusinessException.class)`  
+Trata violações de regra de negócio (ex: estoque insuficiente, CNPJ duplicado, insumo inativo). Devolve HTTP 409 Conflict com a mensagem da exceção.
+
+**Linha 65-68:** `@ExceptionHandler(DataIntegrityViolationException.class)`  
+Trata violações de integridade do banco de dados (ex: violação de chave única, chave estrangeira). Devolve HTTP 409 Conflict com mensagem genérica "Operação viola uma restrição de integridade dos dados".
+
+**Linha 70-73:** `@ExceptionHandler(Exception.class)`  
+Trata qualquer exceção inesperada que não foi capturada pelos handlers acima (erro genérico). Devolve HTTP 500 Internal Server Error com mensagem "Erro interno do servidor". **Não exibe stack trace nem detalhes internos** — por segurança.
+
+**Linha 75-78:** `private ResponseEntity<MensagemErroDTO> erro(HttpStatus status, String mensagem) {`  
+Método privado auxiliar que cria um `MensagemErroDTO` com status, mensagem e timestamp atual, e devolve como `ResponseEntity` com o status informado.
+
+---
+
+## Relação com o contrato da API e regras de negócio
+
+- **Formato do erro:** `{ "status": 400, "mensagem": "...", "timestamp": "..." }` (conforme contrato seção 7.6).
+- **Nunca expor stack trace:** o handler genérico (500) devolve apenas "Erro interno do servidor".
+- **Mapeamento de exceções para HTTP:**
+  | Exceção | HTTP | Exemplo de mensagem |
+  |---------|------|---------------------|
+  | `MethodArgumentNotValidException` | 400 | "O campo nome é obrigatório" |
+  | `ValidationException` | 400 | mensagem da exceção |
+  | `HttpMessageNotReadableException` | 400 | "Corpo da requisição inválido..." |
+  | `MethodArgumentTypeMismatchException` | 400 | "Parâmetro inválido: id" |
+  | `MissingServletRequestParameterException` | 400 | "O parâmetro X é obrigatório" |
+  | `EntityNotFoundException` | 404 | "Insumo não encontrado" |
+  | `BusinessException` | 409 | "Quantidade solicitada superior ao estoque disponível" |
+  | `DataIntegrityViolationException` | 409 | "Operação viola uma restrição de integridade dos dados" |
+  | `Exception` (genérico) | 500 | "Erro interno do servidor" |
