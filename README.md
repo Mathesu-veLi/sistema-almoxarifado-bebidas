@@ -393,7 +393,7 @@ Dica para a banca: não colem código que vocês não sabem explicar. Se o agent
 | `.opencode/entregaveis.json` | Critérios de conferência das 15 entregas, lidos pelo plugin. |
 | `AGENTS.md` | Regras de comportamento do agente neste repositório. |
 
-> **`Entregaveis/` é a pasta oficial de entrega.** Ela vai para os professores separada por matéria: `Banco de Dados/`, `Modelagem/` (Modelagem de Sistemas) e a pasta de Programação de Aplicativos. Requisitos funcionais e não funcionais, diagramas de casos de uso e de classes ficam em `Entregaveis/Modelagem/`; scripts SQL e DER ficam em `Entregaveis/Banco de Dados/`.
+> **`Entregaveis/` é a pasta oficial de entrega.** Ela vai para os professores separada por matéria: `banco/`, `modelagem/` (Modelagem de Sistemas) e a pasta de Programação de Aplicativos. Requisitos funcionais e não funcionais, diagramas de casos de uso e de classes ficam em `Entregaveis/modelagem/`; scripts SQL e DER ficam em `Entregaveis/banco/`.
 >
 > O agente pode ler e revisar; para criar ou alterar qualquer arquivo, precisa de pedido explícito e mostra o diff. O material histórico é o PDF `.OLD` de `Diversos/`, não esta pasta.
 

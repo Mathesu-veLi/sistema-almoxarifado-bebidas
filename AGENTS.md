@@ -34,7 +34,7 @@ O agente deve lembrar a equipe de que:
 
 | Caminho | Regra |
 | --- | --- |
-| `Entregaveis/` | **Pasta oficial de entrega aos professores**, separada por matéria: `Banco de Dados/`, `Modelagem/` (Modelagem de Sistemas) e a pasta de Programação de Aplicativos. O agente pode ler e revisar, mas só cria ou edita com **pedido explícito e delimitado**; mostre o diff do que será alterado. Nunca apagar, mover ou renomear sem autorização. |
+| `Entregaveis/` | **Pasta oficial de entrega aos professores**, separada por matéria: `banco/`, `modelagem/` (Modelagem de Sistemas) e a pasta de Programação de Aplicativos. O agente pode ler e revisar, mas só cria ou edita com **pedido explícito e delimitado**; mostre o diff do que será alterado. Nunca apagar, mover ou renomear sem autorização. |
 | `docs/` | Documentos internos da equipe (por exemplo, autoria dos commits). **Não é a pasta de entrega.** Não alterar sem pedido explícito. |
 | `backend/` | Código escrito pelos autores. Alterar apenas no escopo exato que foi solicitado. |
 | `Diversos/*.docx` | Documentos-base atuais do projeto. **Somente leitura.** |

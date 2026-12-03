@@ -8,9 +8,9 @@
       "entrega": 1,
       "titulo": "Documento de regras de negócio (RN-01 a RN-16)",
       "fontes": [
-        "Entregaveis/Modelagem/rn.md",
-        "Entregaveis/Modelagem/*regras*",
-        "Entregaveis/Modelagem/*rn-*",
+        "Entregaveis/modelagem/rn.md",
+        "Entregaveis/modelagem/*regras*",
+        "Entregaveis/modelagem/*rn-*",
         "Entregaveis/**/*regras-de-negocio*"
       ],
       "criterios": [
@@ -25,9 +25,9 @@
       "entrega": 2,
       "titulo": "Documento de requisitos funcionais (26 operações)",
       "fontes": [
-        "Entregaveis/Modelagem/rf.md",
-        "Entregaveis/Modelagem/*rf-*",
-        "Entregaveis/Modelagem/*requisitos-funcionais*",
+        "Entregaveis/modelagem/rf.md",
+        "Entregaveis/modelagem/*rf-*",
+        "Entregaveis/modelagem/*requisitos-funcionais*",
         "Entregaveis/**/*requisitos-funcionais*"
       ],
       "criterios": [
@@ -42,8 +42,8 @@
       "entrega": 3,
       "titulo": "Documento de requisitos não funcionais (RNF) + matriz de rastreabilidade",
       "fontes": [
-        "Entregaveis/Modelagem/*rnf*",
-        "Entregaveis/Modelagem/*rastreabilidade*",
+        "Entregaveis/modelagem/*rnf*",
+        "Entregaveis/modelagem/*rastreabilidade*",
         "Entregaveis/**/*nao-funcionais*"
       ],
       "criterios": [
@@ -57,8 +57,8 @@
       "entrega": 4,
       "titulo": "Diagrama de casos de uso",
       "fontes": [
-        "Entregaveis/Modelagem/*diagrama*casos*",
-        "Entregaveis/Modelagem/*diagrama*uso*",
+        "Entregaveis/modelagem/*diagrama*casos*",
+        "Entregaveis/modelagem/*diagrama*uso*",
         "Entregaveis/**/*diagrama-casos-de-uso*"
       ],
       "criterios": [
@@ -68,14 +68,14 @@
         "O diagrama é verificável no próprio arquivo: imagem, PDF ou fonte do diagrama. Um link para Lucidchart/Lucidspark NÃO conta como entrega.",
         "Nenhum caso de uso de front-end, tela ou relatório."
       ],
-      "observacao": "Hoje Entregaveis/Modelagem/diagrama-casos-de-uso.md tem só um link para o Lucidchart. Enquanto isso não mudar, a entrega é 'não verificável'."
+      "observacao": "Hoje Entregaveis/modelagem/diagrama-casos-de-uso.md tem só um link para o Lucidchart. Enquanto isso não mudar, a entrega é 'não verificável'."
     },
     {
       "entrega": 5,
       "titulo": "Documento de casos de uso (descrição textual de cada elipse)",
       "fontes": [
-        "Entregaveis/Modelagem/*descricao*casos*",
-        "Entregaveis/Modelagem/*casos*uso*",
+        "Entregaveis/modelagem/*descricao*casos*",
+        "Entregaveis/modelagem/*casos*uso*",
         "Entregaveis/**/*descricao*casos*"
       ],
       "criterios": [
@@ -106,7 +106,7 @@
       "entrega": 7,
       "titulo": "Diagrama de classes (UML)",
       "fontes": [
-        "Entregaveis/Modelagem/*classes*"
+        "Entregaveis/modelagem/*classes*"
       ],
       "criterios": [
         "As classes do domínio aparecem: Usuario, Setor, Fornecedor, Insumo e Movimentacao.",
@@ -116,7 +116,7 @@
         "Não há classe de front-end, tela ou controller inexistente no contrato.",
         "O diagrama é verificável no próprio arquivo: imagem, PDF ou fonte do diagrama. Um link para Lucidspark NÃO conta como entrega."
       ],
-      "observacao": "Hoje Entregaveis/Modelagem/diagrama-classes.md tem só um link para o Lucidspark. Enquanto isso não mudar, a entrega é 'não verificável'."
+      "observacao": "Hoje Entregaveis/modelagem/diagrama-classes.md tem só um link para o Lucidspark. Enquanto isso não mudar, a entrega é 'não verificável'."
     },
     {
       "entrega": 8,
