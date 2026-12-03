@@ -18,6 +18,11 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    private ResponseEntity<MensagemErroDTO> erro(HttpStatus status, String mensagem) {
+        MensagemErroDTO erro = new MensagemErroDTO(status.value(), mensagem, OffsetDateTime.now().toString());
+        return new ResponseEntity<>(erro, status);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<MensagemErroDTO> handleValidationExceptions(MethodArgumentNotValidException ex) {
         // Contrato: "O campo nome e obrigatorio". Devolve a primeira mensagem legivel.
@@ -26,6 +31,7 @@ public class GlobalExceptionHandler {
                 .filter(m -> m != null && !m.isBlank())
                 .distinct()
                 .collect(Collectors.joining("; "));
+
         if (mensagem.isBlank()) {
             mensagem = "Erro de validação de entrada";
         }
@@ -57,8 +63,34 @@ public class GlobalExceptionHandler {
         return erro(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
+    @ExceptionHandler(NotFoundIdException.class)
+    public ResponseEntity<MensagemErroDTO> handleNaoEncontradoPorId(NotFoundIdException ex) {
+        return erro(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
+
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<MensagemErroDTO> handleNegocio(BusinessException ex) {
+        return erro(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+
+    @ExceptionHandler(EstoqueInsuficienteException.class)
+    public ResponseEntity<MensagemErroDTO> handleEstoqueInsuficiente(EstoqueInsuficienteException ex) {
+        return erro(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+    @ExceptionHandler(EntidadeDuplicadaException.class)
+    public ResponseEntity<MensagemErroDTO> handleEntidadeDuplicada(EntidadeDuplicadaException ex) {
+        return erro(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+    @ExceptionHandler(AlreadyExistsException.class)
+    public ResponseEntity<MensagemErroDTO> handleJaExiste(AlreadyExistsException ex) {
+        return erro(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
+    @ExceptionHandler(EntidadeInativaException.class)
+    public ResponseEntity<MensagemErroDTO> handleEntidadeInativa(EntidadeInativaException ex) {
         return erro(HttpStatus.CONFLICT, ex.getMessage());
     }
 
@@ -70,10 +102,5 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<MensagemErroDTO> handleGeneric(Exception ex) {
         return erro(HttpStatus.INTERNAL_SERVER_ERROR, "Erro interno do servidor");
-    }
-
-    private ResponseEntity<MensagemErroDTO> erro(HttpStatus status, String mensagem) {
-        MensagemErroDTO erro = new MensagemErroDTO(status.value(), mensagem, OffsetDateTime.now().toString());
-        return new ResponseEntity<>(erro, status);
     }
 }
