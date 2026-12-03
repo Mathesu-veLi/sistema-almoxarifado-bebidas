@@ -7,8 +7,11 @@ import com.senai.bebidas.entity.Movimentacao;
 import com.senai.bebidas.entity.Setor;
 import com.senai.bebidas.entity.Usuario;
 import com.senai.bebidas.exception.EntityNotFoundException;
+import com.senai.bebidas.exception.NotFoundIdException;
 import com.senai.bebidas.exception.BusinessException;
 import com.senai.bebidas.exception.ValidationException;
+import com.senai.bebidas.exception.EstoqueInsuficienteException;
+import com.senai.bebidas.exception.EntidadeInativaException;
 import com.senai.bebidas.repository.InsumoRepository;
 import com.senai.bebidas.repository.MovimentacaoRepository;
 import com.senai.bebidas.repository.SetorRepository;
@@ -36,89 +39,120 @@ public class MovimentacaoService {
 
     @Transactional
     public MovimentacaoDTO registrar(MovimentacaoRequest request, Long usuarioIdAutenticado) {
-        Insumo insumo = insumoRepository.findByIdForUpdate(request.getInsumoId());
+        Movimentacao.Tipo tipo = parseTipo(request.getTipo());
+
+        Insumo insumo = buscarInsumoAtivo(request.getInsumoId());
+        Setor setor = buscarSetorSeNecessario(tipo, request.getSetorId());
+        Usuario usuario = buscarUsuario(usuarioIdAutenticado);
+
+        validarRegistro(request, insumo, setor);
+
+        BigDecimal saldoAnterior = insumo.getQuantidadeAtual();
+        BigDecimal saldoAtual = insumo.movimentarEstoque(tipo, request.getQuantidade());
+        insumoRepository.save(insumo);
+
+        Movimentacao mov = criarMovimentacao(request, tipo, insumo, setor, usuario, saldoAnterior, saldoAtual);
+        return toDTO(movimentacaoRepository.save(mov));
+    }
+
+    private Insumo buscarInsumoAtivo(Long insumoId) {
+        Insumo insumo = insumoRepository.findByIdForUpdate(insumoId);
         if (insumo == null) {
-            throw new EntityNotFoundException("Insumo não encontrado");
+            throw new NotFoundIdException("Insumo não encontrado");
         }
-
-        // CT13: insumo inativo não pode ser movimentado
         if (!insumo.isAtivo()) {
-            throw new BusinessException("Insumo inativo não pode ser movimentado");
+            throw new EntidadeInativaException("Insumo inativo não pode ser movimentado");
         }
+        return insumo;
+    }
 
-        String tipo = request.getTipo();
-        if (!"ENTRADA".equals(tipo) && !"SAIDA".equals(tipo)) {
+    private Setor buscarSetorSeNecessario(Movimentacao.Tipo tipo, Long setorId) {
+        if (tipo != Movimentacao.Tipo.SAIDA || setorId == null) {
+            return null;
+        }
+        return setorRepository.findById(setorId)
+                .orElseThrow(() -> new NotFoundIdException("Setor não encontrado"));
+    }
+
+    private Usuario buscarUsuario(Long usuarioId) {
+        return usuarioRepository.findById(usuarioId)
+                .orElseThrow(() -> new NotFoundIdException("Usuário autenticado não encontrado"));
+    }
+
+    private Movimentacao criarMovimentacao(
+            MovimentacaoRequest request,
+            Movimentacao.Tipo tipo,
+            Insumo insumo,
+            Setor setor,
+            Usuario usuario,
+            BigDecimal saldoAnterior,
+            BigDecimal saldoAtual) {
+        return new Movimentacao(
+                insumo,
+                tipo,
+                request.getQuantidade(),
+                setor,
+                usuario,
+                request.getDataMovimentacao(),
+                OffsetDateTime.now(ZoneId.of("America/Sao_Paulo")),
+                request.getLote(),
+                request.getValidade(),
+                saldoAnterior,
+                saldoAtual
+        );
+    }
+
+    private void validarRegistro(MovimentacaoRequest request, Insumo insumo, Setor setor) {
+        Movimentacao.Tipo tipo = parseTipo(request.getTipo());
+
+        validarData(request.getDataMovimentacao(), request.getValidade());
+        validarQuantidade(request.getQuantidade(), insumo);
+
+        if (tipo == Movimentacao.Tipo.SAIDA) {
+            validarSaida(request, setor);
+        }
+    }
+
+    private Movimentacao.Tipo parseTipo(String tipo) {
+        try {
+            return Movimentacao.Tipo.valueOf(tipo);
+        } catch (Exception e) {
             throw new BusinessException("Tipo deve ser ENTRADA ou SAIDA");
         }
+    }
 
-        LocalDate dataMov = request.getDataMovimentacao();
+    private void validarData(LocalDate dataMov, LocalDate validade) {
         if (dataMov != null && dataMov.isAfter(LocalDate.now())) {
             throw new ValidationException("Data operacional não pode ser futura (RN-13)");
         }
+        if (validade != null && dataMov != null && validade.isBefore(dataMov)) {
+            throw new BusinessException("Validade não pode ser anterior à data da movimentação");
+        }
+    }
 
-        BigDecimal quantidade = request.getQuantidade();
+    private void validarQuantidade(BigDecimal quantidade, Insumo insumo) {
         if (quantidade == null || quantidade.compareTo(BigDecimal.ZERO) <= 0) {
             throw new ValidationException("Quantidade deve ser estritamente positiva (RN-02)");
         }
 
-        // RN-02: UN não aceita quantidade fracionária
-        if (insumo.getUnidadeMedida() == Insumo.UnidadeMedida.UN
-                && quantidade.stripTrailingZeros().scale() > 0) {
+        boolean isUnidadeInteira = insumo.getUnidadeMedida() == Insumo.UnidadeMedida.UN;
+        boolean temCasaDecimal = quantidade.stripTrailingZeros().scale() > 0;
+
+        if (isUnidadeInteira && temCasaDecimal) {
             throw new BusinessException("Insumo UN não aceita quantidade fracionária (RN-02)");
         }
+    }
 
-        Setor setor = null;
-        if ("SAIDA".equals(tipo)) {
-            if (request.getSetorId() == null) {
-                throw new BusinessException("SAIDA exige setor (RN-06)");
-            }
-            setor = setorRepository.findById(request.getSetorId())
-                    .orElseThrow(() -> new EntityNotFoundException("Setor não encontrado"));
-            if (!setor.isAtivo()) {
-                throw new BusinessException("Setor inativo não permitido para SAIDA (RN-06)");
-            }
-            if (request.getLote() != null || request.getValidade() != null) {
-                throw new BusinessException("SAIDA não recebe lote/validade (RN-06)");
-            }
+    private void validarSaida(MovimentacaoRequest request, Setor setor) {
+        if (setor == null) {
+            throw new BusinessException("SAIDA exige setor (RN-06)");
         }
-
-        if (request.getValidade() != null && dataMov != null
-                && request.getValidade().isBefore(dataMov)) {
-            throw new BusinessException("Validade não pode ser anterior à data da movimentação");
+        if (!setor.isAtivo()) {
+            throw new EntidadeInativaException("Setor inativo não permitido para SAIDA (RN-06)");
         }
-
-        BigDecimal saldoAnterior = insumo.getQuantidadeAtual();
-        BigDecimal saldoAtual;
-        if ("ENTRADA".equals(tipo)) {
-            saldoAtual = saldoAnterior.add(quantidade);
-        } else {
-            saldoAtual = saldoAnterior.subtract(quantidade);
-            if (saldoAtual.compareTo(BigDecimal.ZERO) < 0) {
-                throw new BusinessException("Quantidade solicitada superior ao estoque disponível");
-            }
+        if (request.getLote() != null || request.getValidade() != null) {
+            throw new BusinessException("SAIDA não recebe lote/validade (RN-06)");
         }
-
-        insumo.setQuantidadeAtual(saldoAtual);
-        insumoRepository.save(insumo);
-
-        Usuario usuario = usuarioRepository.findById(usuarioIdAutenticado)
-                .orElseThrow(() -> new EntityNotFoundException("Usuário autenticado não encontrado"));
-
-        Movimentacao mov = new Movimentacao();
-        mov.setInsumo(insumo);
-        mov.setTipo(Movimentacao.Tipo.valueOf(tipo));
-        mov.setQuantidade(quantidade);
-        mov.setSetor(setor);
-        mov.setUsuario(usuario);
-        mov.setDataMovimentacao(dataMov);
-        mov.setDataRegistro(OffsetDateTime.now(ZoneId.of("America/Sao_Paulo")));
-        mov.setLote(request.getLote());
-        mov.setValidade(request.getValidade());
-        mov.setSaldoAnterior(saldoAnterior);
-        mov.setSaldoAtual(saldoAtual);
-        mov = movimentacaoRepository.save(mov);
-
-        return toDTO(mov);
     }
 
     @Transactional(readOnly = true)
@@ -157,24 +191,24 @@ public class MovimentacaoService {
     @Transactional(readOnly = true)
     public MovimentacaoDTO buscarPorId(Long id) {
         Movimentacao mov = movimentacaoRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Movimentação não encontrada"));
+                .orElseThrow(() -> new NotFoundIdException("Movimentação não encontrada"));
         return toDTO(mov);
     }
 
     private MovimentacaoDTO toDTO(Movimentacao m) {
-        MovimentacaoDTO dto = new MovimentacaoDTO();
-        dto.setId(m.getId());
-        dto.setInsumoId(m.getInsumo().getId());
-        dto.setTipo(m.getTipo().name());
-        dto.setQuantidade(m.getQuantidade());
-        dto.setSetorId(m.getSetor() != null ? m.getSetor().getId() : null);
-        dto.setUsuarioId(m.getUsuario().getId());
-        dto.setDataMovimentacao(m.getDataMovimentacao());
-        dto.setDataRegistro(m.getDataRegistro());
-        dto.setLote(m.getLote());
-        dto.setValidade(m.getValidade());
-        dto.setSaldoAnterior(m.getSaldoAnterior());
-        dto.setSaldoAtual(m.getSaldoAtual());
-        return dto;
+        return new MovimentacaoDTO(
+                m.getId(),
+                m.getInsumo().getId(),
+                m.getTipo().name(),
+                m.getQuantidade(),
+                m.getSetor() != null ? m.getSetor().getId() : null,
+                m.getUsuario().getId(),
+                m.getDataMovimentacao(),
+                m.getDataRegistro(),
+                m.getLote(),
+                m.getValidade(),
+                m.getSaldoAnterior(),
+                m.getSaldoAtual()
+        );
     }
 }
