@@ -30,4 +30,9 @@ public class Setor {
 
     @Column(name = "ativo", nullable = false)
     private boolean ativo = true;
+
+    public Setor(String nome, String descricao) {
+        this.nome = nome;
+        this.descricao = descricao;
+    }
 }

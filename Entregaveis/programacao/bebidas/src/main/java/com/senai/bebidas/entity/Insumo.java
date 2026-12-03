@@ -1,5 +1,6 @@
 package com.senai.bebidas.entity;
 
+import com.senai.bebidas.exception.EstoqueInsuficienteException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -10,6 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -20,6 +22,7 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
 public class Insumo {
 
     public enum UnidadeMedida {
@@ -50,4 +53,25 @@ public class Insumo {
 
     @Column(name = "ativo", nullable = false)
     private boolean ativo = true;
+
+    public Insumo(String nome, UnidadeMedida unidadeMedida, BigDecimal estoqueMinimo, Fornecedor fornecedor) {
+        this.nome = nome;
+        this.unidadeMedida = unidadeMedida;
+        this.estoqueMinimo = estoqueMinimo;
+        this.fornecedor = fornecedor;
+    }
+
+    public BigDecimal movimentarEstoque(Movimentacao.Tipo tipo, BigDecimal quantidade) {
+        if (tipo == Movimentacao.Tipo.ENTRADA) {
+            this.quantidadeAtual = this.quantidadeAtual.add(quantidade);
+            return this.quantidadeAtual;
+        }
+
+        BigDecimal novoSaldo = this.quantidadeAtual.subtract(quantidade);
+        if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
+            throw new EstoqueInsuficienteException("Quantidade solicitada superior ao estoque disponível");
+        }
+        this.quantidadeAtual = novoSaldo;
+        return this.quantidadeAtual;
+    }
 }

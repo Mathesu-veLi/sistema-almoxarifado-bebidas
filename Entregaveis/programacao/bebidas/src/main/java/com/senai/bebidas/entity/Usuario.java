@@ -33,4 +33,10 @@ public class Usuario {
 
     @Column(name = "ativo", nullable = false)
     private boolean ativo = true;
+
+    public Usuario(String nome, String login, String senhaHash) {
+        this.nome = nome;
+        this.login = login;
+        this.senhaHash = senhaHash;
+    }
 }

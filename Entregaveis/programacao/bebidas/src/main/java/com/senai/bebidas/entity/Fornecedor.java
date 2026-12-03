@@ -33,4 +33,10 @@ public class Fornecedor {
 
     @Column(name = "ativo", nullable = false)
     private boolean ativo = true;
+
+    public Fornecedor(String nome, String cnpj, String telefone) {
+        this.nome = nome;
+        this.cnpj = cnpj;
+        this.telefone = telefone;
+    }
 }

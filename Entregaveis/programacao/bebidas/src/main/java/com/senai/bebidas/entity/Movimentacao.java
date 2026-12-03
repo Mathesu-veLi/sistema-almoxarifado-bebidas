@@ -69,4 +69,20 @@ public class Movimentacao {
 
     @Column(name = "saldo_atual", nullable = false, precision = 15, scale = 3)
     private BigDecimal saldoAtual;
+
+    public Movimentacao(Insumo insumo, Tipo tipo, BigDecimal quantidade, Setor setor,
+                        Usuario usuario, LocalDate dataMovimentacao, OffsetDateTime dataRegistro,
+                        String lote, LocalDate validade, BigDecimal saldoAnterior, BigDecimal saldoAtual) {
+        this.insumo = insumo;
+        this.tipo = tipo;
+        this.quantidade = quantidade;
+        this.setor = setor;
+        this.usuario = usuario;
+        this.dataMovimentacao = dataMovimentacao;
+        this.dataRegistro = dataRegistro;
+        this.lote = lote;
+        this.validade = validade;
+        this.saldoAnterior = saldoAnterior;
+        this.saldoAtual = saldoAtual;
+    }
 }
