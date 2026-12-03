@@ -4,8 +4,10 @@ import com.senai.bebidas.dto.SetorDTO;
 import com.senai.bebidas.dto.SetorRequest;
 import com.senai.bebidas.entity.Setor;
 import com.senai.bebidas.exception.EntityNotFoundException;
+import com.senai.bebidas.exception.NotFoundIdException;
 import com.senai.bebidas.exception.BusinessException;
 import com.senai.bebidas.exception.ValidationException;
+import com.senai.bebidas.exception.AlreadyExistsException;
 import com.senai.bebidas.repository.MovimentacaoRepository;
 import com.senai.bebidas.repository.SetorRepository;
 import com.senai.bebidas.util.FiltroAtivo;
@@ -26,12 +28,9 @@ public class SetorService {
     @Transactional
     public SetorDTO cadastrar(SetorRequest request) {
         if (setorRepository.existsByNomeAndAtivoTrue(request.getNome())) {
-            throw new BusinessException("Nome já cadastrado para um setor ativo");
+            throw new AlreadyExistsException("Nome já cadastrado para um setor ativo");
         }
-        Setor setor = new Setor();
-        setor.setNome(request.getNome());
-        setor.setDescricao(request.getDescricao());
-        setor.setAtivo(true);
+        Setor setor = new Setor(request.getNome(), request.getDescricao());
         setor = setorRepository.save(setor);
         return toDTO(setor);
     }
@@ -39,7 +38,7 @@ public class SetorService {
     @Transactional(readOnly = true)
     public SetorDTO buscarPorId(Long id) {
         Setor setor = setorRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Setor não encontrado"));
+                .orElseThrow(() -> new NotFoundIdException("Setor não encontrado"));
         return toDTO(setor);
     }
 
@@ -61,12 +60,12 @@ public class SetorService {
     @Transactional
     public SetorDTO atualizar(Long id, SetorRequest request) {
         Setor setor = setorRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Setor não encontrado"));
+                .orElseThrow(() -> new NotFoundIdException("Setor não encontrado"));
         if (request.getAtivo() == null) {
             throw new ValidationException("O campo ativo é obrigatório");
         }
         if (!setor.getNome().equals(request.getNome()) && setorRepository.existsByNomeAndAtivoTrue(request.getNome())) {
-            throw new BusinessException("Nome já cadastrado para um setor ativo");
+            throw new AlreadyExistsException("Nome já cadastrado para um setor ativo");
         }
         setor.setNome(request.getNome());
         setor.setDescricao(request.getDescricao());
@@ -78,7 +77,7 @@ public class SetorService {
     @Transactional
     public void excluirOuInativar(Long id) {
         Setor setor = setorRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Setor não encontrado"));
+                .orElseThrow(() -> new NotFoundIdException("Setor não encontrado"));
         if (movimentacaoRepository.existsBySetorId(id)) {
             setor.setAtivo(false);
             setorRepository.save(setor);

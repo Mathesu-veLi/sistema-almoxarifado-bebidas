@@ -5,8 +5,10 @@ import com.senai.bebidas.dto.UsuarioRequest;
 import com.senai.bebidas.dto.UsuarioUpdateRequest;
 import com.senai.bebidas.entity.Usuario;
 import com.senai.bebidas.exception.EntityNotFoundException;
+import com.senai.bebidas.exception.NotFoundIdException;
 import com.senai.bebidas.exception.BusinessException;
 import com.senai.bebidas.exception.ValidationException;
+import com.senai.bebidas.exception.AlreadyExistsException;
 import com.senai.bebidas.repository.UsuarioRepository;
 import com.senai.bebidas.util.FiltroAtivo;
 import lombok.RequiredArgsConstructor;
@@ -26,13 +28,13 @@ public class UsuarioService {
     @Transactional
     public UsuarioDTO cadastrar(UsuarioRequest request) {
         if (usuarioRepository.existsByLogin(request.getLogin())) {
-            throw new BusinessException("Login já cadastrado");
+            throw new AlreadyExistsException("Login já cadastrado");
         }
-        Usuario usuario = new Usuario();
-        usuario.setNome(request.getNome());
-        usuario.setLogin(request.getLogin());
-        usuario.setSenhaHash(passwordEncoder.encode(request.getSenha()));
-        usuario.setAtivo(true);
+        Usuario usuario = new Usuario(
+                request.getNome(),
+                request.getLogin(),
+                passwordEncoder.encode(request.getSenha())
+        );
         usuario = usuarioRepository.save(usuario);
         return toDTO(usuario);
     }
@@ -40,7 +42,7 @@ public class UsuarioService {
     @Transactional(readOnly = true)
     public UsuarioDTO buscarPorId(Long id) {
         Usuario usuario = usuarioRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Usuário não encontrado"));
+                .orElseThrow(() -> new NotFoundIdException("Usuário não encontrado"));
         return toDTO(usuario);
     }
 
@@ -48,7 +50,7 @@ public class UsuarioService {
     public UsuarioDTO buscarPorLogin(String login) {
         return usuarioRepository.findByLogin(login)
                 .map(this::toDTO)
-                .orElseThrow(() -> new EntityNotFoundException("Usuário não encontrado"));
+                .orElseThrow(() -> new NotFoundIdException("Usuário não encontrado"));
     }
 
     @Transactional(readOnly = true)
@@ -69,9 +71,9 @@ public class UsuarioService {
     @Transactional
     public UsuarioDTO atualizar(Long id, UsuarioRequest request) {
         Usuario usuario = usuarioRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Usuário não encontrado"));
+                .orElseThrow(() -> new NotFoundIdException("Usuário não encontrado"));
         if (!usuario.getLogin().equals(request.getLogin()) && usuarioRepository.existsByLogin(request.getLogin())) {
-            throw new BusinessException("Login já cadastrado");
+            throw new AlreadyExistsException("Login já cadastrado");
         }
         if (request.getAtivo() == null) {
             throw new ValidationException("O campo ativo é obrigatório");
@@ -86,7 +88,7 @@ public class UsuarioService {
     @Transactional
     public void inativar(Long id) {
         Usuario usuario = usuarioRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Usuário não encontrado"));
+                .orElseThrow(() -> new NotFoundIdException("Usuário não encontrado"));
         usuario.setAtivo(false);
         usuarioRepository.save(usuario);
     }
@@ -94,9 +96,9 @@ public class UsuarioService {
     @Transactional
     public UsuarioDTO atualizar(Long id, UsuarioUpdateRequest request) {
         Usuario usuario = usuarioRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Usuário não encontrado"));
+                .orElseThrow(() -> new NotFoundIdException("Usuário não encontrado"));
         if (!usuario.getLogin().equals(request.getLogin()) && usuarioRepository.existsByLogin(request.getLogin())) {
-            throw new BusinessException("Login já cadastrado");
+            throw new AlreadyExistsException("Login já cadastrado");
         }
         usuario.setNome(request.getNome());
         usuario.setLogin(request.getLogin());
