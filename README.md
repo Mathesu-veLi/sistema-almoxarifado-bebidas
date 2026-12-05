@@ -21,7 +21,6 @@ O front-end é externo. A equipe **não** desenvolve telas, HTML, CSS, JavaScrip
 
 - `Diversos/Enunciado_Projeto_Integrador_Industria_Bebidas.docx` — contexto, tecnologias, módulos, regras de negócio (RN-01 a RN-16) e entregáveis.
 - `Diversos/Contrato_Tecnico_API_Industria_Bebidas.docx` — contrato de integração com as **26 operações**, JSON, status HTTP, filtros, ordenação e erros.
-- `Diversos/Projeto Integrador Módulo 2 - Industria_Bebidas.pdf.OLD` — PDF antigo, **obsoleto**. Não usar.
 
 ## Explicações das classes (`docs/explicacao/`)
 
