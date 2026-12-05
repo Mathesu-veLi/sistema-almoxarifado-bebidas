@@ -24,15 +24,15 @@ Este serviço contém as regras de negócio dos insumos (matérias-primas e prod
 **Linha 24-28:** `@Service`, `@RequiredArgsConstructor`  
 Injeta `InsumoRepository`, `FornecedorRepository` e `MovimentacaoRepository`.
 
-**Linha 30-47:** `@Transactional public InsumoDTO cadastrar(InsumoRequest request) {`  
-- **Linha 32-33:** Busca o fornecedor pelo ID. Se não existir, lança `EntityNotFoundException("Fornecedor não encontrado")` (404).
-- **Linha 34-36:** Se o fornecedor estiver inativo, lança `BusinessException("Fornecedor inativo não pode ser atribuído a um insumo")` (409 — RN-11).
-- **Linha 37:** `validarEscala(...)` — Valida a escala do estoque mínimo (ver método privado abaixo).
-- **Linha 38-44:** Cria um novo `Insumo`, preenche nome, unidade de medida (convertendo string para enum), estoque mínimo, fornecedor, define `quantidadeAtual = BigDecimal.ZERO` (saldo começa em zero — RN-01) e `ativo = true`.
-- **Linha 45-46:** Salva no banco e devolve o DTO.
+**Linha 30-51:** `@Transactional public InsumoDTO cadastrar(InsumoRequest request) {`  
+- **Linha 34-35:** Busca o fornecedor pelo ID. Se não existir, lança `NotFoundIdException("Fornecedor não encontrado")` (404).  
+- **Linha 36-38:** Se o fornecedor estiver inativo, lança `EntidadeInativaException("Fornecedor inativo não pode ser atribuído a um insumo")` (409 — RN-11).  
+- **Linha 40:** `validarEscala(...)` — Valida a escala do estoque mínimo (ver método privado abaixo).  
+- **Linha 42-47:** Cria um novo `Insumo` pelo construtor da entidade `new Insumo(nome, unidadeMedida, estoqueMinimo, fornecedor)`. Define `quantidadeAtual = BigDecimal.ZERO` (saldo começa em zero — RN-01) e `ativo = true`.  
+- **Linha 48-50:** Salva no banco e devolve o DTO.
 
-**Linha 49-54:** `@Transactional(readOnly = true) public InsumoDTO buscarPorId(Long id) {`  
-Busca o insumo pelo ID (404 se não existir). Converte para DTO e devolve. Inativos também são retornados por ID.
+**Linha 53-59:** `@Transactional(readOnly = true) public InsumoDTO buscarPorId(Long id) {`  
+Busca o insumo pelo ID com `NotFoundIdException("Insumo não encontrado")` (404). Converte para DTO e devolve. Inativos também são retornados por ID.
 
 **Linha 56-68:** `@Transactional(readOnly = true) public List<InsumoDTO> listar(String nome, String ativo) {`  
 - **Linha 58:** `Boolean filtro = FiltroAtivo.interpretar(ativo);` — Interpreta o parâmetro `?ativo`.
@@ -80,4 +80,4 @@ Fecha a classe.
 - **RN-11:** Cada insumo tem um único fornecedor principal; fornecedor deve existir e estar ativo.
 - **RN-16:** Pesquisa de insumos por nome é parcial e ignora caixa (`LOWER` + `LIKE` no repository).
 - **DELETE:** Exclusão definitiva se não houver movimentações; caso contrário, inativação lógica (RN-08). Responder 204 sem corpo.
-- **Erros:** 400 (ativo obrigatório), 404 (insumo/fornecedor não encontrado), 409 (unidade imutável, fornecedor inativo, estoqueMinimo inválido, UN fracionária).
+- **Erros:** 400 (`ValidationException` — ativo obrigatório), 404 (`NotFoundIdException` — insumo/fornecedor não encontrado), 409 (`BusinessException` — unidade imutável, estoqueMinimo inválido, UN fracionária; `EntidadeInativaException` — fornecedor inativo).

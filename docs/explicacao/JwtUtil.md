@@ -9,7 +9,7 @@
 
 Esta classe é a "ferramenta" que cria e valida os tokens JWT (JSON Web Tokens). Um token JWT é uma string assinada que identifica o usuário autenticado e tem data de expiração. Esta classe:
 
-1. Lê a chave secreta de uma variável de ambiente (`APP_JWT_SECRET`) — nunca fica hardcodeada no código.
+1. Lê a chave secreta da propriedade `app.jwt.secret` (configurada no `application.properties`) — nunca fica hardcodeada com um valor real no código.
 2. Gera um token contendo o login do usuário, data de criação e data de expiração (3600 segundos = 1 hora).
 3. Extrai o login de um token recebido.
 4. Verifica se um token é válido e não expirou.
@@ -26,7 +26,7 @@ Marca como componente gerenciado pelo Spring.
 **Linha 22-23:**  
 `@Value("${app.jwt.secret}")`  
 `private String secret;`  
-Lê a chave secreta JWT da propriedade `app.jwt.secret` (que vem da variável de ambiente `APP_JWT_SECRET`).
+Lê a chave secreta JWT da propriedade `app.jwt.secret` (configurada no `application.properties`).
 
 **Linha 25-26:**  
 `@Value("${app.jwt.expiration:3600000}")`  
@@ -71,6 +71,6 @@ Retorna `true` se a data de expiração do token for anterior à data/hora atual
 ## Relação com o contrato da API e regras de negócio
 
 - **Token expira em 3600 segundos** (conforme contrato e AGENTS.md).
-- **Chave secreta:** vem da variável de ambiente `APP_JWT_SECRET`. Nunca versionar no Git.
+- **Chave secreta:** configurada em `app.jwt.secret` no `application.properties` (valor de exemplo versionado; trocar por uma chave real antes de usar em produção). Nunca versionar uma chave real no Git.
 - **RN-14:** Cadastro e login são públicos; demais endpoints exigem JWT (validado por este utilitário via `JwtAuthFilter`).
 - **Corpo do erro de token inválido/expirado:** 401 com `"Autenticação necessária"` (tratado pelo `JwtAuthFilter`).

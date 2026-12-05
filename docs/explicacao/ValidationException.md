@@ -32,9 +32,9 @@ Fecha a classe.
 | Exceção | HTTP | Quando usar | Exemplo |
 |---------|------|-------------|---------|
 | `ValidationException` | 400 Bad Request | Erro de validação de entrada | Parâmetro `ativo` inválido, data futura na movimentação (data operacional) |
-| `BusinessException` | 409 Conflict | Violação de regra/estado de negócio | Estoque insuficiente, CNPJ duplicado, insumo inativo |
+| `BusinessException` | 409 Conflict | Violação de regra/estado de negócio sem exceção específica | Unidade imutável, tipo inválido, lote/validade em saída, escala inválida |
 
-Note: data operacional futura é tratada como `ValidationException` (400) no `MovimentacaoService`, pois é um erro de entrada de dados do cliente.
+Note: data operacional futura é tratada como `ValidationException` (400) no `MovimentacaoService`, pois é um erro de entrada de dados do cliente. Casos como estoque insuficiente (`EstoqueInsuficienteException`), CNPJ/login duplicado (`AlreadyExistsException`) e cadastro inativo (`EntidadeInativaException`) têm exceções próprias, todas com HTTP 409.
 
 ---
 

@@ -28,9 +28,9 @@ Injeta `SetorRepository` e `MovimentacaoRepository`.
 `private final MovimentacaoRepository movimentacaoRepository;`  
 Precisa do repositório de movimentações para verificar vínculos antes de excluir.
 
-**Linha 26-37:** `@Transactional public SetorDTO cadastrar(SetorRequest request) {`  
-- **Linha 28-30:** `if (setorRepository.existsByNomeAndAtivoTrue(request.getNome()))` — Se já existe um setor ATIVO com este nome, lança `BusinessException("Nome já cadastrado para um setor ativo")` (409).
-- **Linha 31-36:** Cria um novo `Setor`, preenche nome, descrição, define `ativo = true`, salva, converte para DTO e devolve.
+**Linha 28-37:** `@Transactional public SetorDTO cadastrar(SetorRequest request) {`  
+- **Linha 30-32:** `if (setorRepository.existsByNomeAndAtivoTrue(request.getNome()))` — Se já existe um setor ATIVO com este nome, lança `AlreadyExistsException("Nome já cadastrado para um setor ativo")` (409).
+- **Linha 33-36:** Cria um novo `Setor` pelo construtor da entidade `new Setor(nome, descricao)`. O construtor deixa `ativo = true` (padrão da entidade). Salva, converte para DTO e devolve.
 
 **Linha 39-44:** `@Transactional(readOnly = true) public SetorDTO buscarPorId(Long id) {`  
 Busca o setor pelo ID (404 se não existir). Converte para DTO e devolve. Inativos também são retornados por ID.
@@ -41,11 +41,11 @@ Busca o setor pelo ID (404 se não existir). Converte para DTO e devolve. Inativ
 - **Linha 57:** `setores.sort(Comparator.comparing(Setor::getId));` — Ordena por ID crescente (contrato: outros cadastros por ID crescente).
 - **Linha 58:** Converte para DTOs e devolve.
 
-**Linha 61-76:** `@Transactional public SetorDTO atualizar(Long id, SetorRequest request) {`  
+**Linha 61-75:** `@Transactional public SetorDTO atualizar(Long id, SetorRequest request) {`  
 - Busca o setor pelo ID (404 se não existir).
-- **Linha 65-67:** Se `ativo` for null, lança `ValidationException("O campo ativo é obrigatório")` (400).
-- **Linha 68-70:** Se o nome mudou e já existe um setor ATIVO com esse nome, lança `BusinessException("Nome já cadastrado para um setor ativo")` (409).
-- **Linha 71-75:** Atualiza nome, descrição e ativo; salva; converte para DTO; devolve. Permite reativação.
+- **Linha 64-66:** Se `ativo` for null, lança `ValidationException("O campo ativo é obrigatório")` (400).
+- **Linha 67-69:** Se o nome mudou e já existe um setor ATIVO com esse nome, lança `AlreadyExistsException("Nome já cadastrado para um setor ativo")` (409).
+- **Linha 70-74:** Atualiza nome, descrição e ativo; salva; converte para DTO; devolve. Permite reativação.
 
 **Linha 78-88:** `@Transactional public void excluirOuInativar(Long id) {`  
 - Busca o setor pelo ID (404 se não existir).
@@ -69,4 +69,4 @@ Fecha a classe.
 - **RN-09:** Setores inativos continuam consultáveis por ID; listagens mostram ativos por padrão, aceitam `?ativo=todos` ou `?ativo=false`.
 - **RN-10:** Pode ser reativado pelo PUT (campo `ativo` obrigatório).
 - **DELETE:** Exclusão definitiva quando não houver vínculos (movimentações); caso contrário, inativação lógica. Responder 204 sem corpo.
-- **Erros:** 400 (ativo obrigatório), 404 (não encontrado), 409 (nome duplicado entre ativos).
+- **Erros:** 400 (`ValidationException` — ativo obrigatório), 404 (`NotFoundIdException` — não encontrado), 409 (`AlreadyExistsException` — nome duplicado entre ativos).

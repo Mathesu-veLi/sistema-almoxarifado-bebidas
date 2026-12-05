@@ -100,8 +100,13 @@ Leia primeiro:
 
 - [`MensagemErroDTO.md`](explicacao/MensagemErroDTO.md) — padrão de resposta de erro: `{ status, mensagem, timestamp }`
 - [`ValidationException.md`](explicacao/ValidationException.md) — erro de entrada (HTTP 400)
-- [`BusinessException.md`](explicacao/BusinessException.md) — violação de regra de negócio (HTTP 409)
-- [`EntityNotFoundException.md`](explicacao/EntityNotFoundException.md) — recurso não encontrado (HTTP 404)
+- [`BusinessException.md`](explicacao/BusinessException.md) — violação de regra de negócio genérica (HTTP 409)
+- [`AlreadyExistsException.md`](explicacao/AlreadyExistsException.md) — valor único duplicado (HTTP 409)
+- [`EntidadeDuplicadaException.md`](explicacao/EntidadeDuplicadaException.md) — campo único já cadastrado (HTTP 409)
+- [`EntidadeInativaException.md`](explicacao/EntidadeInativaException.md) — cadastro inativo usado em operação (HTTP 409)
+- [`EstoqueInsuficienteException.md`](explicacao/EstoqueInsuficienteException.md) — saída maior que o saldo (HTTP 409)
+- [`NotFoundIdException.md`](explicacao/NotFoundIdException.md) — recurso não encontrado pelo ID (HTTP 404)
+- [`EntityNotFoundException.md`](explicacao/EntityNotFoundException.md) — mantida por compatibilidade (HTTP 404)
 - [`GlobalExceptionHandler.md`](explicacao/GlobalExceptionHandler.md) — tratador central que converte exceções em respostas HTTP padronizadas
 
 ---

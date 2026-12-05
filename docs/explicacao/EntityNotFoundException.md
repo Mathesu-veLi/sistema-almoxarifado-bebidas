@@ -30,6 +30,6 @@ Fecha a classe.
 ## Relação com o contrato da API e regras de negócio
 
 - **HTTP 404:** Recurso não encontrado (ex: "Insumo não encontrado", "Usuário não encontrado").
-- **Usada em:** `FornecedorService.buscarPorId`, `InsumoService.buscarPorId`, `MovimentacaoService.registrar` e `buscarPorId`, `SetorService.buscarPorId`, `UsuarioService.buscarPorId` e `buscarPorLogin`, `MovimentacaoService.registrar` (usuário autenticado não encontrado).
+- **Situação atual:** os serviços passaram a lançar `NotFoundIdException`. A `EntityNotFoundException` continua mapeada no `GlobalExceptionHandler` por compatibilidade, mas não é mais lançada pelos serviços.
 - **Tratada por:** `GlobalExceptionHandler.handleEntidadeNaoEncontrada()` → `ResponseEntity` com status `HttpStatus.NOT_FOUND` (404).
 - **RN-09:** Cadastros inativos continuam consultáveis por ID — esta exceção só é lançada quando o registro realmente não existe (não confundir com inativo).
