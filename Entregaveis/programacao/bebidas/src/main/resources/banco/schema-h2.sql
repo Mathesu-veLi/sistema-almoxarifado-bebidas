@@ -30,7 +30,6 @@ CREATE TABLE setores (
     descricao  VARCHAR(255) NULL,
     ativo      TINYINT      NOT NULL DEFAULT 1,
     PRIMARY KEY (id),
-    KEY idx_setores_nome_ativo (nome, ativo),
     CONSTRAINT ck_setores_ativo CHECK (ativo IN (0,1))
 );
 
@@ -42,8 +41,7 @@ CREATE TABLE fornecedores (
     ativo     TINYINT      NOT NULL DEFAULT 1,
     PRIMARY KEY (id),
     CONSTRAINT uk_fornecedores_cnpj UNIQUE (cnpj),
-    CONSTRAINT ck_fornecedores_ativo CHECK (ativo IN (0,1)),
-    KEY idx_fornecedores_nome (nome)
+    CONSTRAINT ck_fornecedores_ativo CHECK (ativo IN (0,1))
 );
 
 CREATE TABLE insumos (
@@ -55,8 +53,6 @@ CREATE TABLE insumos (
     fornecedor_id    BIGINT       NOT NULL,
     ativo            TINYINT      NOT NULL DEFAULT 1,
     PRIMARY KEY (id),
-    KEY idx_insumos_nome_ativo (ativo, nome),        -- WHERE ativo = 1 ORDER BY nome sai do indice, sem filesort
-    KEY idx_insumos_fornecedor (fornecedor_id),
     CONSTRAINT fk_insumos_fornecedor
         FOREIGN KEY (fornecedor_id) REFERENCES fornecedores (id)
         ON DELETE RESTRICT
@@ -85,12 +81,6 @@ CREATE TABLE movimentacoes (
     saldo_anterior    DECIMAL(15,3) NOT NULL,
     saldo_atual       DECIMAL(15,3) NOT NULL,
     PRIMARY KEY (id),
-    KEY idx_mov_insumo_registro (insumo_id, data_registro),
-    KEY idx_mov_registro_id (data_registro DESC, id DESC), -- ordenacao padrao do historico
-    KEY idx_mov_data (data_movimentacao),
-    KEY idx_mov_setor (setor_id),
-    KEY idx_mov_usuario (usuario_id),
-    KEY idx_mov_tipo_data (tipo, data_registro),
     CONSTRAINT fk_movimentacoes_insumo
         FOREIGN KEY (insumo_id) REFERENCES insumos (id)
         ON DELETE RESTRICT
