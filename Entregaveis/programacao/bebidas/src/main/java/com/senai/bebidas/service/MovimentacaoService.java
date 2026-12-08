@@ -16,7 +16,6 @@ import com.senai.bebidas.repository.InsumoRepository;
 import com.senai.bebidas.repository.MovimentacaoRepository;
 import com.senai.bebidas.repository.SetorRepository;
 import com.senai.bebidas.repository.UsuarioRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,13 +28,19 @@ import java.time.ZoneId;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class MovimentacaoService {
 
     private final InsumoRepository insumoRepository;
     private final MovimentacaoRepository movimentacaoRepository;
     private final SetorRepository setorRepository;
     private final UsuarioRepository usuarioRepository;
+
+    public MovimentacaoService(InsumoRepository insumoRepository, MovimentacaoRepository movimentacaoRepository, SetorRepository setorRepository, UsuarioRepository usuarioRepository) {
+        this.insumoRepository = insumoRepository;
+        this.movimentacaoRepository = movimentacaoRepository;
+        this.setorRepository = setorRepository;
+        this.usuarioRepository = usuarioRepository;
+    }
 
     @Transactional
     public MovimentacaoDTO registrar(MovimentacaoRequest request, Long usuarioIdAutenticado) {

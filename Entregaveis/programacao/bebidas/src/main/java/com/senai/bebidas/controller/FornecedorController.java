@@ -6,7 +6,6 @@ import com.senai.bebidas.exception.ValidationException;
 import com.senai.bebidas.service.FornecedorService;
 import com.senai.bebidas.util.FiltroAtivo;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,10 +14,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/fornecedores")
-@RequiredArgsConstructor
 public class FornecedorController {
 
     private final FornecedorService fornecedorService;
+
+    public FornecedorController(FornecedorService fornecedorService) {
+        this.fornecedorService = fornecedorService;
+    }
 
     @PostMapping
     public ResponseEntity<FornecedorDTO> cadastrar(@Valid @RequestBody FornecedorRequest request) {

@@ -8,7 +8,6 @@ import com.senai.bebidas.security.JwtUtil;
 import com.senai.bebidas.service.UsuarioService;
 import com.senai.bebidas.util.FiltroAtivo;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,11 +16,15 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/usuarios")
-@RequiredArgsConstructor
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
     private final JwtUtil jwtUtil;
+
+    public UsuarioController(UsuarioService usuarioService, JwtUtil jwtUtil) {
+        this.usuarioService = usuarioService;
+        this.jwtUtil = jwtUtil;
+    }
 
     @PostMapping
     public ResponseEntity<UsuarioDTO> cadastrar(@Valid @RequestBody UsuarioRequest request) {

@@ -11,7 +11,6 @@ import com.senai.bebidas.exception.AlreadyExistsException;
 import com.senai.bebidas.repository.MovimentacaoRepository;
 import com.senai.bebidas.repository.SetorRepository;
 import com.senai.bebidas.util.FiltroAtivo;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,11 +18,15 @@ import java.util.Comparator;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class SetorService {
 
     private final SetorRepository setorRepository;
     private final MovimentacaoRepository movimentacaoRepository;
+
+    public SetorService(SetorRepository setorRepository, MovimentacaoRepository movimentacaoRepository) {
+        this.setorRepository = setorRepository;
+        this.movimentacaoRepository = movimentacaoRepository;
+    }
 
     @Transactional
     public SetorDTO cadastrar(SetorRequest request) {

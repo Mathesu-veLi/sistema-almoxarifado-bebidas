@@ -10,18 +10,12 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
 @Entity
 @Table(name = "movimentacoes")
-@Getter
-@Setter
-@NoArgsConstructor
 public class Movimentacao {
 
     public enum Tipo {
@@ -70,6 +64,9 @@ public class Movimentacao {
     @Column(name = "saldo_atual", nullable = false, precision = 15, scale = 3)
     private BigDecimal saldoAtual;
 
+    public Movimentacao() {
+    }
+
     public Movimentacao(Insumo insumo, Tipo tipo, BigDecimal quantidade, Setor setor,
                         Usuario usuario, LocalDate dataMovimentacao, OffsetDateTime dataRegistro,
                         String lote, LocalDate validade, BigDecimal saldoAnterior, BigDecimal saldoAtual) {
@@ -83,6 +80,102 @@ public class Movimentacao {
         this.lote = lote;
         this.validade = validade;
         this.saldoAnterior = saldoAnterior;
+        this.saldoAtual = saldoAtual;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Insumo getInsumo() {
+        return insumo;
+    }
+
+    public void setInsumo(Insumo insumo) {
+        this.insumo = insumo;
+    }
+
+    public Tipo getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(Tipo tipo) {
+        this.tipo = tipo;
+    }
+
+    public BigDecimal getQuantidade() {
+        return quantidade;
+    }
+
+    public void setQuantidade(BigDecimal quantidade) {
+        this.quantidade = quantidade;
+    }
+
+    public Setor getSetor() {
+        return setor;
+    }
+
+    public void setSetor(Setor setor) {
+        this.setor = setor;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
+
+    public LocalDate getDataMovimentacao() {
+        return dataMovimentacao;
+    }
+
+    public void setDataMovimentacao(LocalDate dataMovimentacao) {
+        this.dataMovimentacao = dataMovimentacao;
+    }
+
+    public OffsetDateTime getDataRegistro() {
+        return dataRegistro;
+    }
+
+    public void setDataRegistro(OffsetDateTime dataRegistro) {
+        this.dataRegistro = dataRegistro;
+    }
+
+    public String getLote() {
+        return lote;
+    }
+
+    public void setLote(String lote) {
+        this.lote = lote;
+    }
+
+    public LocalDate getValidade() {
+        return validade;
+    }
+
+    public void setValidade(LocalDate validade) {
+        this.validade = validade;
+    }
+
+    public BigDecimal getSaldoAnterior() {
+        return saldoAnterior;
+    }
+
+    public void setSaldoAnterior(BigDecimal saldoAnterior) {
+        this.saldoAnterior = saldoAnterior;
+    }
+
+    public BigDecimal getSaldoAtual() {
+        return saldoAtual;
+    }
+
+    public void setSaldoAtual(BigDecimal saldoAtual) {
         this.saldoAtual = saldoAtual;
     }
 }

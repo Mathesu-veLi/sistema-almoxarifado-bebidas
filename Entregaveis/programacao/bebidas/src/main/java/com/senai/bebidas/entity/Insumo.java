@@ -11,18 +11,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "insumos")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
 public class Insumo {
 
     public enum UnidadeMedida {
@@ -54,11 +46,80 @@ public class Insumo {
     @Column(name = "ativo", nullable = false)
     private boolean ativo = true;
 
+    public Insumo() {
+    }
+
+    public Insumo(Long id, String nome, UnidadeMedida unidadeMedida, BigDecimal quantidadeAtual, BigDecimal estoqueMinimo, Fornecedor fornecedor, boolean ativo) {
+        this.id = id;
+        this.nome = nome;
+        this.unidadeMedida = unidadeMedida;
+        this.quantidadeAtual = quantidadeAtual;
+        this.estoqueMinimo = estoqueMinimo;
+        this.fornecedor = fornecedor;
+        this.ativo = ativo;
+    }
+
     public Insumo(String nome, UnidadeMedida unidadeMedida, BigDecimal estoqueMinimo, Fornecedor fornecedor) {
         this.nome = nome;
         this.unidadeMedida = unidadeMedida;
         this.estoqueMinimo = estoqueMinimo;
         this.fornecedor = fornecedor;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public UnidadeMedida getUnidadeMedida() {
+        return unidadeMedida;
+    }
+
+    public void setUnidadeMedida(UnidadeMedida unidadeMedida) {
+        this.unidadeMedida = unidadeMedida;
+    }
+
+    public BigDecimal getQuantidadeAtual() {
+        return quantidadeAtual;
+    }
+
+    public void setQuantidadeAtual(BigDecimal quantidadeAtual) {
+        this.quantidadeAtual = quantidadeAtual;
+    }
+
+    public BigDecimal getEstoqueMinimo() {
+        return estoqueMinimo;
+    }
+
+    public void setEstoqueMinimo(BigDecimal estoqueMinimo) {
+        this.estoqueMinimo = estoqueMinimo;
+    }
+
+    public Fornecedor getFornecedor() {
+        return fornecedor;
+    }
+
+    public void setFornecedor(Fornecedor fornecedor) {
+        this.fornecedor = fornecedor;
+    }
+
+    public boolean isAtivo() {
+        return ativo;
+    }
+
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
     }
 
     public BigDecimal movimentarEstoque(Movimentacao.Tipo tipo, BigDecimal quantidade) {

@@ -7,7 +7,6 @@ import com.senai.bebidas.security.JwtUtil;
 import com.senai.bebidas.service.MovimentacaoService;
 import com.senai.bebidas.service.UsuarioService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,12 +21,17 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/movimentacoes")
-@RequiredArgsConstructor
 public class MovimentacaoController {
 
     private final MovimentacaoService movimentacaoService;
     private final UsuarioService usuarioService;
     private final JwtUtil jwtUtil;
+
+    public MovimentacaoController(MovimentacaoService movimentacaoService, UsuarioService usuarioService, JwtUtil jwtUtil) {
+        this.movimentacaoService = movimentacaoService;
+        this.usuarioService = usuarioService;
+        this.jwtUtil = jwtUtil;
+    }
 
     /**
      * POST /api/movimentacoes - registrar entrada ou saida.

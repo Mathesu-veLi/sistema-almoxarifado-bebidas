@@ -13,7 +13,6 @@ import com.senai.bebidas.repository.FornecedorRepository;
 import com.senai.bebidas.repository.InsumoRepository;
 import com.senai.bebidas.repository.MovimentacaoRepository;
 import com.senai.bebidas.util.FiltroAtivo;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,12 +21,17 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class InsumoService {
 
     private final InsumoRepository insumoRepository;
     private final FornecedorRepository fornecedorRepository;
     private final MovimentacaoRepository movimentacaoRepository;
+
+    public InsumoService(InsumoRepository insumoRepository, FornecedorRepository fornecedorRepository, MovimentacaoRepository movimentacaoRepository) {
+        this.insumoRepository = insumoRepository;
+        this.fornecedorRepository = fornecedorRepository;
+        this.movimentacaoRepository = movimentacaoRepository;
+    }
 
     @Transactional
     public InsumoDTO cadastrar(InsumoRequest request) {

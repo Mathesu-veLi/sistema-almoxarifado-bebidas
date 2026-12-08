@@ -6,7 +6,6 @@ import com.senai.bebidas.exception.ValidationException;
 import com.senai.bebidas.service.SetorService;
 import com.senai.bebidas.util.FiltroAtivo;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,10 +14,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/setores")
-@RequiredArgsConstructor
 public class SetorController {
 
     private final SetorService setorService;
+
+    public SetorController(SetorService setorService) {
+        this.setorService = setorService;
+    }
 
     @PostMapping
     public ResponseEntity<SetorDTO> cadastrar(@Valid @RequestBody SetorRequest request) {

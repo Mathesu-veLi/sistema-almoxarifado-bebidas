@@ -4,17 +4,11 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 /**
  * DTO de entrada para registrar uma Movimentacao.
  * Nao recebe usuarioId (vem do JWT) nem saldoAnterior/saldoAtual (calculados pelo servidor).
  */
-@Getter
-@Setter
-@NoArgsConstructor
 public class MovimentacaoRequest {
 
     @NotNull(message = "O campo insumoId e obrigatorio")
@@ -35,4 +29,63 @@ public class MovimentacaoRequest {
     private String lote;
 
     private LocalDate validade;
+
+    public MovimentacaoRequest() {
+    }
+
+    public Long getInsumoId() {
+        return insumoId;
+    }
+
+    public void setInsumoId(Long insumoId) {
+        this.insumoId = insumoId;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
+
+    public BigDecimal getQuantidade() {
+        return quantidade;
+    }
+
+    public void setQuantidade(BigDecimal quantidade) {
+        this.quantidade = quantidade;
+    }
+
+    public Long getSetorId() {
+        return setorId;
+    }
+
+    public void setSetorId(Long setorId) {
+        this.setorId = setorId;
+    }
+
+    public LocalDate getDataMovimentacao() {
+        return dataMovimentacao;
+    }
+
+    public void setDataMovimentacao(LocalDate dataMovimentacao) {
+        this.dataMovimentacao = dataMovimentacao;
+    }
+
+    public String getLote() {
+        return lote;
+    }
+
+    public void setLote(String lote) {
+        this.lote = lote;
+    }
+
+    public LocalDate getValidade() {
+        return validade;
+    }
+
+    public void setValidade(LocalDate validade) {
+        this.validade = validade;
+    }
 }

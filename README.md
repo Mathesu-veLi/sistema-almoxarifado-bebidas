@@ -143,7 +143,7 @@ Nunca devolva stack trace ou detalhes internos ao cliente.
 | Organização | Camadas Controller, Service e Repository |
 | Segurança | Autenticação **JWT** implementada com **Spring Security**; senha armazenada com hash **BCrypt** |
 | Validação | Regras de negócio e tratamento padronizado de erros |
-| Produtividade | **Lombok** para reduzir código repetitivo nas entidades, DTOs e classes de domínio |
+| Produtividade | Java nativo (getters, setters e construtores escritos manualmente) nas entidades, DTOs e classes de domínio |
 | Verificação | Postman ou ferramenta equivalente; evidências de testes |
 
 Ferramentas sugeridas: **IntelliJ IDEA** (ou outra IDE Java), **MySQL** (ou o banco relacional definido na disciplina de Modelagem), **Maven** e **Postman**.
@@ -190,7 +190,7 @@ Controller  →  Service  →  Repository  →  Banco relacional
 | **Alerta crítico** | Insumo ativo com `quantidadeAtual <= estoqueMinimo`. |
 | **Postman** | Ferramenta para enviar requisições à API e guardar as evidências de teste. |
 | **Spring Security** | Framework que aplica os filtros de autenticação: libera as rotas públicas, exige o JWT nas demais e padroniza o 401. |
-| **Lombok** | Biblioteca que gera getters, setters e construtores em tempo de compilação, evitando código repetitivo. |
+| **Java nativo** | Getters, setters e construtores escritos manualmente nas entidades, DTOs e classes de domínio, sem biblioteca externa de geração de código. |
 | **Contrato** | O documento `Contrato_Tecnico_API_Industria_Bebidas.docx`, que define as 26 operações. |
 
 ## Como começar a contribuir

@@ -5,7 +5,6 @@ import com.senai.bebidas.dto.InsumoRequest;
 
 import com.senai.bebidas.service.InsumoService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,10 +13,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/insumos")
-@RequiredArgsConstructor
 public class InsumoController {
 
     private final InsumoService insumoService;
+
+    public InsumoController(InsumoService insumoService) {
+        this.insumoService = insumoService;
+    }
 
     @PostMapping
     public ResponseEntity<InsumoDTO> cadastrar(@Valid @RequestBody InsumoRequest request) {

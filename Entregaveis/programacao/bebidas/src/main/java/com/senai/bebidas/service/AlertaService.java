@@ -3,7 +3,6 @@ package com.senai.bebidas.service;
 import com.senai.bebidas.dto.AlertaDTO;
 import com.senai.bebidas.entity.Insumo;
 import com.senai.bebidas.repository.InsumoRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,10 +12,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class AlertaService {
 
     private final InsumoRepository insumoRepository;
+
+    public AlertaService(InsumoRepository insumoRepository) {
+        this.insumoRepository = insumoRepository;
+    }
 
     @Transactional(readOnly = true)
     public List<AlertaDTO> estoqueCritico() {

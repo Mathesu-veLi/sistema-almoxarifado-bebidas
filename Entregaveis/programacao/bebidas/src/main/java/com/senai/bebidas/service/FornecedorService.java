@@ -11,7 +11,6 @@ import com.senai.bebidas.exception.AlreadyExistsException;
 import com.senai.bebidas.repository.FornecedorRepository;
 import com.senai.bebidas.repository.InsumoRepository;
 import com.senai.bebidas.util.FiltroAtivo;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,11 +18,15 @@ import java.util.Comparator;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class FornecedorService {
 
     private final FornecedorRepository fornecedorRepository;
     private final InsumoRepository insumoRepository;
+
+    public FornecedorService(FornecedorRepository fornecedorRepository, InsumoRepository insumoRepository) {
+        this.fornecedorRepository = fornecedorRepository;
+        this.insumoRepository = insumoRepository;
+    }
 
     @Transactional
     public FornecedorDTO cadastrar(FornecedorRequest request) {

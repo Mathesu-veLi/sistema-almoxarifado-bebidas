@@ -11,7 +11,6 @@ import com.senai.bebidas.exception.ValidationException;
 import com.senai.bebidas.exception.AlreadyExistsException;
 import com.senai.bebidas.repository.UsuarioRepository;
 import com.senai.bebidas.util.FiltroAtivo;
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,11 +18,15 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
+        this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     @Transactional
     public UsuarioDTO cadastrar(UsuarioRequest request) {
