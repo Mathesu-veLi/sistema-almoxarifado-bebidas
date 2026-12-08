@@ -46,6 +46,9 @@ out/
 .settings/
 
 # VS Code
+
+### H2 (banco em arquivo) ###
+bebidas_db.*.db
 .vscode/
 
 # Operating System Files
