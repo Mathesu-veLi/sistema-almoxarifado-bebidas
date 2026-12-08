@@ -1,10 +1,11 @@
 -- Dados de demonstração para o banco H2 (adaptado do seed.sql MySQL)
 -- Execute após o schema-h2.sql.
 
--- Usuarios (id 1 = admin, id 2 = operador)
+-- Usuarios (admin padrao: login admin / senha admin)
+-- senha_hash e BCrypt de "admin" e "User@123" (rounds=10)
 INSERT INTO usuarios (id, nome, login, senha_hash, ativo) VALUES
-(1, 'Administrador', 'admin', '$2b$12$YbMMEaDHCXPe8BKBml1vTefsdqZ1ZWcdJoGeEmobgWd.0VTuqpcfS', 1),
-(2, 'Operador de Almoxarifado', 'operador', '$2b$12$joxa3I5fiOUxXuY5tv3kM.QS1wpjLwsCEdje/wvD/pICsvEFZnPRq', 1);
+(1, 'Administrador', 'admin', '$2b$10$cOeBRhg3g5O.ZppfuzbF5ue.Ml8XNphozPVVZhfi55Ygduoxf36Ra', 1),
+(2, 'Usuario Teste', 'usuario', '$2b$10$ZkLy0N4HWkmOwKIKnJf6muqu6Yit6/m8qA5wuPdV20RjFhe7Cmz7W', 1);
 
 -- Setores
 INSERT INTO setores (id, nome, descricao, ativo) VALUES
@@ -47,3 +48,11 @@ INSERT INTO movimentacoes (id, insumo_id, tipo, quantidade, setor_id, usuario_id
 -- Tampinha Plastica: entrada de 1000 -> saldo 1000
 INSERT INTO movimentacoes (id, insumo_id, tipo, quantidade, setor_id, usuario_id, data_movimentacao, data_registro, lote, validade, saldo_anterior, saldo_atual) VALUES
 (6, 5, 'ENTRADA', 1000, NULL, 1, '2026-01-10', '2026-01-10 09:00:00', 'LOTE-TAM-202601', NULL, 0, 1000);
+
+-- Reinicia os contadores de identity: o seed insere com ids explicitos e o H2
+-- nao avanca a sequence, entao o primeiro INSERT sem id colidiria com o id 1.
+ALTER TABLE usuarios      ALTER COLUMN id RESTART WITH 3;
+ALTER TABLE setores       ALTER COLUMN id RESTART WITH 4;
+ALTER TABLE fornecedores  ALTER COLUMN id RESTART WITH 3;
+ALTER TABLE insumos       ALTER COLUMN id RESTART WITH 6;
+ALTER TABLE movimentacoes ALTER COLUMN id RESTART WITH 7;

@@ -17,10 +17,9 @@ CREATE TABLE usuarios (
     nome        VARCHAR(150) NOT NULL,
     login       VARCHAR(50)  NOT NULL,
     senha_hash  VARCHAR(255) NOT NULL,               -- BCrypt, nunca senha em texto puro
-    ativo       TINYINT      NOT NULL DEFAULT 1,
+    ativo       BOOLEAN      NOT NULL DEFAULT TRUE,
     PRIMARY KEY (id),
-    CONSTRAINT uk_usuarios_login UNIQUE (login),
-    CONSTRAINT ck_usuarios_ativo CHECK (ativo IN (0,1))
+    CONSTRAINT uk_usuarios_login UNIQUE (login)
 );
 
 CREATE TABLE setores (
@@ -28,9 +27,8 @@ CREATE TABLE setores (
     nome       VARCHAR(150) NOT NULL, -- Nome unico APENAS entre os setores ativos: garantido pelo Service
                                        -- (decisao da equipe); o banco nao tem indice unico para isso.
     descricao  VARCHAR(255) NULL,
-    ativo      TINYINT      NOT NULL DEFAULT 1,
-    PRIMARY KEY (id),
-    CONSTRAINT ck_setores_ativo CHECK (ativo IN (0,1))
+    ativo      BOOLEAN      NOT NULL DEFAULT TRUE,
+    PRIMARY KEY (id)
 );
 
 CREATE TABLE fornecedores (
@@ -38,10 +36,9 @@ CREATE TABLE fornecedores (
     nome      VARCHAR(150) NOT NULL,
     cnpj      CHAR(14)     NOT NULL,                 -- 14 digitos, sem mascara
     telefone  VARCHAR(20)  NULL,
-    ativo     TINYINT      NOT NULL DEFAULT 1,
+    ativo     BOOLEAN      NOT NULL DEFAULT TRUE,
     PRIMARY KEY (id),
-    CONSTRAINT uk_fornecedores_cnpj UNIQUE (cnpj),
-    CONSTRAINT ck_fornecedores_ativo CHECK (ativo IN (0,1))
+    CONSTRAINT uk_fornecedores_cnpj UNIQUE (cnpj)
 );
 
 CREATE TABLE insumos (
@@ -51,13 +48,12 @@ CREATE TABLE insumos (
     quantidade_atual DECIMAL(15,3) NOT NULL DEFAULT 0,
     estoque_minimo   DECIMAL(15,3) NOT NULL,          -- alerta quando quantidade_atual <= estoque_minimo
     fornecedor_id    BIGINT       NOT NULL,
-    ativo            TINYINT      NOT NULL DEFAULT 1,
+    ativo            BOOLEAN      NOT NULL DEFAULT TRUE,
     PRIMARY KEY (id),
     CONSTRAINT fk_insumos_fornecedor
         FOREIGN KEY (fornecedor_id) REFERENCES fornecedores (id)
         ON DELETE RESTRICT
         ON UPDATE RESTRICT,
-    CONSTRAINT ck_insumos_ativo      CHECK (ativo IN (0,1)),
     CONSTRAINT ck_insumos_saldo      CHECK (quantidade_atual >= 0),   -- RN-01/RN-03
     CONSTRAINT ck_insumos_minimo     CHECK (estoque_minimo >= 0),
     CONSTRAINT ck_insumos_un_inteira CHECK (unidade_medida <> 'UN'    -- RN-02: UN = quantidades inteiras

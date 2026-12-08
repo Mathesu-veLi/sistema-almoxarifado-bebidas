@@ -1,0 +1,31 @@
+From 9119b0375512bd5e4c218f88abc8037b0d96b107 Mon Sep 17 00:00:00 2001
+From: veli <matheuslevit@gmail.com>
+Date: Tue, 8 Dec 2026 16:47:19 -0300
+Subject: [PATCH 3/3] fix(banco): reinicia sequences de id apos o seed para
+ evitar colisao de PK
+
+O seed insere com ids explicitos e o H2 nao avanca o contador de
+identity, entao o primeiro POST gerava id=1 e violava a chave primaria.
+---
+ src/main/resources/banco/seed-h2.sql | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/main/resources/banco/seed-h2.sql b/src/main/resources/banco/seed-h2.sql
+index 5670220..ac1a528 100644
+--- a/src/main/resources/banco/seed-h2.sql
++++ b/src/main/resources/banco/seed-h2.sql
+@@ -48,3 +48,11 @@ INSERT INTO movimentacoes (id, insumo_id, tipo, quantidade, setor_id, usuario_id
+ -- Tampinha Plastica: entrada de 1000 -> saldo 1000
+ INSERT INTO movimentacoes (id, insumo_id, tipo, quantidade, setor_id, usuario_id, data_movimentacao, data_registro, lote, validade, saldo_anterior, saldo_atual) VALUES
+ (6, 5, 'ENTRADA', 1000, NULL, 1, '2026-01-10', '2026-01-10 09:00:00', 'LOTE-TAM-202601', NULL, 0, 1000);
++
++-- Reinicia os contadores de identity: o seed insere com ids explicitos e o H2
++-- nao avanca a sequence, entao o primeiro INSERT sem id colidiria com o id 1.
++ALTER TABLE usuarios      ALTER COLUMN id RESTART WITH 3;
++ALTER TABLE setores       ALTER COLUMN id RESTART WITH 4;
++ALTER TABLE fornecedores  ALTER COLUMN id RESTART WITH 3;
++ALTER TABLE insumos       ALTER COLUMN id RESTART WITH 6;
++ALTER TABLE movimentacoes ALTER COLUMN id RESTART WITH 7;
+-- 
+2.43.0
+
