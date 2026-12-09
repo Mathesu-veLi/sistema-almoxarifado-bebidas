@@ -24,8 +24,6 @@ public class InsumoRequest {
     @NotNull(message = "O campo fornecedorId é obrigatório")
     private Long fornecedorId;
 
-    /** Obrigatório no PUT; validado no Service. */
-    @NotNull(message = "O campo ativo é obrigatório")
     private Boolean ativo;
 
     public InsumoRequest() {

@@ -10,8 +10,6 @@ public class SetorRequest {
 
     private String descricao;
 
-    /** Obrigatório no PUT; validado no Service. */
-    @NotNull(message = "O campo ativo é obrigatório")
     private Boolean ativo;
 
     public SetorRequest() {

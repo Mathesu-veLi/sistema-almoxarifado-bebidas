@@ -16,8 +16,6 @@ public class FornecedorRequest {
     @Pattern(regexp = "\\d{10,11}", message = "O telefone deve conter 10 ou 11 dígitos numéricos")
     private String telefone;
 
-    /** Obrigatório no PUT; validado no Service. */
-    @NotNull(message = "O campo ativo é obrigatório")
     private Boolean ativo;
 
     public FornecedorRequest() {
