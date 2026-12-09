@@ -57,9 +57,7 @@ public class FornecedorService {
         Boolean filtro = FiltroAtivo.interpretar(ativo);
 
         List<Fornecedor> fornecedores;
-        if (filtro == null) {
-            fornecedores = fornecedorRepository.findAll();
-        } else if (filtro) {
+        if (filtro == null || filtro) {
             fornecedores = fornecedorRepository.findByAtivoTrue();
         } else {
             fornecedores = fornecedorRepository.findByAtivoFalse();

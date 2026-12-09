@@ -49,9 +49,7 @@ public class SetorService {
     public List<SetorDTO> listar(String ativo) {
         Boolean filtro = FiltroAtivo.interpretar(ativo);
         List<Setor> setores;
-        if (filtro == null) {
-            setores = setorRepository.findAll();
-        } else if (filtro) {
+        if (filtro == null || filtro) {
             setores = setorRepository.findByAtivoTrue();
         } else {
             setores = setorRepository.findByAtivoFalse();

@@ -67,9 +67,7 @@ public class InsumoService {
         Boolean filtro = FiltroAtivo.interpretar(ativo);
 
         List<Insumo> lista;
-        if (filtro == null) {
-            lista = insumoRepository.findByNomeAndAtivo(nome, null);
-        } else if (filtro) {
+        if (filtro == null || filtro) {
             lista = insumoRepository.findByNomeAndAtivo(nome, true);
         } else {
             lista = insumoRepository.findByNomeAndAtivo(nome, false);

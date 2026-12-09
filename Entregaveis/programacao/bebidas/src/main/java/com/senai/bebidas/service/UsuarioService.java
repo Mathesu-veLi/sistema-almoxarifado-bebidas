@@ -58,34 +58,14 @@ public class UsuarioService {
 
     @Transactional(readOnly = true)
     public List<UsuarioDTO> listar(String ativo) {
-        FiltroAtivo.interpretar(ativo); // valida
         Boolean filtro = FiltroAtivo.interpretar(ativo);
         List<Usuario> usuarios;
-        if (filtro == null) {
-            usuarios = usuarioRepository.findAll();
-        } else if (filtro) {
+        if (filtro == null || filtro) {
             usuarios = usuarioRepository.findByAtivoTrue();
         } else {
             usuarios = usuarioRepository.findByAtivoFalse();
         }
         return usuarios.stream().map(this::toDTO).toList();
-    }
-
-    @Transactional
-    public UsuarioDTO atualizar(Long id, UsuarioRequest request) {
-        Usuario usuario = usuarioRepository.findById(id)
-                .orElseThrow(() -> new NotFoundIdException("Usuário não encontrado"));
-        if (!usuario.getLogin().equals(request.getLogin()) && usuarioRepository.existsByLogin(request.getLogin())) {
-            throw new AlreadyExistsException("Login já cadastrado");
-        }
-        if (request.getAtivo() == null) {
-            throw new ValidationException("O campo ativo é obrigatório");
-        }
-        usuario.setNome(request.getNome());
-        usuario.setLogin(request.getLogin());
-        usuario.setAtivo(request.getAtivo());
-        usuario = usuarioRepository.save(usuario);
-        return toDTO(usuario);
     }
 
     @Transactional
