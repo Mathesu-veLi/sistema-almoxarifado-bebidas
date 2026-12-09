@@ -3,6 +3,7 @@ package com.senai.bebidas.controller;
 import com.senai.bebidas.dto.UsuarioDTO;
 import com.senai.bebidas.dto.UsuarioRequest;
 import com.senai.bebidas.dto.UsuarioUpdateRequest;
+import com.senai.bebidas.exception.AuthenticationException;
 import com.senai.bebidas.exception.ValidationException;
 import com.senai.bebidas.security.JwtUtil;
 import com.senai.bebidas.service.UsuarioService;
@@ -34,6 +35,9 @@ public class UsuarioController {
 
     @GetMapping("/me")
     public ResponseEntity<UsuarioDTO> me(@RequestHeader("Authorization") String authorization) {
+        if (authorization == null || !authorization.startsWith("Bearer ")) {
+            throw new AuthenticationException("Autenticação necessária");
+        }
         String token = authorization.substring("Bearer ".length());
         String login = jwtUtil.extractUsername(token);
         UsuarioDTO dto = usuarioService.buscarPorLogin(login);
@@ -42,7 +46,7 @@ public class UsuarioController {
 
     @GetMapping
     public ResponseEntity<List<UsuarioDTO>> listar(@RequestParam(required = false) String ativo) {
-        FiltroAtivo.interpretar(ativo); // valida ou lança ValidationException
+        FiltroAtivo.interpretar(ativo);
         List<UsuarioDTO> lista = usuarioService.listar(ativo);
         return ResponseEntity.ok(lista);
     }
