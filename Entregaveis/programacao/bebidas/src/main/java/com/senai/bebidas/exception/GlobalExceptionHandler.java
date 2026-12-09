@@ -25,7 +25,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<MensagemErroDTO> handleValidationExceptions(MethodArgumentNotValidException ex) {
-        // Contrato: "O campo nome e obrigatorio". Devolve a primeira mensagem legivel.
         String mensagem = ex.getBindingResult().getFieldErrors().stream()
                 .map(FieldError::getDefaultMessage)
                 .filter(m -> m != null && !m.isBlank())
@@ -56,6 +55,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MissingServletRequestParameterException.class)
     public ResponseEntity<MensagemErroDTO> handleParametroAusente(MissingServletRequestParameterException ex) {
         return erro(HttpStatus.BAD_REQUEST, "O parâmetro " + ex.getParameterName() + " é obrigatório");
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<MensagemErroDTO> handleAutenticacao(AuthenticationException ex) {
+        return erro(HttpStatus.UNAUTHORIZED, ex.getMessage());
     }
 
     @ExceptionHandler(EntityNotFoundException.class)
