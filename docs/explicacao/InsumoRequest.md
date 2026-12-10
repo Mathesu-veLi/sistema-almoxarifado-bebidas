@@ -13,8 +13,8 @@ Este é o "formulário" que o front-end preenche para criar ou atualizar um insu
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 13-15:** `@Getter`, `@Setter`, `@NoArgsConstructor` (Lombok)  
-Gera métodos de leitura/escrita e construtor vazio.
+**Linha 13-15:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 16:** `public class InsumoRequest {`  
 Declara a classe.

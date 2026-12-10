@@ -38,32 +38,35 @@ Trata quando um parâmetro da URL ou query string tem tipo errado (ex: enviou te
 **Linha 56-59:** `@ExceptionHandler(MissingServletRequestParameterException.class)`  
 Trata quando um parâmetro obrigatório da query string está faltando. Devolve HTTP 400 com "O parâmetro <nome> é obrigatório".
 
-**Linha 61-64:** `@ExceptionHandler(EntityNotFoundException.class)`  
-Trata quando um recurso não é encontrado no banco. A exceção permanece mapeada por compatibilidade, mas os serviços atuais lançam `NotFoundIdException`.
+**Linha 61-64:** `@ExceptionHandler({NoResourceFoundException.class, NoHandlerFoundException.class})`  
+Trata rota inexistente. Devolve HTTP 404 Not Found com "Recurso não encontrado" (antes caía no handler genérico e devolvia 500).
 
-**Linha 66-69:** `@ExceptionHandler(NotFoundIdException.class)`  
+**Linha 66-69:** `@ExceptionHandler(HttpRequestMethodNotSupportedException.class)`  
+Trata método HTTP errado para a rota (ex: `PUT /api/usuarios` sem ID). Devolve HTTP 405 com mensagem padronizada.
+
+**Linha 71-74:** `@ExceptionHandler(HttpMediaTypeNotSupportedException.class)`  
+Trata `Content-Type` não suportado (ex: `text/plain` em vez de `application/json`). Devolve HTTP 415.
+
+**Linha 76-79:** `@ExceptionHandler(NotFoundIdException.class)`  
 Trata quando um recurso não é encontrado pelo ID informado (insumo, fornecedor, setor, usuário, movimentação ou usuário autenticado). Devolve HTTP 404 Not Found com a mensagem da exceção.
 
-**Linha 71-74:** `@ExceptionHandler(BusinessException.class)`  
-Trata violações genéricas de regra de negócio (ex: tipo inválido, unidade imutável, lote/validade em saída, escala inválida). Devolve HTTP 409 Conflict com a mensagem da exceção.
+**Linha 81-84:** `@ExceptionHandler(BusinessException.class)`  
+Trata violações de regra/estado, como unidade imutável após existir movimentação. Devolve HTTP 409 Conflict com a mensagem da exceção.
 
-**Linha 77-80:** `@ExceptionHandler(EstoqueInsuficienteException.class)`  
+**Linha 86-89:** `@ExceptionHandler(EstoqueInsuficienteException.class)`  
 Trata saídas que deixariam o saldo negativo (RN-03). Devolve HTTP 409 Conflict com a mensagem da exceção.
 
-**Linha 82-85:** `@ExceptionHandler(EntidadeDuplicadaException.class)`  
-Trata duplicidade de campo único. Devolve HTTP 409 Conflict com a mensagem da exceção.
-
-**Linha 87-90:** `@ExceptionHandler(AlreadyExistsException.class)`  
+**Linha 91-94:** `@ExceptionHandler(AlreadyExistsException.class)`  
 Trata duplicidade de login, CNPJ ou nome de setor ativo. Devolve HTTP 409 Conflict com a mensagem da exceção.
 
-**Linha 92-95:** `@ExceptionHandler(EntidadeInativaException.class)`  
+**Linha 96-99:** `@ExceptionHandler(EntidadeInativaException.class)`  
 Trata uso de cadastro inativo em operação que exige registro ativo (insumo, fornecedor ou setor). Devolve HTTP 409 Conflict com a mensagem da exceção.
 
-**Linha 97-100:** `@ExceptionHandler(DataIntegrityViolationException.class)`  
-Trata violações de integridade do banco de dados (ex: violação de chave única, chave estrangeira). Devolve HTTP 409 Conflict com mensagem genérica "Operação viola uma restrição de integridade dos dados".
+**Linha 101-105:** `@ExceptionHandler(DataIntegrityViolationException.class)`  
+Trata violações de integridade do banco de dados (ex: violação de chave única, chave estrangeira). Registra um aviso no log e devolve HTTP 409 Conflict com mensagem genérica "Operação viola uma restrição de integridade dos dados".
 
-**Linha 102-105:** `@ExceptionHandler(Exception.class)`  
-Trata qualquer exceção inesperada que não foi capturada pelos handlers acima (erro genérico). Devolve HTTP 500 Internal Server Error com mensagem "Erro interno do servidor". **Não exibe stack trace nem detalhes internos** — por segurança.
+**Linha 107-110:** `@ExceptionHandler(Exception.class)`  
+Trata qualquer exceção inesperada que não foi capturada pelos handlers acima. Registra a exceção no log (`log.error`) e devolve HTTP 500 Internal Server Error com mensagem "Erro interno do servidor". **Não exibe stack trace nem detalhes internos ao cliente** — por segurança.
 
 ---
 
@@ -79,11 +82,12 @@ Trata qualquer exceção inesperada que não foi capturada pelos handlers acima 
   | `HttpMessageNotReadableException` | 400 | "Corpo da requisição inválido..." |
   | `MethodArgumentTypeMismatchException` | 400 | "Parâmetro inválido: id" |
   | `MissingServletRequestParameterException` | 400 | "O parâmetro X é obrigatório" |
-  | `EntityNotFoundException` | 404 | (mantida por compatibilidade) |
+  | `NoResourceFoundException` / `NoHandlerFoundException` | 404 | "Recurso não encontrado" |
+  | `HttpRequestMethodNotSupportedException` | 405 | "Método HTTP não suportado para este recurso" |
+  | `HttpMediaTypeNotSupportedException` | 415 | "Content-Type não suportado; use application/json" |
   | `NotFoundIdException` | 404 | "Insumo não encontrado" |
-  | `BusinessException` | 409 | "A unidadeMedida é imutável e não pode ser alterada" |
+  | `BusinessException` | 409 | "A unidadeMedida é imutável após existir movimentação" |
   | `EstoqueInsuficienteException` | 409 | "Quantidade solicitada superior ao estoque disponível" |
-  | `EntidadeDuplicadaException` | 409 | mensagem da exceção |
   | `AlreadyExistsException` | 409 | "CNPJ já cadastrado" |
   | `EntidadeInativaException` | 409 | "Insumo inativo não pode ser movimentado" |
   | `DataIntegrityViolationException` | 409 | "Operação viola uma restrição de integridade dos dados" |

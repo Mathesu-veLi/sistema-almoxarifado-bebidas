@@ -16,8 +16,8 @@ Este serviço é responsável por verificar quais insumos estão com estoque cr�
 **Linha 15:** `@Service`  
 Marca como um serviço de negócio gerenciado pelo Spring.
 
-**Linha 16:** `@RequiredArgsConstructor` (Lombok)  
-Gera construtor para injetar o `InsumoRepository`.
+**Linha 16:** **Construtor:** injeção de dependência feita por construtor escrito manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 17:** `public class AlertaService {`  
 Declara a classe.

@@ -2,17 +2,17 @@
 
 **Caminho:** `src/main/java/com/senai/bebidas/security/JwtUtil.java`  
 **Pacote:** `com.senai.bebidas.security`  
-**Tipo:** Utilitário de JWT — gera, valida e extrai informações de tokens JWT  
+**Tipo:** Utilitário de JWT — gera e interpreta tokens JWT  
 **Camada:** Segurança
 
 ## Resumo para quem não sabe nada de código
 
-Esta classe é a "ferramenta" que cria e valida os tokens JWT (JSON Web Tokens). Um token JWT é uma string assinada que identifica o usuário autenticado e tem data de expiração. Esta classe:
+Esta classe é a "ferramenta" que cria e interpreta os tokens JWT (JSON Web Tokens). Um token JWT é uma string assinada que identifica o usuário autenticado e tem data de expiração. Esta classe:
 
-1. Lê a chave secreta da propriedade `app.jwt.secret` (configurada no `application.properties`) — nunca fica hardcodeada com um valor real no código.
-2. Gera um token contendo o login do usuário, data de criação e data de expiração (3600 segundos = 1 hora).
+1. Lê a chave secreta da variável de ambiente `APP_JWT_SECRET` (exposta como `app.jwt.secret`) — nenhuma chave real fica versionada no repositório.
+2. Gera um token contendo o login do usuário, data de criação e data de expiração.
 3. Extrai o login de um token recebido.
-4. Verifica se um token é válido e não expirou.
+4. Informa quantos segundos dura o token, para o `LoginResponse` devolver `expiraEm` de acordo com a configuração.
 
 A chave secreta é obrigatória: se não estiver configurada, a aplicação não sobe (para evitar usar uma chave fraca ou improvisada).
 
@@ -20,13 +20,13 @@ A chave secreta é obrigatória: se não estiver configurada, a aplicação não
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 19:** `@Component`  
+**Linha 20:** `@Component`  
 Marca como componente gerenciado pelo Spring.
 
 **Linha 22-23:**  
 `@Value("${app.jwt.secret}")`  
 `private String secret;`  
-Lê a chave secreta JWT da propriedade `app.jwt.secret` (configurada no `application.properties`).
+Lê a chave secreta JWT da propriedade `app.jwt.secret`, que é alimentada pela variável de ambiente `APP_JWT_SECRET`.
 
 **Linha 25-26:**  
 `@Value("${app.jwt.expiration:3600000}")`  
@@ -51,26 +51,20 @@ Gera um token JWT contendo:
 **Linha 62-64:** `public String extractUsername(String token) {`  
 Extrai o login (subject) de um token usando `extractClaim`.
 
-**Linha 66-68:** `public Date extractExpiration(String token) {`  
-Extrai a data de expiração do token.
+**Linha 66-68:** `public long getExpirationSeconds() {`  
+Converte `app.jwt.expiration` de milissegundos para segundos. O `AuthController` usa esse valor no `expiraEm` da resposta de login, em vez de um número fixo.
 
 **Linha 70-73:** `public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {`  
 Método genérico que extrai qualquer dado (claim) do token. Extrai todas as reivindicações (`extractAllClaims`) e aplica a função de resolução informada.
 
 **Linha 75-81:** `private Claims extractAllClaims(String token) {`  
-Usa o parser JWT para verificar a assinatura com a chave secreta, parsear o token assinado e retornar o payload (reivindicações).
-
-**Linha 83-86:** `public boolean isTokenValid(String token, UserDetails userDetails) {`  
-Verifica se o token é válido: o login extraído deve coincidir com o login do `UserDetails` e o token não pode estar expirado.
-
-**Linha 88-90:** `private boolean isTokenExpired(String token) {`  
-Retorna `true` se a data de expiração do token for anterior à data/hora atual (ou seja, já expirou).
+Usa o parser JWT para verificar a assinatura com a chave secreta, parsear o token assinado e retornar o payload (reivindicações). Token inválido ou expirado lança exceção, capturada pelo `JwtAuthFilter`.
 
 ---
 
 ## Relação com o contrato da API e regras de negócio
 
-- **Token expira em 3600 segundos** (conforme contrato e AGENTS.md).
-- **Chave secreta:** configurada em `app.jwt.secret` no `application.properties` (valor de exemplo versionado; trocar por uma chave real antes de usar em produção). Nunca versionar uma chave real no Git.
+- **Token expira em 3600 segundos** (conforme contrato), configurado em `app.jwt.expiration`.
+- **Chave secreta:** vem de `APP_JWT_SECRET`, sem valor padrão versionado. O `application.properties` só define `app.jwt.secret=${APP_JWT_SECRET:}`; sem a variável, o `@PostConstruct` impede a inicialização.
 - **RN-14:** Cadastro e login são públicos; demais endpoints exigem JWT (validado por este utilitário via `JwtAuthFilter`).
 - **Corpo do erro de token inválido/expirado:** 401 com `"Autenticação necessária"` (tratado pelo `JwtAuthFilter`).

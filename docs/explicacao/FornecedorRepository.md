@@ -7,7 +7,7 @@
 
 ## Resumo para quem não sabe nada de código
 
-Este é um "acesso ao banco de dados" para fornecedores. Ele é uma interface (não uma classe comum) que estende `JpaRepository`, o que significa que o Spring cria automaticamente os métodos para salvar, buscar, atualizar e excluir fornecedores no banco MySQL, sem que alguém precise escrever SQL. Além desses métodos automáticos, esta interface declara métodos personalizados: verificar se um CNPJ já existe, e listar fornecedores apenas ativos ou apenas inativos.
+Este é um "acesso ao banco de dados" para fornecedores. Ele é uma interface (não uma classe comum) que estende `JpaRepository`, o que significa que o Spring cria automaticamente os métodos para salvar, buscar, atualizar e excluir fornecedores no banco (H2 em execução, MySQL apenas no schema de modelagem), sem que alguém precise escrever SQL. Além desses métodos automáticos, esta interface declara métodos personalizados: verificar se um CNPJ já existe, e listar fornecedores apenas ativos ou apenas inativos.
 
 ---
 
@@ -16,10 +16,8 @@ Este é um "acesso ao banco de dados" para fornecedores. Ele é uma interface (n
 **Linha 11:** `@Repository`  
 Marca esta interface como um componente de acesso a dados do Spring. O Spring reconhece e gerencia automaticamente.
 
-**Linha 12:** `public interface FornecedorRepository extends JpaRepository<Fornecedor, Long>, JpaSpecificationExecutor<Fornecedor> {`  
-Declara a interface. Ela estende:
-- `JpaRepository<Fornecedor, Long>`: fornece métodos automáticos de CRUD (salvar, buscar por ID, deletar, etc.) para a entidade `Fornecedor`, usando `Long` como tipo do ID.
-- `JpaSpecificationExecutor<Fornecedor>`: permite fazer consultas mais complexas e dinâmicas (usadas pelo serviço de movimentação, por exemplo).
+**Linha 12:** `public interface FornecedorRepository extends JpaRepository<Fornecedor, Long> {`  
+Declara a interface. Ela estende `JpaRepository<Fornecedor, Long>`, que fornece métodos automáticos de CRUD (salvar, buscar por ID, deletar, etc.) para a entidade `Fornecedor`, usando `Long` como tipo do ID.
 
 **Linha 14:** `boolean existsByCnpj(String cnpj);`  
 Método derivado do Spring Data. O Spring cria automaticamente uma consulta SQL que verifica se já existe um fornecedor com esse CNPJ. Retorna `true` se existir, `false` se não. Usado para impedir CNPJ duplicado.

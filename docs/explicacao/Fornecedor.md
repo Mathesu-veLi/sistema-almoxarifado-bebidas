@@ -7,7 +7,7 @@
 
 ## Resumo para quem não sabe nada de código
 
-Esta classe representa um fornecedor no banco de dados. Cada atributo da classe corresponde a uma coluna da tabela `fornecedores`. O Spring Data JPA/Hibernate usa esta classe para salvar, buscar, atualizar e excluir fornecedores no banco MySQL. É a representação "interna" do fornecedor (diferente do `FornecedorDTO`, que é o que sai para o cliente).
+Esta classe representa um fornecedor no banco de dados. Cada atributo da classe corresponde a uma coluna da tabela `fornecedores`. O Spring Data JPA/Hibernate usa esta classe para salvar, buscar, atualizar e excluir fornecedores no banco (H2 em execução, MySQL apenas no schema de modelagem). É a representação "interna" do fornecedor (diferente do `FornecedorDTO`, que é o que sai para o cliente).
 
 ---
 
@@ -19,11 +19,11 @@ Diz ao Hibernate que esta classe é uma entidade JPA, ou seja, corresponde a uma
 **Linha 14:** `@Table(name = "fornecedores")`  
 Define o nome da tabela no banco: `fornecedores`.
 
-**Linha 15-16:** `@Getter`, `@Setter` (Lombok)  
-Gera métodos para ler e escrever cada campo.
+**Linha 15-16:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 17:** `@NoArgsConstructor` (Lombok)  
-Gera um construtor sem argumentos, exigido pelo Hibernate.
+**Linha 17:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 18:** `public class Fornecedor {`  
 Declara a classe.

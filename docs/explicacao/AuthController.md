@@ -19,8 +19,8 @@ Classe controller REST que devolve JSON.
 **Linha 21:** `@RequestMapping("/api/auth")`  
 Caminho base: `/api/auth`. O endpoint completo fica `/api/auth/login`.
 
-**Linha 22:** `@RequiredArgsConstructor` (Lombok)  
-Gera construtor para injetar os três serviços/dependências finais: `AuthenticationManager`, `JwtUtil` e `UserDetailsServiceImpl`.
+**Linha 22:** **Construtor:** injeção de dependência feita por construtor escrito manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 23:** `public class AuthController {`  
 Declara a classe.

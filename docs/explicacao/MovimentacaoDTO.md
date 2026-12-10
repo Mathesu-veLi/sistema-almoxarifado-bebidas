@@ -13,8 +13,8 @@ Este é um "pacote de dados" que representa uma movimentação de estoque (entra
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 12-15:** `@Getter`, `@Setter`, `@NoArgsConstructor`, `@AllArgsConstructor` (Lombok)  
-Gera métodos de leitura/escrita, construtor vazio e construtor com todos os campos.
+**Linha 12-15:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 16:** `public class MovimentacaoDTO {`  
 Declara a classe.

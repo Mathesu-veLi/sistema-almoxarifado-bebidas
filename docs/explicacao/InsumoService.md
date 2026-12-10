@@ -21,7 +21,7 @@ Este serviço contém as regras de negócio dos insumos (matérias-primas e prod
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 24-28:** `@Service`, `@RequiredArgsConstructor`  
+**Linha 24-28:** `@Service` e construtor escrito manualmente (sem Lombok).
 Injeta `InsumoRepository`, `FornecedorRepository` e `MovimentacaoRepository`.
 
 **Linha 30-51:** `@Transactional public InsumoDTO cadastrar(InsumoRequest request) {`  

@@ -13,8 +13,8 @@ Este é o "formulário" que o front-end preenche para criar ou atualizar um forn
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 10-12:** `@Getter`, `@Setter`, `@NoArgsConstructor` (Lombok)  
-Gera métodos de leitura/escrita e construtor vazio.
+**Linha 10-12:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 13:** `public class FornecedorRequest {`  
 Declara a classe.

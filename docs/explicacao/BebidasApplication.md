@@ -10,7 +10,7 @@
 Esta é a "porta de entrada" da aplicação. Quando alguém executa o programa, este é o primeiro código que roda. Ela contém o método `main`, que é o ponto de partida de qualquer programa Java. A anotação `@SpringBootApplication` diz ao Spring que esta é a classe principal da aplicação Spring Boot, que deve:
 1. Escanear todos os pacotes abaixo dela (`com.senai.bebidas`) para encontrar controllers, services, repositories, configurações de segurança, etc.
 2. Configurar automaticamente o banco de dados, a web, o JPA, a segurança e outras funcionalidades.
-3. Iniciar o servidor web embarcado (Tomcat) na porta configurada (8081).
+3. Iniciar o servidor web embarcado (Tomcat) na porta configurada (8080).
 
 ---
 
@@ -38,6 +38,6 @@ Fecha a classe.
 
 ## Como executar
 
-1. Tenha o MySQL rodando em `localhost:3306` com o banco `bebidas_db` (ou deixe `createDatabaseIfNotExist=true` criar automaticamente).
+1. Defina a variável de ambiente `APP_JWT_SECRET` com uma chave Base64 de pelo menos 32 bytes (sem ela a aplicação não sobe).
 2. Execute: `./mvnw spring-boot:run` ou `mvn spring-boot:run` na pasta do projeto.
-3. A aplicação sobe na porta `8081` (configurado em `application.properties`). A chave JWT vem com um valor de exemplo no `application.properties`; troque por uma chave real antes de usar em produção.
+3. A aplicação sobe na porta `8080` com H2 em memória (banco vazio, sem seed).

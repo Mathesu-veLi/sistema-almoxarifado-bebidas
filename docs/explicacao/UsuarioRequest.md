@@ -13,8 +13,8 @@ Este é o "formulário de cadastro de usuário" que o front-end envia quando que
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 9-11:** `@Getter`, `@Setter`, `@NoArgsConstructor` (Lombok)  
-Gera métodos de leitura/escrita e construtor vazio.
+**Linha 9-11:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 12:** `public class UsuarioRequest {`  
 Declara a classe.

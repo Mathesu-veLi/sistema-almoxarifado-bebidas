@@ -17,7 +17,7 @@ Este é o serviço mais importante do sistema: ele registra movimentações de e
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 31-32:** `@Service`, `@RequiredArgsConstructor`  
+**Linha 31-32:** `@Service` e construtor escrito manualmente (sem Lombok).
 Injeta `InsumoRepository`, `MovimentacaoRepository`, `SetorRepository` e `UsuarioRepository`.
 
 **Linha 40-56:** `@Transactional public MovimentacaoDTO registrar(MovimentacaoRequest request, Long usuarioIdAutenticado) {`  

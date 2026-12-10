@@ -16,8 +16,8 @@ Este é um "acesso ao banco de dados" para setores. Além dos métodos automáti
 **Linha 11:** `@Repository`  
 Marca como componente de acesso a dados do Spring.
 
-**Linha 12:** `public interface SetorRepository extends JpaRepository<Setor, Long>, JpaSpecificationExecutor<Setor> {`  
-Interface que estende `JpaRepository<Setor, Long>` (CRUD automático para `Setor` com ID `Long`) e `JpaSpecificationExecutor` (consultas complexas).
+**Linha 11:** `public interface SetorRepository extends JpaRepository<Setor, Long> {`  
+Interface que estende `JpaRepository<Setor, Long>` (CRUD automático para `Setor` com ID `Long`).
 
 **Linha 14-15:**  
 `@Query("SELECT s FROM Setor s WHERE s.ativo = true")`  
@@ -29,12 +29,17 @@ Consulta JPQL que busca todos os setores ativos. Retorna uma lista.
 `List<Setor> findByAtivoFalse();`  
 Consulta JPQL que busca todos os setores inativos. Retorna uma lista.
 
-**Linha 20-21:**  
+**Linha 19-20:**  
 `@Query("SELECT COUNT(s) > 0 FROM Setor s WHERE s.nome = :nome AND s.ativo = true")`  
 `boolean existsByNomeAndAtivoTrue(@Param("nome") String nome);`  
 Consulta JPQL que verifica se já existe um setor **ativo** com o nome informado. Retorna `true` se existir, `false` se não. Usado no `SetorService` para impedir cadastro de nome duplicado entre setores ativos. O `@Param("nome")` liga o parâmetro do método ao parâmetro da consulta.
 
-**Linha 22:** `}`  
+**Linha 22-23:**  
+`@Query("SELECT COUNT(s) > 0 FROM Setor s WHERE s.nome = :nome AND s.ativo = true AND s.id <> :id")`  
+`boolean existsByNomeAndAtivoTrueAndIdNot(@Param("nome") String nome, @Param("id") Long id);`  
+Mesma verificação, mas ignorando o próprio setor que está sendo atualizado (evita falso duplicado no PUT).
+
+**Linha 24:** `}`  
 Fecha a interface.
 
 ---

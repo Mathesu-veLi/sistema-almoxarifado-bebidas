@@ -19,8 +19,8 @@ Diz ao Hibernate que esta classe é uma entidade JPA.
 **Linha 21:** `@Table(name = "movimentacoes")`  
 Define o nome da tabela no banco: `movimentacoes`.
 
-**Linha 22-24:** `@Getter`, `@Setter`, `@NoArgsConstructor` (Lombok)  
-Gera leitura/escrita de campos, construtor vazio.
+**Linha 22-24:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 25:** `public class Movimentacao {`  
 Declara a classe.

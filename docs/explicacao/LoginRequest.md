@@ -13,8 +13,8 @@ Este é o "formulário de login" que o front-end envia quando o usuário quer se
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 8-10:** `@Getter`, `@Setter`, `@NoArgsConstructor` (Lombok)  
-Gera métodos de leitura/escrita e construtor vazio.
+**Linha 8-10:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 11:** `public class LoginRequest {`  
 Declara a classe.

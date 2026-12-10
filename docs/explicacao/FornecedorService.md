@@ -20,7 +20,7 @@ Este serviço contém as regras de negócio dos fornecedores. Ele:
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 21-22:** `@Service`, `@RequiredArgsConstructor`  
+**Linha 21-22:** `@Service` e construtor escrito manualmente (sem Lombok).
 Marca como serviço e injeta `FornecedorRepository` e `InsumoRepository`.
 
 **Linha 25-26:**  

@@ -19,8 +19,8 @@ Diz ao Hibernate que esta classe é uma entidade JPA (corresponde a uma tabela d
 **Linha 19:** `@Table(name = "insumos")`  
 Define o nome da tabela no banco: `insumos`.
 
-**Linha 20-22:** `@Getter`, `@Setter`, `@NoArgsConstructor` (Lombok)  
-Gera leitura/escrita de campos, construtor vazio.
+**Linha 20-22:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 23:** `public class Insumo {`  
 Declara a classe.

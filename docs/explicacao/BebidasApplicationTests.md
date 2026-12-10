@@ -12,7 +12,7 @@ Este é um teste simples que serve para confirmar que a aplicação inicia sem e
 
 Linha 7: `@SpringBootTest` — anotação do Spring Boot que carrega o contexto completo da aplicação para teste. É um teste de integração (não unitário isolado).
 
-Linha 8: `@ActiveProfiles("test")` — ativa o perfil de teste ("test"), que pode usar configurações diferentes (ex: banco H2 em memória em vez do MySQL).
+Linha 8: `@ActiveProfiles("test")` — ativa o perfil de teste ("test"), que pode usar configurações diferentes das de produção.
 
 Linha 9: `class BebidasApplicationTests {` — declara a classe de teste.
 
@@ -82,13 +82,16 @@ Abaixo está a lista de todos os arquivos explicados na pasta `docs/explicacao/`
 44. `UsuarioService.md`
 
 ## Exceções (erros da aplicação)
-45. `BusinessException.md`
-46. `EntityNotFoundException.md`
-47. `GlobalExceptionHandler.md`
-48. `ValidationException.md`
+45. `AlreadyExistsException.md`
+46. `BusinessException.md`
+47. `EntidadeInativaException.md`
+48. `EstoqueInsuficienteException.md`
+49. `GlobalExceptionHandler.md`
+50. `NotFoundIdException.md`
+51. `ValidationException.md`
 
 ## Utilitário
-49. `FiltroAtivo.md`
+52. `FiltroAtivo.md`
 
 ## Classe principal e configurações
 50. `BebidasApplication.md`

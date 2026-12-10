@@ -19,31 +19,24 @@ Este controller gerencia o lançamento de movimentações de estoque (entradas e
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 18-30:** Declaração da classe com `@RestController`, `@RequestMapping("/api/movimentacoes")`, `@RequiredArgsConstructor`.  
-Campos injetados: `MovimentacaoService movimentacaoService`, `UsuarioService usuarioService`, `JwtUtil jwtUtil`.
+**Linha 18-30:** Classe com `@RestController`, `@RequestMapping("/api/movimentacoes")` e construtor escrito manualmente (sem Lombok).
+Campo injetado: `MovimentacaoService movimentacaoService`.
 
-**Linha 37-46:** `registrar` (POST)  
-**Linha 37:** `@PostMapping` — `POST /api/movimentacoes`.  
-**Linha 38:** Recebe `MovimentacaoRequest` validado e o cabeçalho `Authorization`.  
-**Linha 40:** `extrairToken(authorization)` — pega o token JWT do cabeçalho (formato "Bearer <token>").  
-**Linha 41:** `jwtUtil.extractUsername(token)` — extrai o login do usuário do token.  
-**Linha 42:** `usuarioService.buscarPorLogin(login).getId()` — busca o ID do usuário autenticado.  
-**Linha 44:** `movimentacaoService.registrar(request, usuarioId)` — executa o lançamento no serviço.  
-**Linha 45:** Devolve 201 Created com o DTO da movimentação.
+**Linha 32-40:** `registrar` (POST)  
+**Linha 32:** `@PostMapping` — `POST /api/movimentacoes`.  
+**Linha 33:** Recebe `MovimentacaoRequest` validado e o usuário autenticado via `@AuthenticationPrincipal UserDetailsImpl usuario`.  
+**Linha 35:** `movimentacaoService.registrar(request, usuario.getId())` — executa o lançamento usando o ID que veio do JWT, sem reparsear o token.  
+**Linha 36:** Devolve 201 Created com o DTO da movimentação.
 
-**Linha 53-68:** `listar` (GET lista)  
-**Linha 54:** `@GetMapping` — `GET /api/movimentacoes`.  
-**Linha 55-60:** Parâmetros opcionais de filtro: `insumoId`, `setorId`, `usuarioId`, `tipo`, `dataInicio`, `dataFim`.  
-**Linha 62-64:** Valida que `dataInicio` não seja posterior a `dataFim` (se ambos informados). Se for, lança `ValidationException` (400).  
-**Linha 65-67:** Chama `movimentacaoService.listar(...)` e devolve 200 OK com a lista.
+**Linha 43-57:** `listar` (GET lista)  
+**Linha 43:** `@GetMapping` — `GET /api/movimentacoes`.  
+**Linha 44-50:** Parâmetros opcionais de filtro: `insumoId`, `setorId`, `usuarioId`, `tipo`, `dataInicio`, `dataFim`.  
+**Linha 51-53:** Valida que `dataInicio` não seja posterior a `dataFim` (se ambos informados). Se for, lança `ValidationException` (400).  
+**Linha 54-56:** Chama `movimentacaoService.listar(...)` e devolve 200 OK com a lista.
 
-**Linha 73-77:** `buscarPorId`  
-**Linha 74:** `@GetMapping("/{id}")` — `GET /api/movimentacoes/{id}`.  
-**Linha 75:** Busca no serviço e devolve 200 OK.
-
-**Linha 82-87:** `extrairToken` (método privado)  
-**Linha 83:** Se o cabeçalho for nulo ou não começar com "Bearer ", lança exceção.  
-**Linha 86:** Remove o prefixo "Bearer " e devolve só o token.
+**Linha 59-63:** `buscarPorId`  
+**Linha 60:** `@GetMapping("/{id}")` — `GET /api/movimentacoes/{id}`.  
+**Linha 61:** Busca no serviço e devolve 200 OK.
 
 ---
 

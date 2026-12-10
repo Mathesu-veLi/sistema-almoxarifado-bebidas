@@ -16,8 +16,8 @@ O Spring Security precisa saber como buscar um usuário no banco quando alguém 
 **Linha 11:** `@Service`  
 Marca como um serviço gerenciado pelo Spring.
 
-**Linha 12:** `@RequiredArgsConstructor` (Lombok)  
-Gera construtor para injetar o `UsuarioRepository`.
+**Linha 12:** **Construtor:** injeção de dependência feita por construtor escrito manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 13:** `public class UserDetailsServiceImpl implements UserDetailsService {`  
 Declara a classe implementando `UserDetailsService` do Spring Security.

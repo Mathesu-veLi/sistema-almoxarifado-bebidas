@@ -13,8 +13,8 @@ Este é o "comprovante de login" que a API devolve quando o usuário se autentic
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 8-11:** `@Getter`, `@Setter`, `@NoArgsConstructor`, `@AllArgsConstructor` (Lombok)  
-Gera métodos de leitura/escrita, construtor vazio e construtor com todos os campos.
+**Linha 8-11:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 12:** `public class LoginResponse {`  
 Declara a classe.

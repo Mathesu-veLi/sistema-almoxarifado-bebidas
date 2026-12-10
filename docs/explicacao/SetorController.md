@@ -21,7 +21,7 @@ Todos exigem JWT.
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 16-21:** Declaração da classe com `@RestController`, `@RequestMapping("/api/setores")`, `@RequiredArgsConstructor`.  
+**Linha 16-21:** Classe com `@RestController`, `@RequestMapping("/api/setores")` e construtor escrito manualmente (sem Lombok).
 Campo: `private final SetorService setorService;`
 
 **Linha 23-27:** `cadastrar`  

@@ -13,8 +13,8 @@ Este é o "formulário" que o front-end preenche para criar ou atualizar um seto
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 9-11:** `@Getter`, `@Setter`, `@NoArgsConstructor` (Lombok)  
-Gera métodos de leitura/escrita e construtor vazio.
+**Linha 9-11:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 12:** `public class SetorRequest {`  
 Declara a classe.

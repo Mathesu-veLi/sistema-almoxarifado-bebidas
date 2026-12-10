@@ -13,8 +13,8 @@ Este é o "formulário de lançamento de estoque" que o front-end preenche para 
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 11-17:** `@Getter`, `@Setter`, `@NoArgsConstructor` (Lombok)  
-Gera métodos de leitura/escrita e construtor vazio. Comentário no cabeçalho explica que o DTO não recebe `usuarioId` (vem do JWT) nem `saldoAnterior`/`saldoAtual` (calculados pelo servidor).
+**Linha 11-17:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 18:** `public class MovimentacaoRequest {`  
 Declara a classe.

@@ -21,8 +21,8 @@ Este é um "acesso ao banco de dados" para insumos. Além dos métodos automáti
 **Linha 14:** `@Repository`  
 Marca como componente de acesso a dados do Spring.
 
-**Linha 15:** `public interface InsumoRepository extends JpaRepository<Insumo, Long>, JpaSpecificationExecutor<Insumo> {`  
-Interface que estende `JpaRepository<Insumo, Long>` (CRUD automático para `Insumo` com ID `Long`) e `JpaSpecificationExecutor` (consultas complexas).
+**Linha 14:** `public interface InsumoRepository extends JpaRepository<Insumo, Long> {`  
+Interface que estende `JpaRepository<Insumo, Long>` (CRUD automático para `Insumo` com ID `Long`).
 
 **Linha 17-18:**  
 `@Query("SELECT i FROM Insumo i WHERE (:nome IS NULL OR LOWER(i.nome) LIKE CONCAT('%', LOWER(:nome), '%')) AND (:ativo IS NULL OR i.ativo = :ativo) ORDER BY i.nome ASC")`  

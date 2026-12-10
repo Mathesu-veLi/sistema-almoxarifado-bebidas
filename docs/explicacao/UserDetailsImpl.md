@@ -13,8 +13,8 @@ O Spring Security precisa de um objeto que implemente a interface `UserDetails` 
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 13-14:** `@Getter`, `@AllArgsConstructor` (Lombok)  
-Gera métodos de leitura (getters) e um construtor que recebe todos os campos.
+**Linha 13-14:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 15:** `public class UserDetailsImpl implements UserDetails {`  
 Declara a classe implementando `UserDetails` do Spring Security.

@@ -13,8 +13,8 @@ Este é o "formulário padrão de erro" que a API devolve sempre que algo dá er
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 9-12:** `@Getter`, `@Setter`, `@NoArgsConstructor`, `@AllArgsConstructor` (Lombok)  
-Gera métodos de leitura/escrita, construtor vazio e construtor com todos os campos.
+**Linha 9-12:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 13:** `public class MensagemErroDTO {`  
 Declara a classe.

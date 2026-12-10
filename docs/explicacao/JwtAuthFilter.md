@@ -16,8 +16,8 @@ Este é um "filtro" que fica entre o cliente e os controladores da API. Toda req
 **Linha 25:** `@Component`  
 Marca a classe como um componente gerenciado pelo Spring.
 
-**Linha 26:** `@RequiredArgsConstructor` (Lombok)  
-Gera construtor para injetar `JwtUtil` e `UsuarioRepository`.
+**Linha 26:** **Construtor:** injeção de dependência feita por construtor escrito manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 27:** `public class JwtAuthFilter extends OncePerRequestFilter {`  
 Estende `OncePerRequestFilter`, um filtro do Spring que garante que a lógica seja executada uma vez por requisição (evita duplicação).
@@ -54,14 +54,14 @@ Busca o usuário no banco pelo login extraído do token.
 `if (usuario == null || !usuario.isAtivo()) {`  
 Se o usuário não existe ou está inativo, não pode acessar rotas protegidas nem com token válido. O filtro responde diretamente com 401:
 - Define status HTTP 401.
-- Define content type como `application/json`.
+- Define content type como `application/json` e charset UTF-8.
 - Cria um `MensagemErroDTO` com status 401, mensagem "Autenticação necessária" e timestamp atual.
 - Converte o DTO para JSON com `ObjectMapper` e escreve na resposta.
 - `return;` — encerra o filro aqui, não deixa a requisição seguir.
 
 **Linha 62-67:**  
-`UserDetails userDetails = User.builder() .username(usuario.getLogin()) .password("") .roles("USUARIO") .build();`  
-Cria um objeto `UserDetails` do Spring Security com o login do usuário, senha vazia (não é usada aqui) e papel "USUARIO".
+`UserDetails userDetails = UserDetailsImpl.build(usuario);`  
+Converte a entidade `Usuario` para o `UserDetailsImpl` do Spring Security. Esse objeto carrega o `id`, o `login`, o hash da senha e o estado ativo do usuário, permitindo que os controllers obtenham o ID autenticado pelo `@AuthenticationPrincipal` sem reprocessar o token.
 
 **Linha 69-73:**  
 `UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());`  

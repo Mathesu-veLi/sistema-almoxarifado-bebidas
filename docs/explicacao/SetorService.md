@@ -20,7 +20,7 @@ Este serviço contém as regras de negócio dos setores (departamentos/áreas da
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 21-22:** `@Service`, `@RequiredArgsConstructor`  
+**Linha 21-22:** `@Service` e construtor escrito manualmente (sem Lombok).
 Injeta `SetorRepository` e `MovimentacaoRepository`.
 
 **Linha 24-25:**  

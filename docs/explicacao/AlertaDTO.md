@@ -13,11 +13,11 @@ Este é um "pacote de dados" que leva informações de um alerta de estoque crí
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 9-12:** `@Getter`, `@Setter`, `@NoArgsConstructor`, `@AllArgsConstructor` (Lombok)  
-Anotações que geram automaticamente:
-- `@Getter` e `@Setter`: métodos para ler e escrever cada campo.
-- `@NoArgsConstructor`: construtor sem argumentos.
-- `@AllArgsConstructor`: construtor que recebe todos os campos como argumento.
+**Linha 9-12:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
+- Getter e setter: métodos para ler e escrever cada campo, escritos manualmente.
+- Construtor sem argumentos, escrito manualmente (exigido pelo Hibernate/Jackson).
+- Construtor que recebe todos os campos como argumento, escrito manualmente.
 
 **Linha 13:** `public class AlertaDTO {`  
 Declara a classe.

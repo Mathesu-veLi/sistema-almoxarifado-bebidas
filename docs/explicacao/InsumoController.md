@@ -21,7 +21,7 @@ Todos exigem JWT.
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 15-18:** Declaração da classe com `@RestController`, `@RequestMapping("/api/insumos")` e `@RequiredArgsConstructor`.
+**Linha 15-18:** Classe com `@RestController`, `@RequestMapping("/api/insumos")` e construtor escrito manualmente (sem Lombok).
 
 **Linha 20:** `private final InsumoService insumoService;` — serviço de regras de negócio de insumo.
 

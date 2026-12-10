@@ -19,14 +19,14 @@ Diz ao Spring que esta classe é um controller REST. Os métodos dela respondem 
 **Linha 14:** `@RequestMapping("/api/alertas")`  
 Define o caminho base de todos os endpoints desta classe. Qualquer requisição que comece com `/api/alertas` será direcionada para cá.
 
-**Linha 15:** `@RequiredArgsConstructor` (Lombok)  
-Gera automaticamente um construtor que recebe todos os campos marcados como `final`. Assim, o Spring pode injetar o `AlertaService` automaticamente.
+**Linha 15:** **Construtor:** injeção de dependência feita por construtor escrito manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 16:** `public class AlertaController {`  
 Declara a classe.
 
 **Linha 18:** `private final AlertaService alertaService;`  
-Declara um campo que guarda a referência ao serviço de alertas. É `final` porque não muda depois de inicializado. O Spring preenche esse campo via injeção de dependência (graças ao `@RequiredArgsConstructor`).
+Declara um campo que guarda a referência ao serviço de alertas. É `final` porque não muda depois de inicializado. O Spring preenche esse campo via injeção de dependência pelo construtor escrito manualmente.
 
 **Linha 20:** `@GetMapping("/estoque")`  
 Mapeia requisições `GET` para o caminho completo `/api/alertas/estoque` (base + `/estoque`).

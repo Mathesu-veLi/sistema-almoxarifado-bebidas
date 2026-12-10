@@ -27,8 +27,8 @@ Classe controller REST.
 **Linha 17:** `@RequestMapping("/api/fornecedores")`  
 Caminho base dos endpoints de fornecedor.
 
-**Linha 18:** `@RequiredArgsConstructor` (Lombok)  
-Gera construtor para injetar o `FornecedorService`.
+**Linha 18:** **Construtor:** injeção de dependência feita por construtor escrito manualmente, sem Lombok.
+O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
 **Linha 19:** `public class FornecedorController {`  
 Declara a classe.

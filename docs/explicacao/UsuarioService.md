@@ -21,7 +21,7 @@ Este serviço contém as regras de negócio dos usuários do sistema. Ele:
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 21-22:** `@Service`, `@RequiredArgsConstructor`  
+**Linha 21-22:** `@Service` e construtor escrito manualmente (sem Lombok).
 Marca a classe como serviço e gera o construtor com os campos `final`.
 
 **Linha 25-26:**  
