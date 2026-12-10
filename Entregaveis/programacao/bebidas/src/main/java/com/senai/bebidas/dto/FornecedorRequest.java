@@ -5,7 +5,6 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public class FornecedorRequest {
-
     @NotBlank(message = "O campo nome é obrigatório")
     @Size(max = 150, message = "O nome deve ter no máximo 150 caracteres")
     private String nome;
