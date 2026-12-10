@@ -1,7 +1,9 @@
 package com.senai.bebidas.dto;
 
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -11,21 +13,23 @@ import java.time.LocalDate;
  */
 public class MovimentacaoRequest {
 
-    @NotNull(message = "O campo insumoId e obrigatorio")
+    @NotNull(message = "O campo insumoId é obrigatório")
     private Long insumoId;
 
-    @NotNull(message = "O campo tipo e obrigatorio")
+    @NotNull(message = "O campo tipo é obrigatório")
     private String tipo;
 
-    @NotNull(message = "O campo quantidade e obrigatorio")
+    @NotNull(message = "O campo quantidade é obrigatório")
     @Positive(message = "A quantidade deve ser maior que zero")
+    @Digits(integer = 12, fraction = 3, message = "A quantidade deve ter no máximo 3 casas decimais")
     private BigDecimal quantidade;
 
     private Long setorId;
 
-    @NotNull(message = "O campo dataMovimentacao e obrigatorio")
+    @NotNull(message = "O campo dataMovimentacao é obrigatório")
     private LocalDate dataMovimentacao;
 
+    @Size(max = 50, message = "O lote deve ter no máximo 50 caracteres")
     private String lote;
 
     private LocalDate validade;

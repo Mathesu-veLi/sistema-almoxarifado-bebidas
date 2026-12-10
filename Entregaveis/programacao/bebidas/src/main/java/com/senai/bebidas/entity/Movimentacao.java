@@ -49,7 +49,7 @@ public class Movimentacao {
     @Column(name = "data_movimentacao", nullable = false)
     private LocalDate dataMovimentacao;
 
-    @Column(name = "data_registro", nullable = false, columnDefinition = "TIMESTAMP WITH TIME ZONE")
+    @Column(name = "data_registro", nullable = false)
     private OffsetDateTime dataRegistro;
 
     @Column(name = "lote", length = 50)
