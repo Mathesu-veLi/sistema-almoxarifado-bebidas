@@ -38,7 +38,8 @@ CREATE TABLE fornecedores (
     telefone  VARCHAR(20)  NULL,
     ativo     BOOLEAN      NOT NULL DEFAULT TRUE,
     PRIMARY KEY (id),
-    CONSTRAINT uk_fornecedores_cnpj UNIQUE (cnpj)
+    CONSTRAINT uk_fornecedores_cnpj UNIQUE (cnpj),
+    CONSTRAINT ck_fornecedores_cnpj_digitos CHECK (REGEXP_LIKE(cnpj, '^[0-9]{14}$'))
 );
 
 CREATE TABLE insumos (
@@ -69,9 +70,8 @@ CREATE TABLE movimentacoes (
     setor_id          BIGINT       NULL, -- obrigatorio em SAIDA (setor ativo); opcional em ENTRADA;
     usuario_id        BIGINT       NOT NULL,         -- vem do JWT, nunca do corpo
     data_movimentacao DATE         NOT NULL,
-    -- TIMESTAMP guarda o instante; H2 nao tem TIMESTAMP WITH TIME ZONE nativo
-    -- com a mesma semântica do MySQL. A aplicacao grava OffsetDateTime com fuso -03:00.
-    data_registro     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- TIMESTAMP WITH TIME ZONE mantem o fuso gravado pela aplicacao (OffsetDateTime).
+    data_registro     TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     lote              VARCHAR(50)  NULL, -- lote/validade: opcionais, apenas em ENTRADA, sem saldo por lote.
     validade          DATE         NULL,
     saldo_anterior    DECIMAL(15,3) NOT NULL,
