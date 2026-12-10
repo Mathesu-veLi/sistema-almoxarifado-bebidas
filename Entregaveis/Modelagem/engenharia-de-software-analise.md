@@ -5,7 +5,7 @@
 **Disciplina:** Engenharia de Software  
 **Entrega:** Análise das práticas, modelos, processos e princípios aplicados no desenvolvimento do projeto, com proposta de melhorias.
 
-> **Nota da equipe:** este documento foi produzido pelos autores com apoio do agente do OpenCode. Ele não altera o contrato da API, nem os diagramas, nem o código do backend. Todas as afirmações abaixo se referem ao que a equipe realmente realizou no repositório (pastas `Entregaveis/`, `docs/`, `Diversos/TODO.md` e `engenharia_de_software.md`).
+> **Nota da equipe:** este documento foi produzido pelos autores com apoio do agente do OpenCode. Ele não altera o contrato da API, nem os diagramas, nem o código do backend. Todas as afirmações abaixo se referem ao que a equipe realmente realizou no repositório (pastas `Entregaveis/`, `docs/` e `Diversos/TODO.md`).
 
 ---
 
@@ -21,7 +21,7 @@ O que a API faz:
 - Consulta de **alertas de estoque crítico** (`GET /api/alertas/estoque`).
 - Inativação lógica de cadastros, preservando o histórico de movimentações.
 
-Tecnologias utilizadas: **Java + Spring Boot**, **Spring Data JPA + Hibernate**, **MySQL**, **Maven**, **Spring Security + JWT**, **Lombok**, **Postman** e **Git/GitHub**.
+Tecnologias utilizadas: **Java 21 + Spring Boot**, **Spring Data JPA + Hibernate**, **H2 em memória** (execução) e **MySQL 8** (schema de modelagem), **Maven**, **Spring Security + JWT**, **Postman** e **Git/GitHub**.
 
 As 26 operações do contrato estão organizadas em 6 grupos: usuários/auth (7), setores (5), fornecedores (5), insumos (5), movimentações (3) e alertas (1). As regras de negócio vão de **RN-01 a RN-16**, e os testes mínimos são os casos **CT01 a CT22**.
 
@@ -41,7 +41,7 @@ A indústria de bebidas precisa controlar o estoque de insumos do almoxarifado (
 
 ### 2. Qual será o objetivo do sistema?
 
-Disponibilizar uma **API REST** que o front-end consuma para cadastrar e consultar insumos, lançar movimentações de estoque com validação de regras de negócio, autenticar usuários com JWT e consultar alertas de estoque crítico, tudo com dados persistidos em banco relacional (MySQL) e respeitando o contrato definido com a equipe do front-end.
+Disponibilizar uma **API REST** que o front-end consuma para cadastrar e consultar insumos, lançar movimentações de estoque com validação de regras de negócio, autenticar usuários com JWT e consultar alertas de estoque crítico, tudo com dados persistidos em banco relacional (H2 em memória na execução; schema MySQL para modelagem) e respeitando o contrato definido com a equipe do front-end.
 
 ### 3. Quem serão os usuários do sistema?
 
@@ -64,7 +64,7 @@ Todos os usuários autenticados têm as mesmas permissões (não há perfis no e
 
 ### 5. Requisitos funcionais (RF)
 
-A equipe documentou **um RF por operação do contrato** (26 no total), na entrega 2 (`Entregaveis/modelagem/requisitos-funcionais.md`). Exemplos:
+A equipe documentou **um RF por operação do contrato** (26 no total), na entrega 2 (`Entregaveis/Modelagem/requisitos-funcionais.md`). Exemplos:
 
 | RF | Operação | Rota | Status de sucesso |
 |----|----------|------|-------------------|
@@ -87,17 +87,17 @@ Cada RF registra: identificador, descrição, ator, método e rota, campos de en
 
 ### 6. Requisitos não funcionais (RNF)
 
-Documentados na entrega 3 (`Entregaveis/modelagem/requisitos-nao-funcionais.md`), com matriz de rastreabilidade **RN → RF → endpoint → CT01 a CT22**. Exemplos de RNF:
+Documentados na entrega 3 (`Entregaveis/Modelagem/requisitos-nao-funcionais.md`), como uma lista de RNF-01 a RNF-15. Exemplos de RNF:
 
 - **Segurança:** autenticação JWT, senha com hash BCrypt, rotas públicas somente cadastro e login, respostas 401 no formato JSON do contrato, nenhuma senha/hash na resposta.
 - **Desempenho:** consultas indexadas no banco (índices em `nome`, `ativo`, `data_registro`, etc.), ordenação por nome ou `data_registro desc`.
-- **Portabilidade:** execução local com Java 17+, Maven e MySQL 8.x; scripts `schema.sql` e `seed.sql` criam o banco do zero.
+- **Portabilidade:** execução local com Java 21, Maven e H2 em memória; o script `schema-h2.sql` cria o banco da API a cada inicialização e o `schema.sql` MySQL serve de entregável de modelagem.
 - **Manutenibilidade:** arquitetura em camadas (Controller → Service → Repository), DTOs, tratamento padronizado de erros (`{status, mensagem, timestamp}`), documentos de explicação linha a linha de cada classe.
 - **Confiabilidade:** transação única para saldo + histórico (RN-04); rollback integral em caso de falha; histórico imutável (RN-07); bloqueio de saldo negativo (RN-03).
 
 ### 7. Regras de negócio (RN)
 
-Documentadas na entrega 1 (`Entregaveis/modelagem/regras-de-negocio.md`), as **RN-01 a RN-16** do Enunciado, cada uma com impacto na API, ponto de validação no código e forma de verificação (caso CT ou teste). Destaques:
+Documentadas na entrega 1 (`Entregaveis/Modelagem/regras-de-negocio.md`), como uma lista das **RN-01 a RN-16** do Enunciado. Destaques:
 
 - **RN-01:** saldo começa em zero; muda somente por `ENTRADA` ou `SAIDA`.
 - **RN-03:** não permite saldo negativo, inclusive com retiradas simultâneas.
@@ -116,14 +116,14 @@ Documentadas na entrega 1 (`Entregaveis/modelagem/regras-de-negocio.md`), as **R
 
 ## 4. Parte 3 — Processos, modelos e princípios de Engenharia de Software aplicados
 
-Nesta seção, a equipe identifica o que foi usado no projeto, mesmo que de forma intuitiva, relacionando cada prática ao conteúdo estudado em sala (`engenharia_de_software.md`).
+Nesta seção, a equipe identifica o que foi usado no projeto, mesmo que de forma intuitiva, relacionando cada prática ao conteúdo estudado em sala.
 
 ### 8. Modelo de processo escolhido (ou intuitivo)
 
 O projeto seguiu uma sequência de fases definidas no `Diversos/TODO.md` (fases 0 a 21), na ordem:
 
 1. Documentação e modelagem (RN → RF → RNF → casos de uso → banco → classes);
-2. Banco de dados (`schema.sql`, `seed.sql`);
+2. Banco de dados (`schema.sql`);
 3. Código da API (Spring Boot) e coleção Postman;
 4. Documentos de explicação do código;
 5. Testes, evidências e relatório (CT01 a CT22);
@@ -160,7 +160,7 @@ Segundo a seção 14 do material de estudo, a manutenção pode ser corretiva, a
 - **Corretiva:** correção de erros encontrados nos testes CT01-CT22 (ex.: status HTTP incorreto, campo obrigatório faltando, saldo não atualizado).
 - **Adaptativa:** adaptação a mudanças de versão do Java, Spring Boot ou MySQL; atualização da chave JWT por variável de ambiente (não versionada).
 - **Perfectiva:** melhorias de desempenho (índices no banco), ordem de leitura dos documentos de explicação para a banca, refinamento de mensagens de erro.
-- **Preventiva:** `ddl-auto=validate` (o Hibernate valida o schema sem criar tabelas), CHECK constraints no MySQL (saldo não negativo, quantidade positiva, data não futura, setor ativo para saída, etc.) e triggers que blindam regras de negócio no próprio banco.
+- **Preventiva:** `ddl-auto=none` (o Hibernate não cria nem altera tabelas; o schema é versionado em SQL), CHECK constraints no schema MySQL (saldo não negativo, quantidade positiva, data não futura, setor ativo para saída, etc.) e triggers que blindam regras de negócio no próprio banco de modelagem.
 
 ---
 
@@ -168,13 +168,11 @@ Segundo a seção 14 do material de estudo, a manutenção pode ser corretiva, a
 
 ### 12. Diagrama de Casos de Uso
 
-Entrega 4 (`Entregaveis/modelagem/diagrama-casos-de-uso.md`). Atores: **Visitante** (cadastro e login) e **Usuário autenticado** (demais operações). Casos de uso rastreados para os RF e endpoints do contrato. Nenhum caso de uso de front-end, tela ou relatório (fora do escopo).
-
-> Observação: o arquivo atual contém um link para uma ferramenta externa de diagrama. Para ser verificável na entrega, o diagrama deve estar como imagem/PDF ou fonte dentro do próprio repositório (ver proposta de melhorias na seção 7).
+Entrega 4 (`Entregaveis/Modelagem/diagrama-casos-de-uso.md` e `diagrama-casos-de-uso.png`). Atores: **Visitante** (cadastro e login) e **Usuário autenticado** (demais operações). Casos de uso rastreados para os RF e endpoints do contrato. Nenhum caso de uso de front-end, tela ou relatório (fora do escopo).
 
 ### 13. Diagrama de Classes
 
-Entrega 7 (`Entregaveis/modelagem/diagrama-classes.md`). Classes do domínio: `Usuario`, `Setor`, `Fornecedor`, `Insumo`, `Movimentacao`; enums `TipoMovimentacao` (ENTRADA/SAIDA) e `UnidadeMedida` (UN/KG/L). Relacionamentos e multiplicidades compatíveis com o diagrama de banco e com o contrato.
+Entrega 7 (`Entregaveis/Modelagem/diagrama-classes.md` e `diagrama-classes.png`). Classes do domínio: `Usuario`, `Setor`, `Fornecedor`, `Insumo`, `Movimentacao`; enums `Movimentacao.Tipo` (ENTRADA/SAIDA) e `Insumo.UnidadeMedida` (UN/KG/L). Relacionamentos e multiplicidades compatíveis com o diagrama de banco e com o contrato.
 
 ### 14. Diagrama de Atividades
 
@@ -198,7 +196,7 @@ Conforme as fases 0 a 21 do `Diversos/TODO.md`:
 
 | Fase | Atividade |
 |------|-----------|
-| 0 | Ler documentos-base e preparar ambiente (Java, Maven, MySQL, Postman, Git, OpenCode) |
+| 0 | Ler documentos-base e preparar ambiente (Java, Maven, Postman, Git, OpenCode) |
 | 1 | Documento de regras de negócio (RN-01 a RN-16) |
 | 2 | Documento de requisitos funcionais (26 operações) |
 | 3 | Documento de requisitos não funcionais + matriz de rastreabilidade |
@@ -208,7 +206,7 @@ Conforme as fases 0 a 21 do `Diversos/TODO.md`:
 | 7 | Diagrama de classes (UML) |
 | 8 | Script de estrutura `schema.sql` e validação em banco limpo |
 | 9–15 | Código do Spring Boot: esqueleto, entidades/DTOs/repositórios, JWT/BCrypt, cadastros, insumos/alertas, movimentações/transação/concorrência, validações/erros |
-| 16 | `seed.sql` com dados de demonstração e carga no MySQL |
+| 16 | Dados de demonstração criados via API (sem script de seed) |
 | 17 | Documentos de explicação (schema, seed e uma por classe do código) |
 | 18 | Testes, coleção Postman e evidências (CT01 a CT22) |
 | 19 | Documento técnico e instruções de execução |
@@ -229,7 +227,7 @@ A equipe seguiu a ordem de execução das 15 entregas do `TODO.md` (seção 1.2)
 | Segurança (JWT/BCrypt) e cadastros | 6 |
 | Insumos, alertas e movimentações | 7 |
 | Transação, concorrência e tratamento de erros | 8 |
-| `seed.sql` e carga de demonstração | 9 |
+| Dados de demonstração via API | 9 |
 | Documentos de explicação do código | 10 |
 | Testes, Postman e evidências CT01-CT22 | 11 |
 | Documento técnico e README | 12 |
@@ -251,8 +249,8 @@ A equipe seguiu a ordem de execução das 15 entregas do `TODO.md` (seção 1.2)
 | Categoria | Ferramenta | Finalidade |
 |-----------|------------|------------|
 | IDE | IntelliJ IDEA / VS Code | Desenvolver e editar código Java |
-| Linguagem/Framework | Java 17+ + Spring Boot | API REST |
-| Persistência | Spring Data JPA + Hibernate + MySQL 8.x | Banco relacional |
+| Linguagem/Framework | Java 21 + Spring Boot | API REST |
+| Persistência | Spring Data JPA + Hibernate + H2 (execução) / MySQL 8 (modelagem) | Banco relacional |
 | Segurança | Spring Security + JWT + BCrypt | Autenticação e hash de senha |
 | Build | Maven | Gerenciar dependências e build |
 | Testes | Postman | Testar as 26 operações e os CT01-CT22 |
@@ -268,8 +266,8 @@ A equipe seguiu a ordem de execução das 15 entregas do `TODO.md` (seção 1.2)
 - **Testes de erro:** sem token, token inválido, estoque insuficiente, data futura, cadastro duplicado, insumo inativo, quantidade negativa/zero.
 - **Teste de concorrência (CT20):** duas saídas simultâneas com saldo insuficiente — uma deve falhar com 409, saldo nunca negativo.
 - **Teste de rollback (CT19):** falha durante registro de movimentação deve fazer rollback integral.
-- **Testes automatizados:** `mvn test` com `BUILD SUCCESS` (testes de aplicação e persistência).
-- **Carga do zero:** executar `schema.sql` + `seed.sql` em banco limpo, subir a API e repetir fluxos principais.
+- **Testes automatizados:** `mvn test` executa o teste de contexto `BebidasApplicationTests` (`contextLoads`), que sobe a aplicação e confirma que o contexto Spring carrega.
+- **Carga do zero:** executar `schema.sql` em banco limpo, subir a API e repetir fluxos principais.
 
 ### 20. Funcionalidades entregues primeiro
 
@@ -328,4 +326,4 @@ Os principais pontos de melhoria para futuros projetos são a adoção de uma me
 ---
 
 **Autores:** equipe do Projeto Integrador — Indústria de Bebidas (lista oficial em `docs/colaboradores.md`).  
-**Fontes consultas:** `engenharia_de_software.md`, `Diversos/TODO.md`, `README.md`, `Entregaveis/modelagem/`, `Entregaveis/Banco de Dados/`, `docs/explicacao/`.
+**Fontes consultadas:** `Diversos/TODO.md`, `README.md`, `Entregaveis/Modelagem/`, `Entregaveis/banco/` e `docs/explicacao/`.
