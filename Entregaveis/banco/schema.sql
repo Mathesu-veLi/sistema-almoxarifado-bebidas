@@ -120,6 +120,12 @@ CREATE TABLE movimentacoes (
 -- Funções auxiliares para validações cruzadas (usadas pelos triggers abaixo)
 -- ============================================================================
 
+-- Permite reexecutar o script em um banco que já tenha as funções criadas.
+DROP FUNCTION IF EXISTS fn_insumo_un_inteira;
+DROP FUNCTION IF EXISTS fn_data_nao_futura;
+DROP FUNCTION IF EXISTS fn_setor_ativo;
+DROP FUNCTION IF EXISTS fn_fornecedor_ativo;
+
 DELIMITER //
 
 -- RN-02: insumo UN não aceita quantidade fracionária na movimentação
@@ -202,6 +208,14 @@ END //
 -- RN-07: blindagem — impedir alterações no histórico
 CREATE TRIGGER trg_movimentacoes_before_update
 BEFORE UPDATE ON movimentacoes
+FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Movimentações são imutáveis (RN-07).';
+END //
+
+-- RN-07: blindagem — impedir exclusão do histórico
+CREATE TRIGGER trg_movimentacoes_before_delete
+BEFORE DELETE ON movimentacoes
 FOR EACH ROW
 BEGIN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Movimentações são imutáveis (RN-07).';
