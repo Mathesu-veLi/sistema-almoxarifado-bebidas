@@ -13,7 +13,7 @@ Este é um "acesso ao banco de dados" para setores. Além dos métodos automáti
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 11:** `@Repository`  
+**Linha 10:** `@Repository`  
 Marca como componente de acesso a dados do Spring.
 
 **Linha 11:** `public interface SetorRepository extends JpaRepository<Setor, Long> {`  

@@ -13,53 +13,55 @@ Esta classe representa um insumo (matéria-prima ou produto usado na fabricaçã
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 18:** `@Entity`  
+**Linha 16:** `@Entity`  
 Diz ao Hibernate que esta classe é uma entidade JPA (corresponde a uma tabela do banco).
 
-**Linha 19:** `@Table(name = "insumos")`  
+**Linha 17:** `@Table(name = "insumos")`  
 Define o nome da tabela no banco: `insumos`.
 
-**Linha 20-22:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
-O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
-
-**Linha 23:** `public class Insumo {`  
+**Linha 18:** `public class Insumo {`  
 Declara a classe.
 
-**Linha 25-27:** `public enum UnidadeMedida { UN, KG, L }`  
-Enumeração interna que define as unidades de medida permitidas: UN (unidade), KG (quilograma), L (litro).
+**Linha 20-22:** `public enum UnidadeMedida {`  
+Enumeração interna (declarada em várias linhas) que define as unidades de medida permitidas: UN (unidade), KG (quilograma), L (litro).
 
-**Linha 29-32:**  
+**Linha 24-27:**  
 `@Id`, `@GeneratedValue(strategy = GenerationType.IDENTITY)`, `@Column(name = "id")`  
 Chave primária auto-incremento.  
 `private Long id;` — ID do insumo.
 
-**Linha 34-35:**  
+**Linha 29-30:**  
 `@Column(name = "nome", nullable = false, length = 150)`  
 `private String nome;` — Nome do insumo (ex: "Açúcar refinado").
 
-**Linha 37-39:**  
+**Linha 32-34:**  
 `@Column(name = "unidade_medida", nullable = false)`  
 `@Enumerated(EnumType.STRING)` — Salva o enum como texto ("UN", "KG" ou "L") no banco, não como número.  
 `private UnidadeMedida unidadeMedida;` — Unidade de medida.
 
-**Linha 41-42:**  
+**Linha 36-37:**  
 `@Column(name = "quantidade_atual", nullable = false, precision = 15, scale = 3)` — Coluna com precisão 15 e 3 casas decimais.  
 `private BigDecimal quantidadeAtual = BigDecimal.ZERO;` — Saldo atual, começa em zero (RN-01).
 
-**Linha 44-45:**  
+**Linha 39-40:**  
 `@Column(name = "estoque_minimo", nullable = false, precision = 15, scale = 3)`  
 `private BigDecimal estoqueMinimo;` — Estoque mínimo para alerta.
 
-**Linha 47-49:**  
+**Linha 42-44:**  
 `@ManyToOne` — Relacionamento "muitos para um": muitos insumos podem ter o mesmo fornecedor.  
 `@JoinColumn(name = "fornecedor_id", nullable = false)` — Coluna FK `fornecedor_id`, não pode ser nula (todo insumo tem fornecedor).  
 `private Fornecedor fornecedor;` — Objeto fornecedor relacionado.
 
-**Linha 51-52:**  
+**Linha 46-47:**  
 `@Column(name = "ativo", nullable = false)`  
 `private boolean ativo = true;` — Ativo por padrão.
 
-**Linha 53:** `}`  
+**Linha 49-123:** Construtores e getters/setters escritos manualmente, sem Lombok.
+
+**Linha 125-137:** `public BigDecimal movimentarEstoque(Movimentacao.Tipo tipo, BigDecimal quantidade)`  
+Aplica a entrada (soma) ou a saída (subtração) ao saldo. Na saída, se o novo saldo ficar negativo, lança `EstoqueInsuficienteException` e não altera o saldo.
+
+**Linha 138:** `}`  
 Fecha a classe.
 
 ---

@@ -13,25 +13,25 @@ Este é um "pacote de dados" que representa um usuário do sistema quando ele é
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 8-11:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 12:** `public class UsuarioDTO {`  
+**Linha 3:** `public class UsuarioDTO {`  
 Declara a classe.
 
-**Linha 14:** `private Long id;`  
+**Linha 5:** `private Long id;`  
 Identificador único do usuário no banco.
 
-**Linha 15:** `private String nome;`  
+**Linha 6:** `private String nome;`  
 Nome completo do usuário.
 
-**Linha 16:** `private String login;`  
+**Linha 7:** `private String login;`  
 Nome de usuário usado para fazer login (único no sistema).
 
-**Linha 17:** `private boolean ativo;`  
+**Linha 8:** `private boolean ativo;`  
 Indica se o usuário está ativo (true) ou inativado logicamente (false). Usuários inativos não podem autenticar.
 
-**Linha 18:** `}`  
+**Linha 51:** `}`  
 Fecha a classe.
 
 ---

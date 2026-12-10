@@ -13,43 +13,46 @@ Este é o "formulário de lançamento de estoque" que o front-end preenche para 
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 11-17:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 18:** `public class MovimentacaoRequest {`  
+**Linha 14:** `public class MovimentacaoRequest {`  
 Declara a classe.
 
-**Linha 20-21:**  
-`@NotNull(message = "O campo insumoId e obrigatorio")`  
+**Linha 16-17:**  
+`@NotNull(message = "O campo insumoId é obrigatório")`  
 `private Long insumoId;`  
 O ID do insumo é obrigatório.
 
-**Linha 23-24:**  
-`@NotNull(message = "O campo tipo e obrigatorio")`  
+**Linha 19-20:**  
+`@NotNull(message = "O campo tipo é obrigatório")`  
 `private String tipo;`  
 O tipo é obrigatório (deve ser "ENTRADA" ou "SAIDA", validado no serviço).
 
-**Linha 26-28:**  
-`@NotNull(message = "O campo quantidade e obrigatorio")`  
+**Linha 22-25:**  
+`@NotNull(message = "O campo quantidade é obrigatório")`  
 `@Positive(message = "A quantidade deve ser maior que zero")`  
+`@Digits(integer = 12, fraction = 3, message = "A quantidade deve ter no máximo 3 casas decimais")`  
 `private BigDecimal quantidade;`  
-A quantidade é obrigatória e deve ser estritamente positiva (RN-02).
+A quantidade é obrigatória, deve ser estritamente positiva (RN-02) e ter no máximo 3 casas decimais.
 
-**Linha 30:** `private Long setorId;`  
+**Linha 27:** `private Long setorId;`  
 ID do setor. Obrigatório para saídas (RN-06), opcional para entradas.
 
-**Linha 32-33:**  
-`@NotNull(message = "O campo dataMovimentacao e obrigatorio")`  
+**Linha 29-30:**  
+`@NotNull(message = "O campo dataMovimentacao é obrigatório")`  
 `private LocalDate dataMovimentacao;`  
 A data operacional é obrigatória e não pode ser futura (RN-13, validado no serviço).
 
-**Linha 35:** `private String lote;`  
-Lote do insumo (opcional, apenas para entradas — RN-06).
+**Linha 32-33:**  
+`@Size(max = 50, message = "O lote deve ter no máximo 50 caracteres")`  
+`private String lote;`  
+Lote do insumo (opcional, no máximo 50 caracteres, apenas para entradas — RN-06).
 
-**Linha 37:** `private LocalDate validade;`  
+**Linha 35:** `private LocalDate validade;`  
 Data de validade do lote (opcional, apenas para entradas — RN-06).
 
-**Linha 38:** `}`  
+**Linha 95:** `}`  
 Fecha a classe.
 
 ---

@@ -13,40 +13,40 @@ Esta classe representa um usuário do sistema no banco de dados. Cada atributo c
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 13:** `@Entity`  
+**Linha 10:** `@Entity`  
 Diz ao Hibernate que esta classe é uma entidade JPA.
 
-**Linha 14:** `@Table(name = "usuarios")`  
+**Linha 11:** `@Table(name = "usuarios")`  
 Define o nome da tabela no banco: `usuarios`.
 
-**Linha 15-17:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 18:** `public class Usuario {`  
+**Linha 12:** `public class Usuario {`  
 Declara a classe.
 
-**Linha 20-23:**  
+**Linha 14-17:**  
 `@Id`, `@GeneratedValue(strategy = GenerationType.IDENTITY)`, `@Column(name = "id")`  
 Chave primária auto-incremento.  
 `private Long id;` — ID do usuário.
 
-**Linha 25-26:**  
+**Linha 19-20:**  
 `@Column(name = "nome", nullable = false, length = 150)`  
 `private String nome;` — Nome completo do usuário.
 
-**Linha 28-29:**  
+**Linha 22-23:**  
 `@Column(name = "login", nullable = false, length = 50, unique = true)`  
 `private String login;` — Nome de usuário para login. Único (não pode repetir), máximo 50 caracteres.
 
-**Linha 31-32:**  
+**Linha 25-26:**  
 `@Column(name = "senha_hash", nullable = false, length = 255)`  
 `private String senhaHash;` — Hash da senha (BCrypt). Nunca armazena a senha em texto puro.
 
-**Linha 34-35:**  
+**Linha 28-29:**  
 `@Column(name = "ativo", nullable = false)`  
 `private boolean ativo = true;` — Ativo por padrão. Usuário inativo não pode autenticar.
 
-**Linha 36:** `}`  
+**Linha 79:** `}`  
 Fecha a classe.
 
 ---

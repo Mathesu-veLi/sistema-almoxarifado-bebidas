@@ -13,46 +13,47 @@ O Spring Security precisa de um objeto que implemente a interface `UserDetails` 
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 13-14:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
-O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
-
-**Linha 15:** `public class UserDetailsImpl implements UserDetails {`  
+**Linha 11:** `public class UserDetailsImpl implements UserDetails {`  
 Declara a classe implementando `UserDetails` do Spring Security.
 
-**Linha 17:** `private static final long serialVersionUID = 1L;`  
+**Linha 13:** `private static final long serialVersionUID = 1L;`  
 ID de serialização (padrão Java para classes que podem ser serializadas).
 
-**Linha 19-23:**  
+**Linha 15-19:**  
 `private Long id;` — ID do usuário.  
 `private String login;` — Nome de usuário.  
 `private String senha;` — Hash da senha (senha_hash do banco).  
 `private boolean ativo;` — Se a conta está ativa.  
 `private Collection<? extends GrantedAuthority> authorities;` — Papéis/permissões do usuário (ex: ROLE_USUARIO).
 
-**Linha 25-33:** `public static UserDetailsImpl build(Usuario usuario) {`  
+**Linha 21-27:** Construtor escrito manualmente (sem Lombok), que recebe todos os campos.
+
+**Linha 29-47:** Getters de `id`, `login`, `senha`, `ativo` e `authorities`, escritos manualmente.
+
+**Linha 49-57:** `public static UserDetailsImpl build(Usuario usuario) {`  
 Método factory estático que cria um `UserDetailsImpl` a partir de uma entidade `Usuario`:
 - Cria a lista de autoridades com um único papel: `ROLE_USUARIO`.
 - Retorna um novo `UserDetailsImpl` com ID, login, senha_hash, status ativo e autoridades do usuário.
 
-**Linha 36-38:** `@Override public String getPassword() { return senha; }`  
+**Linha 59-62:** `public String getPassword()`  
 Devolve a senha (hash). O Spring Security usa isso para comparar com a senha digitada no login.
 
-**Linha 41-43:** `@Override public String getUsername() { return login; }`  
+**Linha 64-67:** `public String getUsername()`  
 Devolve o login (usado como identificador principal).
 
-**Linha 46-48:** `@Override public boolean isAccountNonExpired() { return true; }`  
+**Linha 69-72:** `public boolean isAccountNonExpired()`  
 A conta nunca expira (sempre verdadeiro).
 
-**Linha 51-53:** `@Override public boolean isAccountNonLocked() { return true; }`  
+**Linha 74-77:** `public boolean isAccountNonLocked()`  
 A conta nunca é bloqueada (sempre verdadeiro).
 
-**Linha 56-58:** `@Override public boolean isCredentialsNonExpired() { return true; }`  
+**Linha 79-82:** `public boolean isCredentialsNonExpired()`  
 As credenciais (senha) nunca expiram (sempre verdadeiro).
 
-**Linha 61-64:** `@Override public boolean isEnabled() { return ativo; }`  
+**Linha 84-88:** `public boolean isEnabled()`  
 **Importante:** Devolve `ativo`. Se o usuário estiver inativo (`ativo = false`), este método retorna `false`, e o Spring Security impede a autenticação. Isso implementa a regra de que usuário inativo não pode logar.
 
-**Linha 65:** `}`  
+**Linha 89:** `}`  
 Fecha a classe.
 
 ---

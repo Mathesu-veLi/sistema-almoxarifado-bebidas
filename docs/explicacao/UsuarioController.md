@@ -20,40 +20,40 @@ Este controller gerencia o cadastro de usuários do sistema (pessoas que podem a
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 18-24:** Classe com `@RestController`, `@RequestMapping("/api/usuarios")` e construtor escrito manualmente (sem Lombok).
+**Linha 16-24:** Classe com `@RestController`, `@RequestMapping("/api/usuarios")` e construtor escrito manualmente (sem Lombok).
 Campo injetado: `UsuarioService usuarioService`.
 
 **Linha 26-30:** `cadastrar` (público)  
-**Linha 27:** `@PostMapping` — `POST /api/usuarios` (não exige JWT).  
+**Linha 26:** `@PostMapping` — `POST /api/usuarios` (não exige JWT).  
 **Linha 28:** Chama `usuarioService.cadastrar(request)`. A senha é hasheada no serviço.  
 **Linha 29:** Devolve 201 Created com o DTO do usuário (sem senha).
 
 **Linha 32-36:** `me` (quem sou eu)  
-**Linha 33:** `@GetMapping("/me")` — `GET /api/usuarios/me`.  
-**Linha 34:** Recebe o usuário autenticado via `@AuthenticationPrincipal UserDetailsImpl usuario`, montado pelo `JwtAuthFilter` a partir do JWT.  
-**Linha 35:** `usuarioService.buscarPorId(usuario.getId())` — busca os dados pelo ID do token, sem reparsear o JWT.  
+**Linha 32:** `@GetMapping("/me")` — `GET /api/usuarios/me`.  
+**Linha 33:** Recebe o usuário autenticado via `@AuthenticationPrincipal UserDetailsImpl usuario`, montado pelo `JwtAuthFilter` a partir do JWT.  
+**Linha 34:** `usuarioService.buscarPorId(usuario.getId())` — busca os dados pelo ID do token, sem reparsear o JWT.  
 **Linha 36:** Devolve 200 OK com os dados do usuário autenticado.
 
 **Linha 38-42:** `listar`  
-**Linha 39:** `@GetMapping` — `GET /api/usuarios`.  
+**Linha 38:** `@GetMapping` — `GET /api/usuarios`.  
 **Linha 40:** Chama `usuarioService.listar(ativo)`, que valida o parâmetro `?ativo` com `FiltroAtivo`.  
 **Linha 41:** Devolve 200 OK com a lista ordenada por ID.
 
 **Linha 44-48:** `buscarPorId`  
-**Linha 45:** `@GetMapping("/{id}")` — `GET /api/usuarios/{id}`.  
+**Linha 44:** `@GetMapping("/{id}")` — `GET /api/usuarios/{id}`.  
 **Linha 47:** Busca no serviço e devolve 200 OK (inclui inativos).
 
 **Linha 50-54:** `atualizar`  
-**Linha 51:** `@PutMapping("/{id}")` — `PUT /api/usuarios/{id}`. Recebe `UsuarioUpdateRequest`.  
+**Linha 50:** `@PutMapping("/{id}")` — `PUT /api/usuarios/{id}`. Recebe `UsuarioUpdateRequest`.  
 **Linha 52:** Chama `usuarioService.atualizar(id, request)`. Permite reativação (`ativo` obrigatório).  
 **Linha 53:** Devolve 200 OK com dados atualizados.
 
 **Linha 56-60:** `inativar` (DELETE)  
-**Linha 57:** `@DeleteMapping("/{id}")` — `DELETE /api/usuarios/{id}`.  
+**Linha 56:** `@DeleteMapping("/{id}")` — `DELETE /api/usuarios/{id}`.  
 **Linha 58:** Chama `usuarioService.inativar(id)`. Sempre inativação lógica.  
 **Linha 59:** Devolve 204 No Content sem corpo.
 
-**Linha 64:** `}`  
+**Linha 61:** `}`  
 Fecha a classe.
 
 ---

@@ -13,25 +13,24 @@ O Spring Security precisa saber como buscar um usuário no banco quando alguém 
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 11:** `@Service`  
+**Linha 10:** `@Service`  
 Marca como um serviço gerenciado pelo Spring.
 
-**Linha 12:** **Construtor:** injeção de dependência feita por construtor escrito manualmente, sem Lombok.
-O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
-
-**Linha 13:** `public class UserDetailsServiceImpl implements UserDetailsService {`  
+**Linha 11:** `public class UserDetailsServiceImpl implements UserDetailsService {`  
 Declara a classe implementando `UserDetailsService` do Spring Security.
 
-**Linha 15:** `private final UsuarioRepository usuarioRepository;`  
+**Linha 13:** `private final UsuarioRepository usuarioRepository;`  
 Acesso ao banco para buscar usuários pelo login.
 
-**Linha 17-22:** `@Override public UserDetails loadUserByUsername(String login) throws UsernameNotFoundException {`  
+**Linha 15-17:** Construtor escrito manualmente (sem Lombok), que injeta o repositório.
+
+**Linha 19-24:** `loadUserByUsername`  
 Método obrigatório da interface `UserDetailsService`. O Spring Security chama este método durante a autenticação, passando o login informado pelo usuário:
 - Busca o usuário no banco pelo login (`usuarioRepository.findByLogin(login)`).
 - Se não encontrar, lança `UsernameNotFoundException("Usuário não encontrado: " + login)`.
 - Se encontrar, converte para `UserDetailsImpl` via `UserDetailsImpl.build(usuario)` e retorna.
 
-**Linha 23:** `}`  
+**Linha 25:** `}`  
 Fecha a classe.
 
 ---

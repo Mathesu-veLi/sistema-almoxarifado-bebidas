@@ -21,36 +21,34 @@ Todos exigem JWT.
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 16-21:** Classe com `@RestController`, `@RequestMapping("/api/setores")` e construtor escrito manualmente (sem Lombok).
-Campo: `private final SetorService setorService;`
+**Linha 13-21:** Classe com `@RestController`, `@RequestMapping("/api/setores")`, campo `private final SetorService setorService;` e construtor escrito manualmente (sem Lombok).
 
 **Linha 23-27:** `cadastrar`  
 **Linha 23:** `@PostMapping` — `POST /api/setores`.  
 **Linha 25:** Chama `setorService.cadastrar(request)`.  
 **Linha 26:** Devolve 201 Created com o DTO do setor.
 
-**Linha 29-34:** `listar`  
+**Linha 29-33:** `listar`  
 **Linha 29:** `@GetMapping` — `GET /api/setores`.  
-**Linha 30:** `@RequestParam(required = false) String ativo` — filtro opcional por situação.  
-**Linha 31:** `FiltroAtivo.interpretar(ativo);` — valida o parâmetro (lança 400 se inválido).  
-**Linha 32:** Chama `setorService.listar(ativo)`.  
-**Linha 33:** Devolve 200 OK com a lista.
+**Linha 30:** `@RequestParam(required = false) String ativo` — filtro opcional por situação; a validação é feita no `SetorService`.  
+**Linha 31:** Chama `setorService.listar(ativo)`.  
+**Linha 32:** Devolve 200 OK com a lista.
 
-**Linha 36-40:** `buscarPorId`  
-**Linha 37:** `@GetMapping("/{id}")` — `GET /api/setores/{id}`.  
-**Linha 39:** Busca no serviço e devolve 200 OK.
+**Linha 35-39:** `buscarPorId`  
+**Linha 35:** `@GetMapping("/{id}")` — `GET /api/setores/{id}`.  
+**Linha 38:** Busca no serviço e devolve 200 OK.
 
-**Linha 42-46:** `atualizar`  
-**Linha 43:** `@PutMapping("/{id}")` — `PUT /api/setores/{id}`.  
-**Linha 44:** Chama `setorService.atualizar(id, request)`.  
-**Linha 45:** Devolve 200 OK com dados atualizados.
+**Linha 41-45:** `atualizar`  
+**Linha 41:** `@PutMapping("/{id}")` — `PUT /api/setores/{id}`.  
+**Linha 43:** Chama `setorService.atualizar(id, request)`.  
+**Linha 44:** Devolve 200 OK com dados atualizados.
 
-**Linha 48-52:** `excluirOuInativar`  
-**Linha 49:** `@DeleteMapping("/{id}")` — `DELETE /api/setores/{id}`.  
-**Linha 50:** Chama `setorService.excluirOuInativar(id)`.  
-**Linha 51:** Devolve 204 No Content sem corpo.
+**Linha 47-51:** `excluirOuInativar`  
+**Linha 47:** `@DeleteMapping("/{id}")` — `DELETE /api/setores/{id}`.  
+**Linha 49:** Chama `setorService.excluirOuInativar(id)`.  
+**Linha 50:** Devolve 204 No Content sem corpo.
 
-**Linha 53:** `}`  
+**Linha 52:** `}`  
 Fecha a classe.
 
 ---

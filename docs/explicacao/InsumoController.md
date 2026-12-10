@@ -21,37 +21,37 @@ Todos exigem JWT.
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 15-18:** Classe com `@RestController`, `@RequestMapping("/api/insumos")` e construtor escrito manualmente (sem Lombok).
+**Linha 14-22:** Classe com `@RestController`, `@RequestMapping("/api/insumos")` e construtor escrito manualmente (sem Lombok).
 
-**Linha 20:** `private final InsumoService insumoService;` — serviço de regras de negócio de insumo.
+**Linha 18:** `private final InsumoService insumoService;` — serviço de regras de negócio de insumo.
 
-**Linha 22-26:** `cadastrar`  
-**Linha 23:** `@PostMapping` — `POST /api/insumos`.  
-**Linha 24:** Recebe `InsumoRequest` validado, chama `insumoService.cadastrar(request)`.  
-**Linha 25:** Devolve 201 Created com o DTO do insumo cadastrado.
+**Linha 24-28:** `cadastrar`  
+**Linha 24:** `@PostMapping` — `POST /api/insumos`.  
+**Linha 25:** Recebe `InsumoRequest` validado, chama `insumoService.cadastrar(request)`.  
+**Linha 27:** Devolve 201 Created com o DTO do insumo cadastrado.
 
-**Linha 28-34:** `listar`  
-**Linha 29:** `@GetMapping` — `GET /api/insumos`.  
-**Linha 30:** `@RequestParam(required = false) String nome` — filtro por nome (parcial, ignora caixa).  
-**Linha 31:** `@RequestParam(required = false) String ativo` — filtro por situação ativa.  
-**Linha 32:** Chama `insumoService.listar(nome, ativo)`.  
-**Linha 33:** Devolve 200 OK com a lista.
+**Linha 30-36:** `listar`  
+**Linha 30:** `@GetMapping` — `GET /api/insumos`.  
+**Linha 32:** `@RequestParam(required = false) String nome` — filtro por nome (parcial, ignora caixa).  
+**Linha 33:** `@RequestParam(required = false) String ativo` — filtro por situação ativa.  
+**Linha 34:** Chama `insumoService.listar(nome, ativo)`.  
+**Linha 35:** Devolve 200 OK com a lista.
 
-**Linha 36-40:** `buscarPorId`  
-**Linha 37:** `@GetMapping("/{id}")` — `GET /api/insumos/{id}`.  
-**Linha 39:** Busca no serviço e devolve 200 OK (inclui inativos).
+**Linha 38-42:** `buscarPorId`  
+**Linha 38:** `@GetMapping("/{id}")` — `GET /api/insumos/{id}`.  
+**Linha 41:** Busca no serviço e devolve 200 OK (inclui inativos).
 
-**Linha 42-46:** `atualizar`  
-**Linha 43:** `@PutMapping("/{id}")` — `PUT /api/insumos/{id}`.  
-**Linha 44:** Chama `insumoService.atualizar(id, request)`.  
-**Linha 45:** Devolve 200 OK com dados atualizados.
+**Linha 44-48:** `atualizar`  
+**Linha 44:** `@PutMapping("/{id}")` — `PUT /api/insumos/{id}`.  
+**Linha 46:** Chama `insumoService.atualizar(id, request)`.  
+**Linha 47:** Devolve 200 OK com dados atualizados.
 
-**Linha 48-52:** `excluirOuInativar`  
-**Linha 49:** `@DeleteMapping("/{id}")` — `DELETE /api/insumos/{id}`.  
-**Linha 50:** Chama `insumoService.excluirOuInativar(id)`.  
-**Linha 51:** Devolve 204 No Content sem corpo.
+**Linha 50-54:** `excluirOuInativar`  
+**Linha 50:** `@DeleteMapping("/{id}")` — `DELETE /api/insumos/{id}`.  
+**Linha 52:** Chama `insumoService.excluirOuInativar(id)`.  
+**Linha 53:** Devolve 204 No Content sem corpo.
 
-**Linha 53:** `}`  
+**Linha 55:** `}`  
 Fecha a classe.
 
 ---

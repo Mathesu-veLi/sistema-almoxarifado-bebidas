@@ -13,25 +13,25 @@ Este é um "pacote de dados" que representa um setor (departamento ou área da e
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 8-11:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 12:** `public class SetorDTO {`  
+**Linha 3:** `public class SetorDTO {`  
 Declara a classe.
 
-**Linha 14:** `private Long id;`  
+**Linha 5:** `private Long id;`  
 Identificador único do setor no banco.
 
-**Linha 15:** `private String nome;`  
+**Linha 6:** `private String nome;`  
 Nome do setor (ex: "Produção", "Estoque", "Expedição").
 
-**Linha 16:** `private String descricao;`  
+**Linha 7:** `private String descricao;`  
 Descrição detalhada do setor (opcional).
 
-**Linha 17:** `private boolean ativo;`  
+**Linha 8:** `private boolean ativo;`  
 Indica se o setor está ativo (true) ou inativado logicamente (false).
 
-**Linha 18:** `}`  
+**Linha 51:** `}`  
 Fecha a classe.
 
 ---

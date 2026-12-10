@@ -13,34 +13,34 @@ Este é um "pacote de dados" que representa um insumo (matéria-prima ou produto
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 9-12:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 13:** `public class InsumoDTO {`  
+**Linha 5:** `public class InsumoDTO {`  
 Declara a classe.
 
-**Linha 15:** `private Long id;`  
+**Linha 7:** `private Long id;`  
 Identificador único do insumo no banco.
 
-**Linha 16:** `private String nome;`  
+**Linha 8:** `private String nome;`  
 Nome do insumo (ex: "Açúcar refinado", "Garrafa PET 600ml").
 
-**Linha 17:** `private String unidadeMedida;`  
+**Linha 9:** `private String unidadeMedida;`  
 Unidade de medida: "UN" (unidade), "KG" (quilograma) ou "L" (litro).
 
-**Linha 18:** `private BigDecimal quantidadeAtual;`  
+**Linha 10:** `private BigDecimal quantidadeAtual;`  
 Quantidade atualmente em estoque desse insumo.
 
-**Linha 19:** `private BigDecimal estoqueMinimo;`  
+**Linha 11:** `private BigDecimal estoqueMinimo;`  
 Estoque mínimo abaixo do qual o insumo entra em alerta crítico.
 
-**Linha 20:** `private Long fornecedorId;`  
+**Linha 12:** `private Long fornecedorId;`  
 ID do fornecedor principal desse insumo.
 
-**Linha 21:** `private boolean ativo;`  
+**Linha 13:** `private boolean ativo;`  
 Indica se o insumo está ativo (true) ou inativado logicamente (false).
 
-**Linha 22:** `}`  
+**Linha 83:** `}`  
 Fecha a classe.
 
 ---

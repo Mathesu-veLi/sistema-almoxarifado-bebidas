@@ -13,19 +13,19 @@ Este é um "acesso ao banco de dados" para movimentações de estoque. Além dos
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 10:** `@Repository`  
+**Linha 8:** `@Repository`  
 Marca como componente de acesso a dados do Spring.
 
-**Linha 11:** `public interface MovimentacaoRepository extends JpaRepository<Movimentacao, Long>, JpaSpecificationExecutor<Movimentacao> {`  
+**Linha 9:** `public interface MovimentacaoRepository extends JpaRepository<Movimentacao, Long>, JpaSpecificationExecutor<Movimentacao> {`  
 Interface que estende `JpaRepository<Movimentacao, Long>` (CRUD automático para `Movimentacao` com ID `Long`) e `JpaSpecificationExecutor` (consultas complexas com filtros, usadas pelo `MovimentacaoService.listar`).
 
-**Linha 13:** `boolean existsByInsumoId(Long insumoId);`  
+**Linha 11:** `boolean existsByInsumoId(Long insumoId);`  
 Método derivado do Spring Data. Verifica se existe pelo menos uma movimentação vinculada a um determinado insumo. Retorna `true` se existir, `false` se não. Usado no `InsumoService.excluirOuInativar`: se houver movimentações, o insumo não pode ser excluído definitivamente, apenas inativado.
 
-**Linha 15:** `boolean existsBySetorId(Long setorId);`  
+**Linha 13:** `boolean existsBySetorId(Long setorId);`  
 Método derivado que verifica se existe pelo menos uma movimentação vinculada a um determinado setor. Usado no `SetorService.excluirOuInativar`: se houver movimentações, o setor não pode ser excluído definitivamente, apenas inativado.
 
-**Linha 16:** `}`  
+**Linha 14:** `}`  
 Fecha a interface.
 
 ---

@@ -25,13 +25,13 @@ Anotação principal do Spring Boot. É na verdade um conjunto de três anotaç�
 **Linha 7:** `public class BebidasApplication {`  
 Declara a classe principal.
 
-**Linha 9-11:**  
+**Linha 8-10:**  
 `public static void main(String[] args) {`  
 `SpringApplication.run(BebidasApplication.class, args);`  
 `}`  
 Método `main`: ponto de entrada da aplicação. `SpringApplication.run` inicia o contexto do Spring, carrega todas as configurações, inicia o servidor web e deixa a aplicação pronta para receber requisições HTTP.
 
-**Linha 12:** `}`  
+**Linha 11:** `}`  
 Fecha a classe.
 
 ---

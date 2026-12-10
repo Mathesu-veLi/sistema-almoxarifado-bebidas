@@ -13,37 +13,37 @@ Este é o "recepção" da API para alertas de estoque. Ele expõe apenas um endp
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 13:** `@RestController`  
+**Linha 12:** `@RestController`  
 Diz ao Spring que esta classe é um controller REST. Os métodos dela respondem a requisições HTTP e devolvem dados (JSON), não páginas HTML.
 
-**Linha 14:** `@RequestMapping("/api/alertas")`  
+**Linha 13:** `@RequestMapping("/api/alertas")`  
 Define o caminho base de todos os endpoints desta classe. Qualquer requisição que comece com `/api/alertas` será direcionada para cá.
 
-**Linha 15:** **Construtor:** injeção de dependência feita por construtor escrito manualmente, sem Lombok.
+**Linha 18-20:** **Construtor:** injeção de dependência feita por construtor escrito manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 16:** `public class AlertaController {`  
+**Linha 14:** `public class AlertaController {`  
 Declara a classe.
 
-**Linha 18:** `private final AlertaService alertaService;`  
+**Linha 16:** `private final AlertaService alertaService;`  
 Declara um campo que guarda a referência ao serviço de alertas. É `final` porque não muda depois de inicializado. O Spring preenche esse campo via injeção de dependência pelo construtor escrito manualmente.
 
-**Linha 20:** `@GetMapping("/estoque")`  
+**Linha 22:** `@GetMapping("/estoque")`  
 Mapeia requisições `GET` para o caminho completo `/api/alertas/estoque` (base + `/estoque`).
 
-**Linha 21:** `public ResponseEntity<List<AlertaDTO>> estoqueCritico() {`  
+**Linha 23:** `public ResponseEntity<List<AlertaDTO>> estoqueCritico() {`  
 Declara o método que trata o endpoint. Retorna uma `ResponseEntity` (resposta HTTP) contendo uma lista de `AlertaDTO`.
 
-**Linha 22:** `List<AlertaDTO> alertas = alertaService.estoqueCritico();`  
+**Linha 24:** `List<AlertaDTO> alertas = alertaService.estoqueCritico();`  
 Chama o serviço para obter a lista de alertas de estoque crítico. A lista fica guardada na variável `alertas`.
 
-**Linha 23:** `return ResponseEntity.ok(alertas);`  
+**Linha 25:** `return ResponseEntity.ok(alertas);`  
 Devolve a resposta HTTP com status `200 OK` e a lista de alertas no corpo.
 
-**Linha 24:** `}`  
+**Linha 26:** `}`  
 Fecha o método.
 
-**Linha 25:** `}`  
+**Linha 27:** `}`  
 Fecha a classe.
 
 ---

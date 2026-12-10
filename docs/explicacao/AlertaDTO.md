@@ -13,31 +13,31 @@ Este é um "pacote de dados" que leva informações de um alerta de estoque crí
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 9-12:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 - Getter e setter: métodos para ler e escrever cada campo, escritos manualmente.
 - Construtor sem argumentos, escrito manualmente (exigido pelo Hibernate/Jackson).
 - Construtor que recebe todos os campos como argumento, escrito manualmente.
 
-**Linha 13:** `public class AlertaDTO {`  
+**Linha 5:** `public class AlertaDTO {`  
 Declara a classe.
 
-**Linha 15:** `private Long insumoId;`  
+**Linha 7:** `private Long insumoId;`  
 ID do insumo que está em alerta.
 
-**Linha 16:** `private String nome;`  
+**Linha 8:** `private String nome;`  
 Nome do insumo (para o usuário saber do que se trata).
 
-**Linha 17:** `private BigDecimal quantidadeAtual;`  
+**Linha 9:** `private BigDecimal quantidadeAtual;`  
 Quantidade atual em estoque desse insumo.
 
-**Linha 18:** `private BigDecimal estoqueMinimo;`  
+**Linha 10:** `private BigDecimal estoqueMinimo;`  
 Estoque mínimo cadastrado para esse insumo.
 
-**Linha 19:** `private String situacao = "CRITICO";`  
+**Linha 11:** `private String situacao = "CRITICO";`  
 Situação do alerta. Sempre tem o valor fixo "CRITICO" (é um alerta de estoque baixo).
 
-**Linha 20:** `}`  
+**Linha 63:** `}`  
 Fecha a classe.
 
 ---

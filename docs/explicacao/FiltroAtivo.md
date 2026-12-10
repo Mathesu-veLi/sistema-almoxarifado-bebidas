@@ -28,7 +28,7 @@ Declara a classe utilitária (não tem anotação do Spring, é uma classe comum
 Método estático que recebe o valor do parâmetro `ativo` (uma string) e retorna um `Boolean`:
 - **Linha 14-16:** Se `ativo` for nulo ou em branco, retorna `true` (padrão: apenas ativos).
 - **Linha 17:** `String v = ativo.trim().toLowerCase();` — Remove espaços e converte para minúsculas (aceita "TRUE", "True", "TODOS", etc.).
-- **Linha 18-19:** Se for "todos", retorna `null`. No serviço, `null` significa "sem filtro" (traz ativos e inativos).
+- **Linha 19-20:** Se for "todos", retorna `null`. No serviço, `null` significa "sem filtro" (traz ativos e inativos).
 - **Linha 21-23:** Se for "true", retorna `true` (apenas ativos).
 - **Linha 24-26:** Se for "false", retorna `false` (apenas inativos).
 - **Linha 27:** Se não for nenhum dos valores válidos, lança `ValidationException("Parâmetro ativo deve ser true, false ou todos")` → HTTP 400.

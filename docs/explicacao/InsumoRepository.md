@@ -18,13 +18,13 @@ Este é um "acesso ao banco de dados" para insumos. Além dos métodos automáti
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 14:** `@Repository`  
+**Linha 13:** `@Repository`  
 Marca como componente de acesso a dados do Spring.
 
 **Linha 14:** `public interface InsumoRepository extends JpaRepository<Insumo, Long> {`  
 Interface que estende `JpaRepository<Insumo, Long>` (CRUD automático para `Insumo` com ID `Long`).
 
-**Linha 17-18:**  
+**Linha 16-17:**  
 `@Query("SELECT i FROM Insumo i WHERE (:nome IS NULL OR LOWER(i.nome) LIKE CONCAT('%', LOWER(:nome), '%')) AND (:ativo IS NULL OR i.ativo = :ativo) ORDER BY i.nome ASC")`  
 `List<Insumo> findByNomeAndAtivo(@Param("nome") String nome, @Param("ativo") Boolean ativo);`  
 Consulta JPQL personalizada:
@@ -33,21 +33,21 @@ Consulta JPQL personalizada:
 - Ordena por nome crescente (`ORDER BY i.nome ASC`).
 - Os `@Param` ligam os parâmetros do método aos parâmetros da consulta JPQL.
 
-**Linha 20-22:**  
+**Linha 19-21:**  
 `@Lock(LockModeType.PESSIMISTIC_WRITE)`  
 `@Query("SELECT i FROM Insumo i WHERE i.id = :id")`  
 `Insumo findByIdForUpdate(@Param("id") Long id);`  
 Busca um insumo pelo ID com **lock pessimista de escrita**. Isso significa que o banco "trava" o registro enquanto a transação está em andamento, impedindo que outra transação leia ou altere o mesmo insumo simultaneamente. Essencial para evitar saldo negativo com duas saídas ao mesmo tempo (RN-03).
 
-**Linha 24-25:**  
+**Linha 23-24:**  
 `@Query("SELECT i FROM Insumo i WHERE i.ativo = true")`  
 `List<Insumo> findByAtivoTrue(Sort sort);`  
 Busca insumos ativos, aceitando um objeto `Sort` para ordenação (usado pelo `AlertaService` para ordenar por nome).
 
-**Linha 27:** `boolean existsByFornecedorId(Long fornecedorId);`  
+**Linha 26:** `boolean existsByFornecedorId(Long fornecedorId);`  
 Método derivado que verifica se existe algum insumo vinculado a um determinado fornecedor. Usado para decidir se o fornecedor pode ser excluído definitivamente ou só inativado.
 
-**Linha 28:** `}`  
+**Linha 27:** `}`  
 Fecha a interface.
 
 ---

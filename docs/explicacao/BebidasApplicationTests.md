@@ -94,10 +94,9 @@ Abaixo está a lista de todos os arquivos explicados na pasta `docs/explicacao/`
 52. `FiltroAtivo.md`
 
 ## Classe principal e configurações
-50. `BebidasApplication.md`
-51. `application.properties.md`
-52. `pom.xml.md`
-53. `BebidasApplicationTests.md`
+53. `BebidasApplication.md`
+54. `application.properties.md`
+55. `BebidasApplicationTests.md`
 
 ## Como usar estas explicações na apresentação
 

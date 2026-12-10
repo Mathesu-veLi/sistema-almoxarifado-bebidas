@@ -13,44 +13,41 @@ Esta classe representa um fornecedor no banco de dados. Cada atributo da classe 
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 13:** `@Entity`  
+**Linha 10:** `@Entity`  
 Diz ao Hibernate que esta classe é uma entidade JPA, ou seja, corresponde a uma tabela do banco de dados.
 
-**Linha 14:** `@Table(name = "fornecedores")`  
+**Linha 11:** `@Table(name = "fornecedores")`  
 Define o nome da tabela no banco: `fornecedores`.
 
-**Linha 15-16:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** construtores, getters e setters escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 17:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
-O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
-
-**Linha 18:** `public class Fornecedor {`  
+**Linha 12:** `public class Fornecedor {`  
 Declara a classe.
 
-**Linha 20-23:**  
+**Linha 14-17:**  
 `@Id` — Define este campo como a chave primária (PK) da tabela.  
 `@GeneratedValue(strategy = GenerationType.IDENTITY)` — O banco gera o ID automaticamente (auto-incremento).  
 `@Column(name = "id")` — Mapeia para a coluna `id`.  
 `private Long id;` — Identificador único do fornecedor.
 
-**Linha 25-26:**  
+**Linha 19-20:**  
 `@Column(name = "nome", nullable = false, length = 150)` — Coluna `nome`, não pode ser nula, máximo 150 caracteres.  
 `private String nome;` — Nome do fornecedor.
 
-**Linha 28-29:**  
+**Linha 22-23:**  
 `@Column(name = "cnpj", nullable = false, length = 14, unique = true)` — Coluna `cnpj`, não pode ser nula, máximo 14 caracteres, deve ser única (não pode repetir).  
 `private String cnpj;` — CNPJ do fornecedor.
 
-**Linha 31-32:**  
+**Linha 25-26:**  
 `@Column(name = "telefone", length = 20)` — Coluna `telefone`, máximo 20 caracteres, pode ser nula (opcional).  
 `private String telefone;` — Telefone do fornecedor.
 
-**Linha 34-35:**  
+**Linha 28-29:**  
 `@Column(name = "ativo", nullable = false)` — Coluna `ativo`, não pode ser nula.  
 `private boolean ativo = true;` — Indica se está ativo (true) ou inativado logicamente (false). Padrão: true.
 
-**Linha 36:** `}`  
+**Linha 79:** `}`  
 Fecha a classe.
 
 ---

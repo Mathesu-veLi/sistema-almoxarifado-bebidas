@@ -7,29 +7,29 @@
 
 ## Resumo para quem não sabe nada de código
 
-Este é o "formulário de login" que o front-end envia quando o usuário quer se autenticar. Contém apenas dois campos: login (nome de usuário) e senha. Ambos são obrigatórios. A senha deve ter no mínimo 8 caracteres. Se algum estiver faltando ou errado, a API devolve erro 400.
+Este é o "formulário de login" que o front-end envia quando o usuário quer se autenticar. Contém apenas dois campos: login (nome de usuário) e senha. Ambos são obrigatórios (não podem ser vazios). Se algum estiver faltando, a API devolve erro 400; se as credenciais estiverem erradas, devolve 401.
 
 ---
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 8-10:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 11:** `public class LoginRequest {`  
+**Linha 5:** `public class LoginRequest {`  
 Declara a classe.
 
-**Linha 13-14:**  
+**Linha 7-8:**  
 `@NotBlank(message = "O campo login é obrigatório")`  
 `private String login;`  
 O campo login (nome de usuário) é obrigatório e não pode ser branco.
 
-**Linha 16-17:**  
+**Linha 10-11:**  
 `@NotBlank(message = "O campo senha é obrigatório")`  
 `private String senha;`  
 O campo senha é obrigatório e não pode ser branco.
 
-**Linha 18:** `}`  
+**Linha 31:** `}`  
 Fecha a classe.
 
 ---

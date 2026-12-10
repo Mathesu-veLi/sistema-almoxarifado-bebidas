@@ -7,7 +7,7 @@
 
 ## Resumo para quem não sabe nada de código
 
-Esta é uma exceção personalizada usada para indicar que uma regra de negócio foi violada. Por exemplo: unidade de medida imutável, tipo de movimentação inválido, lote/validade em saída, escala inválida. Quando o serviço lança essa exceção, o `GlobalExceptionHandler` a captura e devolve uma resposta HTTP 409 Conflict com a mensagem da exceção no formato padrão de erro `{ "status": 409, "mensagem": "...", "timestamp": "..." }`. Casos mais específicos têm exceções próprias (`EstoqueInsuficienteException`, `AlreadyExistsException`, `EntidadeInativaException`), todas também 409.
+Esta é uma exceção personalizada usada para indicar que uma regra de negócio foi violada. No código atual, ela é lançada quando se tenta alterar a unidade de medida de um insumo que já possui movimentações. Quando o serviço lança essa exceção, o `GlobalExceptionHandler` a captura e devolve uma resposta HTTP 409 Conflict com a mensagem da exceção no formato padrão de erro `{ "status": 409, "mensagem": "...", "timestamp": "..." }`. Casos mais específicos têm exceções próprias (`EstoqueInsuficienteException`, `AlreadyExistsException`, `EntidadeInativaException`), todas também 409.
 
 ---
 
@@ -20,7 +20,7 @@ Declara a classe estendendo `RuntimeException`. Isso significa que é uma exceç
 `public BusinessException(String message) {`  
 `super(message);`  
 `}`  
-Construtor que recebe uma mensagem de erro e repassa para a classe pai (`RuntimeException`). A mensagem é o texto que será devolvido ao cliente (ex: "Quantidade solicitada superior ao estoque disponível").
+Construtor que recebe uma mensagem de erro e repassa para a classe pai (`RuntimeException`). A mensagem é o texto que será devolvido ao cliente (ex: "A unidadeMedida é imutável após existir movimentação").
 
 **Linha 8:** `}`  
 Fecha a classe.
@@ -31,7 +31,7 @@ Fecha a classe.
 
 | Exceção | HTTP | Quando usar | Exemplo |
 |---------|------|-------------|---------|
-| `BusinessException` | 409 Conflict | Regra de negócio genérica que não tem exceção específica | Unidade imutável, tipo inválido, lote/validade em saída, escala inválida |
+| `BusinessException` | 409 Conflict | Regra de negócio genérica que não tem exceção específica | Unidade de medida imutável após existir movimentação |
 | `EstoqueInsuficienteException` | 409 Conflict | Saída maior que o saldo | "Quantidade solicitada superior ao estoque disponível" |
 | `AlreadyExistsException` | 409 Conflict | Valor único duplicado | "CNPJ já cadastrado", "Login já cadastrado" |
 | `EntidadeInativaException` | 409 Conflict | Cadastro inativo usado numa operação | "Insumo inativo não pode ser movimentado" |
@@ -42,6 +42,6 @@ Fecha a classe.
 ## Relação com o contrato da API e regras de negócio
 
 - **HTTP 409:** Violação de regra/estado.
-- **Usada em:** `InsumoService` (unidade imutável, estoqueMinimo inválido, UN fracionária), `MovimentacaoService` (tipo inválido, validade anterior à movimentação, UN fracionária, saída sem setor, lote/validade em saída).
+- **Usada em:** `InsumoService.atualizar` (unidade de medida imutável após existir movimentação).
 - **Exceções específicas:** duplicidade usa `AlreadyExistsException`; estoque usa `EstoqueInsuficienteException`; cadastro inativo usa `EntidadeInativaException`; ID inexistente usa `NotFoundIdException`.
 - **Tratada por:** `GlobalExceptionHandler.handleNegocio()` → `ResponseEntity` com status `HttpStatus.CONFLICT` (409).

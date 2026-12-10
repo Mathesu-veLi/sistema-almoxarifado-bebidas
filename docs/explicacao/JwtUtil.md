@@ -20,7 +20,7 @@ A chave secreta é obrigatória: se não estiver configurada, a aplicação não
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 20:** `@Component`  
+**Linha 19:** `@Component`  
 Marca como componente gerenciado pelo Spring.
 
 **Linha 22-23:**  

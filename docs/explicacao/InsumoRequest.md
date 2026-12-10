@@ -13,41 +13,39 @@ Este é o "formulário" que o front-end preenche para criar ou atualizar um insu
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 13-15:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 16:** `public class InsumoRequest {`  
+**Linha 11:** `public class InsumoRequest {`  
 Declara a classe.
 
-**Linha 18-19:**  
+**Linha 13-15:**  
 `@NotBlank(message = "O campo nome é obrigatório")`  
 `private String nome;`  
 O campo nome é obrigatório e não pode ser branco.
 
-**Linha 21-23:**  
+**Linha 17-19:**  
 `@NotBlank(message = "O campo unidadeMedida é obrigatório")`  
 `@Pattern(regexp = "UN|KG|L", message = "A unidadeMedida deve ser UN, KG ou L")`  
 `private String unidadeMedida;`  
 A unidade de medida é obrigatória e deve ser exatamente "UN", "KG" ou "L".
 
-**Linha 25-28:**  
+**Linha 21-24:**  
 `@NotNull(message = "O campo estoqueMinimo é obrigatório")`  
 `@DecimalMin(value = "0.0", message = "O estoqueMinimo não pode ser negativo")`  
 `@Digits(integer = 12, fraction = 3, message = "O estoqueMinimo deve ter no máximo 3 casas decimais")`  
 `private BigDecimal estoqueMinimo;`  
 O estoque mínimo é obrigatório, não pode ser negativo e aceita no máximo 3 casas decimais (importante para KG e L).
 
-**Linha 30-31:**  
+**Linha 26-27:**  
 `@NotNull(message = "O campo fornecedorId é obrigatório")`  
 `private Long fornecedorId;`  
 O ID do fornecedor principal é obrigatório.
 
-**Linha 34-35:**  
-`@NotNull(message = "O campo ativo é obrigatório")`  
-`private Boolean ativo;`  
-O campo `ativo` é obrigatório (especialmente no PUT, para permitir reativação).
+**Linha 29:** `private Boolean ativo;`  
+Campo `ativo` sem validação no DTO. A obrigatoriedade no PUT é verificada no `InsumoService.atualizar` (400 se ausente), permitindo reativação quando `true`.
 
-**Linha 36:** `}`  
+**Linha 73:** `}`  
 Fecha a classe.
 
 ---

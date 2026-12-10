@@ -13,34 +13,33 @@ Este é o "formulário" que o front-end preenche para criar ou atualizar um forn
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 10-12:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 13:** `public class FornecedorRequest {`  
+**Linha 7:** `public class FornecedorRequest {`  
 Declara a classe.
 
-**Linha 15-16:**  
+**Linha 9-11:**  
 `@NotBlank(message = "O campo nome é obrigatório")`  
+`@Size(max = 150, message = "O nome deve ter no máximo 150 caracteres")`  
 `private String nome;`  
-O campo nome é obrigatório e não pode ser branco. Mensagem de erro personalizada.
+O campo nome é obrigatório, não pode ser branco e tem no máximo 150 caracteres.
 
-**Linha 18-20:**  
+**Linha 13-15:**  
 `@NotBlank(message = "O campo CNPJ é obrigatório")`  
 `@Pattern(regexp = "\\d{14}", message = "O CNPJ deve conter 14 dígitos numéricos")`  
 `private String cnpj;`  
 O CNPJ é obrigatório e deve conter exatamente 14 dígitos numéricos.
 
-**Linha 22-23:**  
-`@Pattern(regexp = "\\d{10,11}", message = "O telefone deve conter 10 ou 11 dígitos numéricos")`  
+**Linha 17-18:**  
+`@Size(max = 20, message = "O telefone deve ter no máximo 20 caracteres")`  
 `private String telefone;`  
-Telefone opcional, mas se preenchido deve ter 10 ou 11 dígitos numéricos.
+Telefone opcional, com no máximo 20 caracteres.
 
-**Linha 26-27:**  
-`@NotNull(message = "O campo ativo é obrigatório")`  
-`private Boolean ativo;`  
-O campo `ativo` é obrigatório (especialmente no PUT, para permitir reativação). Comentário no código lembra isso.
+**Linha 20:** `private Boolean ativo;`  
+Campo `ativo` sem validação no DTO. A obrigatoriedade no PUT é verificada no `FornecedorService.atualizar` (400 se estiver ausente), permitindo reativação quando `true`.
 
-**Linha 28:** `}`  
+**Linha 56:** `}`  
 Fecha a classe.
 
 ---
@@ -48,6 +47,6 @@ Fecha a classe.
 ## Relação com o contrato da API e regras de negócio
 
 - **Campos JSON de entrada:** `nome`, `cnpj`, `telefone`, `ativo`.
-- **Validação:** Se qualquer campo obrigatório faltar ou tiver formato errado, a API devolve 400 com mensagem clara (tratado pelo `GlobalExceptionHandler`).
+- **Validação:** Se qualquer campo obrigatório faltar ou tiver formato errado, a API devolve 400 com mensagem clara (tratado pelo `GlobalExceptionHandler`). O campo `ativo` é validado no service no PUT.
 - **RN-10:** O campo `ativo` permite reativar um fornecedor inativado.
 - **RN-11:** Vínculo com insumos respeitado (o serviço valida se o fornecedor está ativo antes de atribuir a um insumo).

@@ -13,51 +13,51 @@ Este é um "pacote de dados" que representa uma movimentação de estoque (entra
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 12-15:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 16:** `public class MovimentacaoDTO {`  
+**Linha 8:** `public class MovimentacaoDTO {`  
 Declara a classe.
 
-**Linha 18:** `private Long id;`  
+**Linha 10:** `private Long id;`  
 Identificador único da movimentação no banco.
 
-**Linha 19:** `private Long insumoId;`  
+**Linha 11:** `private Long insumoId;`  
 ID do insumo afetado pela movimentação.
 
-**Linha 20:** `private String tipo;`  
+**Linha 12:** `private String tipo;`  
 Tipo da movimentação: "ENTRADA" ou "SAIDA".
 
-**Linha 21:** `private BigDecimal quantidade;`  
+**Linha 13:** `private BigDecimal quantidade;`  
 Quantidade movimentada (sempre positiva).
 
-**Linha 22:** `private Long setorId;`  
+**Linha 14:** `private Long setorId;`  
 ID do setor (obrigatório para saídas, opcional/nulo para entradas).
 
-**Linha 23:** `private Long usuarioId;`  
+**Linha 15:** `private Long usuarioId;`  
 ID do usuário autenticado que fez a movimentação.
 
-**Linha 24:** `private LocalDate dataMovimentacao;`  
+**Linha 16:** `private LocalDate dataMovimentacao;`  
 Data operacional informada pelo cliente (não pode ser futura — RN-13).
 
-**Linha 26-27:**  
+**Linha 18-19:**  
 `@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ssXXX")`  
 `private OffsetDateTime dataRegistro;`  
 Data e hora real em que o servidor registrou a movimentação, com fuso horário. Formatada como string ISO 8601 no JSON.
 
-**Linha 29:** `private String lote;`  
+**Linha 21:** `private String lote;`  
 Lote do insumo (opcional, apenas para entradas — RN-06).
 
-**Linha 30:** `private LocalDate validade;`  
+**Linha 22:** `private LocalDate validade;`  
 Data de validade do lote (opcional, apenas para entradas — RN-06).
 
-**Linha 31:** `private BigDecimal saldoAnterior;`  
+**Linha 23:** `private BigDecimal saldoAnterior;`  
 Saldo do insumo antes desta movimentação.
 
-**Linha 32:** `private BigDecimal saldoAtual;`  
+**Linha 24:** `private BigDecimal saldoAtual;`  
 Saldo do insumo depois desta movimentação.
 
-**Linha 33:** `}`  
+**Linha 141:** `}`  
 Fecha a classe.
 
 ---

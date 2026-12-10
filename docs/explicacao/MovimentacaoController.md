@@ -19,24 +19,24 @@ Este controller gerencia o lançamento de movimentações de estoque (entradas e
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 18-30:** Classe com `@RestController`, `@RequestMapping("/api/movimentacoes")` e construtor escrito manualmente (sem Lombok).
+**Linha 17-25:** Classe com `@RestController`, `@RequestMapping("/api/movimentacoes")` e construtor escrito manualmente (sem Lombok).
 Campo injetado: `MovimentacaoService movimentacaoService`.
 
-**Linha 32-40:** `registrar` (POST)  
-**Linha 32:** `@PostMapping` — `POST /api/movimentacoes`.  
-**Linha 33:** Recebe `MovimentacaoRequest` validado e o usuário autenticado via `@AuthenticationPrincipal UserDetailsImpl usuario`.  
-**Linha 35:** `movimentacaoService.registrar(request, usuario.getId())` — executa o lançamento usando o ID que veio do JWT, sem reparsear o token.  
-**Linha 36:** Devolve 201 Created com o DTO da movimentação.
+**Linha 27-32:** `registrar` (POST)  
+**Linha 27:** `@PostMapping` — `POST /api/movimentacoes`.  
+**Linha 28-29:** Recebe `MovimentacaoRequest` validado e o usuário autenticado via `@AuthenticationPrincipal UserDetailsImpl usuario`.  
+**Linha 30:** `movimentacaoService.registrar(request, usuario.getId())` — executa o lançamento usando o ID que veio do JWT, sem reparsear o token.  
+**Linha 31:** Devolve 201 Created com o DTO da movimentação.
 
-**Linha 43-57:** `listar` (GET lista)  
-**Linha 43:** `@GetMapping` — `GET /api/movimentacoes`.  
-**Linha 44-50:** Parâmetros opcionais de filtro: `insumoId`, `setorId`, `usuarioId`, `tipo`, `dataInicio`, `dataFim`.  
-**Linha 51-53:** Valida que `dataInicio` não seja posterior a `dataFim` (se ambos informados). Se for, lança `ValidationException` (400).  
-**Linha 54-56:** Chama `movimentacaoService.listar(...)` e devolve 200 OK com a lista.
+**Linha 34-48:** `listar` (GET lista)  
+**Linha 34:** `@GetMapping` — `GET /api/movimentacoes`.  
+**Linha 35-41:** Parâmetros opcionais de filtro: `insumoId`, `setorId`, `usuarioId`, `tipo`, `dataInicio`, `dataFim`.  
+**Linha 42-44:** Valida que `dataInicio` não seja posterior a `dataFim` (se ambos informados). Se for, lança `ValidationException` (400).  
+**Linha 45-47:** Chama `movimentacaoService.listar(...)` e devolve 200 OK com a lista.
 
-**Linha 59-63:** `buscarPorId`  
-**Linha 60:** `@GetMapping("/{id}")` — `GET /api/movimentacoes/{id}`.  
-**Linha 61:** Busca no serviço e devolve 200 OK.
+**Linha 50-54:** `buscarPorId`  
+**Linha 50:** `@GetMapping("/{id}")` — `GET /api/movimentacoes/{id}`.  
+**Linha 52-53:** Busca no serviço e devolve 200 OK.
 
 ---
 

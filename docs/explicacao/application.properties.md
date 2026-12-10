@@ -50,7 +50,7 @@ Indica o script que cria as tabelas e restrições no H2.
 **Linha 15:** `spring.sql.init.mode=always`  
 Executa o script acima em toda inicialização. O `schema-h2.sql` começa com `DROP TABLE IF EXISTS`, por isso pode ser reexecutado.
 
-**Linhas 17-22:** comentários e `app.jwt.secret=${APP_JWT_SECRET:}`  
+**Linha 17-22:** comentários e `app.jwt.secret=${APP_JWT_SECRET:}`  
 A chave JWT **não fica versionada**. A aplicação lê a variável de ambiente `APP_JWT_SECRET`, que deve conter uma chave em Base64 de no mínimo 32 bytes. Para gerar:
 
 ```bash

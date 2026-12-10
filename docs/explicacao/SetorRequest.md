@@ -7,32 +7,33 @@
 
 ## Resumo para quem não sabe nada de código
 
-Este é o "formulário" que o front-end preenche para criar ou atualizar um setor. Ele contém nome, descrição e se está ativo. O nome é obrigatório. O campo `ativo` é obrigatório especialmente no PUT, para permitir reativar um setor inativado. Se o cliente enviar algo inválido, a API devolve erro 400.
+Este é o "formulário" que o front-end preenche para criar ou atualizar um setor. Ele contém nome, descrição e se está ativo. O nome é obrigatório. A obrigatoriedade do campo `ativo` no PUT é verificada no service, para permitir reativar um setor inativado. Se o cliente enviar algo inválido, a API devolve erro 400.
 
 ---
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 9-11:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 12:** `public class SetorRequest {`  
+**Linha 6:** `public class SetorRequest {`  
 Declara a classe.
 
-**Linha 14-15:**  
+**Linha 8-10:**  
 `@NotBlank(message = "O campo nome é obrigatório")`  
+`@Size(max = 150, message = "O nome deve ter no máximo 150 caracteres")`  
 `private String nome;`  
-O campo nome é obrigatório e não pode ser branco.
+O campo nome é obrigatório, não pode ser branco e tem no máximo 150 caracteres.
 
-**Linha 17:** `private String descricao;`  
-Descrição do setor (opcional).
+**Linha 12-13:**  
+`@Size(max = 255, message = "A descrição deve ter no máximo 255 caracteres")`  
+`private String descricao;`  
+Descrição do setor (opcional), com no máximo 255 caracteres.
 
-**Linha 20-21:**  
-`@NotNull(message = "O campo ativo é obrigatório")`  
-`private Boolean ativo;`  
-O campo `ativo` é obrigatório (comentário lembra que é obrigatório no PUT e permite reativação).
+**Linha 15:** `private Boolean ativo;`  
+Campo `ativo` sem validação no DTO. A obrigatoriedade no PUT é verificada no `SetorService.atualizar` (400 se estiver ausente), permitindo reativação quando `true`.
 
-**Linha 22:** `}`  
+**Linha 43:** `}`  
 Fecha a classe.
 
 ---

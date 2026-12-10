@@ -13,36 +13,36 @@ Esta classe representa um setor (departamento ou área da empresa) no banco de d
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 13:** `@Entity`  
+**Linha 10:** `@Entity`  
 Diz ao Hibernate que esta classe é uma entidade JPA.
 
-**Linha 14:** `@Table(name = "setores")`  
+**Linha 11:** `@Table(name = "setores")`  
 Define o nome da tabela no banco: `setores`.
 
-**Linha 15-17:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 18:** `public class Setor {`  
+**Linha 12:** `public class Setor {`  
 Declara a classe.
 
-**Linha 20-23:**  
+**Linha 14-17:**  
 `@Id`, `@GeneratedValue(strategy = GenerationType.IDENTITY)`, `@Column(name = "id")`  
 Chave primária auto-incremento.  
 `private Long id;` — ID do setor.
 
-**Linha 25-26:**  
+**Linha 19-20:**  
 `@Column(name = "nome", nullable = false, length = 150)`  
 `private String nome;` — Nome do setor (ex: "Produção", "Estoque").
 
-**Linha 28-29:**  
+**Linha 22-23:**  
 `@Column(name = "descricao", length = 255)`  
 `private String descricao;` — Descrição do setor (opcional, máximo 255 caracteres).
 
-**Linha 31-32:**  
+**Linha 25-26:**  
 `@Column(name = "ativo", nullable = false)`  
 `private boolean ativo = true;` — Ativo por padrão.
 
-**Linha 33:** `}`  
+**Linha 67:** `}`  
 Fecha a classe.
 
 ---

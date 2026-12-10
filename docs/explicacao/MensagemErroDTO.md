@@ -13,22 +13,22 @@ Este é o "formulário padrão de erro" que a API devolve sempre que algo dá er
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 9-12:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 13:** `public class MensagemErroDTO {`  
+**Linha 3:** `public class MensagemErroDTO {`  
 Declara a classe.
 
-**Linha 15:** `private Integer status;`  
+**Linha 5:** `private Integer status;`  
 O código HTTP do erro (ex: 400, 401, 404, 409, 500).
 
-**Linha 16:** `private String mensagem;`  
+**Linha 6:** `private String mensagem;`  
 Uma mensagem legível explicando o que deu errado (ex: "O campo nome é obrigatório", "Credenciais inválidas").
 
-**Linha 17:** `private String timestamp;`  
+**Linha 7:** `private String timestamp;`  
 A data e hora em que o erro ocorreu, no formato ISO 8601 com fuso horário.
 
-**Linha 18:** `}`  
+**Linha 41:** `}`  
 Fecha a classe.
 
 ---

@@ -13,28 +13,28 @@ Este é um "pacote de dados" que representa um fornecedor quando ele é enviado 
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 8-11:** **Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
+**Java nativo:** getters, setters e construtores escritos manualmente, sem Lombok.
 O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
 
-**Linha 12:** `public class FornecedorDTO {`  
+**Linha 3:** `public class FornecedorDTO {`  
 Declara a classe.
 
-**Linha 14:** `private Long id;`  
+**Linha 5:** `private Long id;`  
 Identificador único do fornecedor no banco.
 
-**Linha 15:** `private String nome;`  
+**Linha 6:** `private String nome;`  
 Nome do fornecedor (ex: "Distribuidora de Bebidas Ltda").
 
-**Linha 16:** `private String cnpj;`  
+**Linha 7:** `private String cnpj;`  
 CNPJ do fornecedor (14 dígitos numéricos).
 
-**Linha 17:** `private String telefone;`  
+**Linha 8:** `private String telefone;`  
 Telefone de contato (opcional).
 
-**Linha 18:** `private boolean ativo;`  
+**Linha 9:** `private boolean ativo;`  
 Indica se o fornecedor está ativo (true) ou inativado logicamente (false).
 
-**Linha 19:** `}`  
+**Linha 61:** `}`  
 Fecha a classe.
 
 ---

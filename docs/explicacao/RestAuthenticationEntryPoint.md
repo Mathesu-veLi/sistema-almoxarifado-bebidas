@@ -24,19 +24,22 @@ Implementa duas interfaces do Spring Security:
 **Linha 25:** `private final ObjectMapper objectMapper = new ObjectMapper();`  
 Instância do Jackson para converter objetos Java em JSON.
 
-**Linha 28-31:** `public void commence(...) {`  
+**Linha 28-31:** `public void commence(...)`  
 Implementa `AuthenticationEntryPoint`. Chamado quando há falha de autenticação (token ausente, inválido, expirado). Devolve sempre 401 com a mensagem "Autenticação necessária".
 
-**Linha 34-37:** `public void handle(...) {`  
+**Linha 34-37:** `public void handle(...)`  
 Implementa `AccessDeniedHandler`. Chamado quando há acesso negado (403). Devolve 403 com a mensagem "Acesso negado".
 
-**Linha 39-45:** `private void escrever(...) {`  
+**Linha 39-45:** `private void escrever(...)`  
 Método privado auxiliar que:
 - Define o status HTTP da resposta.
 - Define o content type como `application/json`.
 - Define a codificação de caracteres como UTF-8.
 - Cria um `MensagemErroDTO` com status, mensagem e timestamp atual.
 - Converte para JSON com `ObjectMapper` e escreve no corpo da resposta.
+
+**Linha 46:** `}`  
+Fecha a classe.
 
 ---
 

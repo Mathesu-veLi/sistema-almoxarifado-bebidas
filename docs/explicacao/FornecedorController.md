@@ -21,20 +21,19 @@ Todos esses endpoints exigem JWT (não são públicos).
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 16:** `@RestController`  
+**Linha 13:** `@RestController`  
 Classe controller REST.
 
-**Linha 17:** `@RequestMapping("/api/fornecedores")`  
+**Linha 14:** `@RequestMapping("/api/fornecedores")`  
 Caminho base dos endpoints de fornecedor.
 
-**Linha 18:** **Construtor:** injeção de dependência feita por construtor escrito manualmente, sem Lombok.
-O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
-
-**Linha 19:** `public class FornecedorController {`  
+**Linha 15:** `public class FornecedorController {`  
 Declara a classe.
 
-**Linha 21:** `private final FornecedorService fornecedorService;`  
+**Linha 17:** `private final FornecedorService fornecedorService;`  
 Serviço que contém as regras de negócio de fornecedor.
+
+**Linha 19-21:** Construtor escrito manualmente (sem Lombok), que injeta o serviço.
 
 **Linha 23:** `@PostMapping`  
 Mapeia `POST /api/fornecedores` (sem sufixo, usa o caminho base).
@@ -48,29 +47,28 @@ Executa o cadastro no serviço.
 **Linha 26:** `return new ResponseEntity<>(dto, HttpStatus.CREATED);`  
 Devolve resposta 201 Created com os dados do fornecedor cadastrado.
 
-**Linha 28-34:** `listar`  
+**Linha 29-33:** `listar`  
 **Linha 29:** `@GetMapping` — mapeia `GET /api/fornecedores`.  
-**Linha 30:** `@RequestParam(required = false) String ativo` — parâmetro opcional da query string (`?ativo=true`, `?ativo=false`, `?ativo=todos`).  
-**Linha 31:** `FiltroAtivo.interpretar(ativo);` — valida o parâmetro. Se for inválido, lança `ValidationException` (400).  
-**Linha 32:** `List<FornecedorDTO> lista = fornecedorService.listar(ativo);` — busca a lista no serviço.  
-**Linha 33:** `return ResponseEntity.ok(lista);` — devolve 200 OK com a lista.
+**Linha 30:** `@RequestParam(required = false) String ativo` — parâmetro opcional da query string (`?ativo=true`, `?ativo=false`, `?ativo=todos`); a validação é feita no `FornecedorService`.  
+**Linha 31:** `List<FornecedorDTO> lista = fornecedorService.listar(ativo);` — busca a lista no serviço.  
+**Linha 32:** `return ResponseEntity.ok(lista);` — devolve 200 OK com a lista.
 
-**Linha 36-40:** `buscarPorId`  
-**Linha 37:** `@GetMapping("/{id}")` — mapeia `GET /api/fornecedores/{id}`.  
-**Linha 38:** `@PathVariable Long id` — captura o ID da URL.  
-**Linha 39:** Busca no serviço e devolve 200 OK. (Inativos também são retornados por ID.)
+**Linha 35-39:** `buscarPorId`  
+**Linha 35:** `@GetMapping("/{id}")` — mapeia `GET /api/fornecedores/{id}`.  
+**Linha 36:** `@PathVariable Long id` — captura o ID da URL.  
+**Linha 38:** Busca no serviço e devolve 200 OK. (Inativos também são retornados por ID.)
 
-**Linha 42-46:** `atualizar`  
-**Linha 43:** `@PutMapping("/{id}")` — mapeia `PUT /api/fornecedores/{id}`. Recebe ID da URL e dados no corpo.  
-**Linha 44:** Chama `fornecedorService.atualizar(id, request)`. Permite reativação (campo `ativo` obrigatório no PUT).  
-**Linha 45:** Devolve 200 OK com os dados atualizados.
+**Linha 41-45:** `atualizar`  
+**Linha 41:** `@PutMapping("/{id}")` — mapeia `PUT /api/fornecedores/{id}`. Recebe ID da URL e dados no corpo.  
+**Linha 43:** Chama `fornecedorService.atualizar(id, request)`. Permite reativação (campo `ativo` obrigatório no PUT).  
+**Linha 44:** Devolve 200 OK com os dados atualizados.
 
-**Linha 48-52:** `excluirOuInativar`  
-**Linha 49:** `@DeleteMapping("/{id}")` — mapeia `DELETE /api/fornecedores/{id}`.  
-**Linha 50:** Chama `fornecedorService.excluirOuInativar(id)`.  
-**Linha 51:** `return ResponseEntity.noContent().build();` — devolve 204 No Content sem corpo (conforme contrato).
+**Linha 47-51:** `excluirOuInativar`  
+**Linha 47:** `@DeleteMapping("/{id}")` — mapeia `DELETE /api/fornecedores/{id}`.  
+**Linha 49:** Chama `fornecedorService.excluirOuInativar(id)`.  
+**Linha 50:** `return ResponseEntity.noContent().build();` — devolve 204 No Content sem corpo (conforme contrato).
 
-**Linha 53:** `}`  
+**Linha 52:** `}`  
 Fecha a classe.
 
 ---

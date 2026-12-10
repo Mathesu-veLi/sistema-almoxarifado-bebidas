@@ -13,59 +13,59 @@ Este é o "tratador central de erros" da API. Sempre que algo dá errado em qual
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 18:** `@RestControllerAdvice`  
+**Linha 24:** `@RestControllerAdvice`  
 Marca esta classe como um tratador de exceções global para todos os controllers REST. Os métodos anotados com `@ExceptionHandler` são chamados automaticamente quando a respectiva exceção é lançada em qualquer controller.
 
-**Linha 21-24:** `private ResponseEntity<MensagemErroDTO> erro(HttpStatus status, String mensagem) {`  
+**Linha 29-32:** `private ResponseEntity<MensagemErroDTO> erro(HttpStatus status, String mensagem) {`  
 Método privado auxiliar que cria um `MensagemErroDTO` com status, mensagem e timestamp atual (`OffsetDateTime.now()`), e devolve como `ResponseEntity` com o status informado. Todos os handlers abaixo usam este método, garantindo o mesmo formato de erro.
 
-**Linha 26-39:** `@ExceptionHandler(MethodArgumentNotValidException.class)`  
+**Linha 34-47:** `@ExceptionHandler(MethodArgumentNotValidException.class)`  
 Trata erros de validação dos DTOs de entrada (quando `@Valid` falha, ex: nome obrigatório faltando, senha muito curta):
 - Extrai todas as mensagens de erro de campos do resultado de validação.
 - Junta as mensagens distintas em uma única string separada por "; ".
 - Se não houver mensagem legível, usa "Erro de validação de entrada".
 - Devolve HTTP 400 Bad Request.
 
-**Linha 41-44:** `@ExceptionHandler(ValidationException.class)`  
+**Linha 48-51:** `@ExceptionHandler(ValidationException.class)`  
 Trata exceções de validação de entrada customizadas (ex: parâmetro `ativo` inválido, data de início posterior à data de fim). Devolve HTTP 400 com a mensagem da exceção.
 
-**Linha 46-49:** `@ExceptionHandler(HttpMessageNotReadableException.class)`  
+**Linha 53-56:** `@ExceptionHandler(HttpMessageNotReadableException.class)`  
 Trata quando o corpo da requisição não pode ser lido (ex: JSON malformado, campo com formato incorreto). Devolve HTTP 400 com mensagem genérica.
 
-**Linha 51-54:** `@ExceptionHandler(MethodArgumentTypeMismatchException.class)`  
+**Linha 58-61:** `@ExceptionHandler(MethodArgumentTypeMismatchException.class)`  
 Trata quando um parâmetro da URL ou query string tem tipo errado (ex: enviou texto onde deveria ser número). Devolve HTTP 400 com "Parâmetro inválido: <nome>".
 
-**Linha 56-59:** `@ExceptionHandler(MissingServletRequestParameterException.class)`  
+**Linha 63-66:** `@ExceptionHandler(MissingServletRequestParameterException.class)`  
 Trata quando um parâmetro obrigatório da query string está faltando. Devolve HTTP 400 com "O parâmetro <nome> é obrigatório".
 
-**Linha 61-64:** `@ExceptionHandler({NoResourceFoundException.class, NoHandlerFoundException.class})`  
+**Linha 68-71:** `@ExceptionHandler({NoResourceFoundException.class, NoHandlerFoundException.class})`  
 Trata rota inexistente. Devolve HTTP 404 Not Found com "Recurso não encontrado" (antes caía no handler genérico e devolvia 500).
 
-**Linha 66-69:** `@ExceptionHandler(HttpRequestMethodNotSupportedException.class)`  
+**Linha 73-76:** `@ExceptionHandler(HttpRequestMethodNotSupportedException.class)`  
 Trata método HTTP errado para a rota (ex: `PUT /api/usuarios` sem ID). Devolve HTTP 405 com mensagem padronizada.
 
-**Linha 71-74:** `@ExceptionHandler(HttpMediaTypeNotSupportedException.class)`  
+**Linha 78-81:** `@ExceptionHandler(HttpMediaTypeNotSupportedException.class)`  
 Trata `Content-Type` não suportado (ex: `text/plain` em vez de `application/json`). Devolve HTTP 415.
 
-**Linha 76-79:** `@ExceptionHandler(NotFoundIdException.class)`  
+**Linha 83-86:** `@ExceptionHandler(NotFoundIdException.class)`  
 Trata quando um recurso não é encontrado pelo ID informado (insumo, fornecedor, setor, usuário, movimentação ou usuário autenticado). Devolve HTTP 404 Not Found com a mensagem da exceção.
 
-**Linha 81-84:** `@ExceptionHandler(BusinessException.class)`  
+**Linha 88-91:** `@ExceptionHandler(BusinessException.class)`  
 Trata violações de regra/estado, como unidade imutável após existir movimentação. Devolve HTTP 409 Conflict com a mensagem da exceção.
 
-**Linha 86-89:** `@ExceptionHandler(EstoqueInsuficienteException.class)`  
+**Linha 93-96:** `@ExceptionHandler(EstoqueInsuficienteException.class)`  
 Trata saídas que deixariam o saldo negativo (RN-03). Devolve HTTP 409 Conflict com a mensagem da exceção.
 
-**Linha 91-94:** `@ExceptionHandler(AlreadyExistsException.class)`  
+**Linha 98-101:** `@ExceptionHandler(AlreadyExistsException.class)`  
 Trata duplicidade de login, CNPJ ou nome de setor ativo. Devolve HTTP 409 Conflict com a mensagem da exceção.
 
-**Linha 96-99:** `@ExceptionHandler(EntidadeInativaException.class)`  
+**Linha 103-106:** `@ExceptionHandler(EntidadeInativaException.class)`  
 Trata uso de cadastro inativo em operação que exige registro ativo (insumo, fornecedor ou setor). Devolve HTTP 409 Conflict com a mensagem da exceção.
 
-**Linha 101-105:** `@ExceptionHandler(DataIntegrityViolationException.class)`  
+**Linha 108-112:** `@ExceptionHandler(DataIntegrityViolationException.class)`  
 Trata violações de integridade do banco de dados (ex: violação de chave única, chave estrangeira). Registra um aviso no log e devolve HTTP 409 Conflict com mensagem genérica "Operação viola uma restrição de integridade dos dados".
 
-**Linha 107-110:** `@ExceptionHandler(Exception.class)`  
+**Linha 114-117:** `@ExceptionHandler(Exception.class)`  
 Trata qualquer exceção inesperada que não foi capturada pelos handlers acima. Registra a exceção no log (`log.error`) e devolve HTTP 500 Internal Server Error com mensagem "Erro interno do servidor". **Não exibe stack trace nem detalhes internos ao cliente** — por segurança.
 
 ---

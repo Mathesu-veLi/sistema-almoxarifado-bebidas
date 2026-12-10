@@ -13,35 +13,37 @@ Este serviço é responsável por verificar quais insumos estão com estoque cr�
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 15:** `@Service`  
+**Linha 13:** `@Service`  
 Marca como um serviço de negócio gerenciado pelo Spring.
 
-**Linha 16:** **Construtor:** injeção de dependência feita por construtor escrito manualmente, sem Lombok.
-O projeto usa Java nativo: esses membros são declarados no próprio arquivo, sem geração automática.
-
-**Linha 17:** `public class AlertaService {`  
+**Linha 14:** `public class AlertaService {`  
 Declara a classe.
 
-**Linha 19:** `private final InsumoRepository insumoRepository;`  
+**Linha 16:** `private final InsumoRepository insumoRepository;`  
 Acesso ao banco para buscar insumos.
 
-**Linha 21-37:** `@Transactional(readOnly = true) public List<AlertaDTO> estoqueCritico() {`  
+**Linha 18-20:** Construtor escrito manualmente (sem Lombok), que injeta o repositório.
+
+**Linha 22-38:** `public List<AlertaDTO> estoqueCritico()`  
 Método que gera a lista de alertas:
-- `@Transactional(readOnly = true)` — A operação só lê dados, não altera nada. O banco pode otimizar isso.
-- **Linha 24:** `List<Insumo> lista = insumoRepository.findByAtivoTrue(Sort.by("nome").ascending());`  
+- **Linha 22:** `@Transactional(readOnly = true)` — A operação só lê dados, não altera nada. O banco pode otimizar isso.
+- **Linha 25:** `List<Insumo> lista = insumoRepository.findByAtivoTrue(Sort.by("nome").ascending());`  
   Busca todos os insumos ativos, ordenados por nome crescente (RN-16: ordenação alfabética; contrato exige insumos e alertas sempre por nome crescente).
-- **Linha 25:** `List<AlertaDTO> alertas = new ArrayList<>();`  
+- **Linha 26:** `List<AlertaDTO> alertas = new ArrayList<>();`  
   Cria uma lista vazia para guardar os alertas encontrados.
-- **Linha 26-35:** `for (Insumo i : lista) { ... }`  
+- **Linha 27-36:** `for (Insumo i : lista) { ... }`  
   Percorre cada insumo:
-  - **Linha 27:** `if (i.getQuantidadeAtual().compareTo(i.getEstoqueMinimo()) <= 0) {`  
+  - **Linha 28:** `if (i.getQuantidadeAtual().compareTo(i.getEstoqueMinimo()) <= 0) {`  
     Compara a quantidade atual com o estoque mínimo. Se a quantidade atual for menor ou igual ao estoque mínimo, entra em alerta (RN-12).
     - `compareTo` retorna: negativo se o primeiro valor é menor, zero se são iguais, positivo se o primeiro é maior. `<= 0` significa "menor ou igual".
-  - **Linha 28-33:** Cria um `AlertaDTO` com ID, nome, quantidade atual, estoque mínimo e situação "CRITICO", e adiciona à lista.
-- **Linha 36:** `return alertas;`  
+  - **Linha 29-34:** Cria um `AlertaDTO` com ID, nome, quantidade atual, estoque mínimo e situação "CRITICO", e adiciona à lista.
+- **Linha 37:** `return alertas;`  
   Devolve a lista de alertas (pode estar vazia se nenhum insumo estiver crítico).
 
 **Linha 38:** `}`  
+Fecha o método.
+
+**Linha 39:** `}`  
 Fecha a classe.
 
 ---

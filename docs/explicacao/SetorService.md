@@ -20,44 +20,46 @@ Este serviço contém as regras de negócio dos setores (departamentos/áreas da
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 21-22:** `@Service` e construtor escrito manualmente (sem Lombok).
-Injeta `SetorRepository` e `MovimentacaoRepository`.
+**Linha 18:** `@Service`  
+Marca a classe como serviço gerenciado pelo Spring.
 
-**Linha 24-25:**  
+**Linha 21-22:**  
 `private final SetorRepository setorRepository;`  
 `private final MovimentacaoRepository movimentacaoRepository;`  
 Precisa do repositório de movimentações para verificar vínculos antes de excluir.
 
-**Linha 28-37:** `@Transactional public SetorDTO cadastrar(SetorRequest request) {`  
-- **Linha 30-32:** `if (setorRepository.existsByNomeAndAtivoTrue(request.getNome()))` — Se já existe um setor ATIVO com este nome, lança `AlreadyExistsException("Nome já cadastrado para um setor ativo")` (409).
-- **Linha 33-36:** Cria um novo `Setor` pelo construtor da entidade `new Setor(nome, descricao)`. O construtor deixa `ativo = true` (padrão da entidade). Salva, converte para DTO e devolve.
+**Linha 24-27:** Construtor escrito manualmente (sem Lombok), que injeta os dois repositórios.
 
-**Linha 39-44:** `@Transactional(readOnly = true) public SetorDTO buscarPorId(Long id) {`  
+**Linha 29-37:** `cadastrar`  
+- **Linha 31-33:** `if (setorRepository.existsByNomeAndAtivoTrue(request.getNome()))` — Se já existe um setor ATIVO com este nome, lança `AlreadyExistsException("Nome já cadastrado para um setor ativo")` (409).
+- **Linha 34-36:** Cria um novo `Setor` pelo construtor da entidade `new Setor(nome, descricao)`. O construtor deixa `ativo = true` (padrão da entidade). Salva e converte para DTO.
+
+**Linha 39-44:** `buscarPorId`  
 Busca o setor pelo ID (404 se não existir). Converte para DTO e devolve. Inativos também são retornados por ID.
 
-**Linha 46-59:** `@Transactional(readOnly = true) public List<SetorDTO> listar(String ativo) {`  
-- **Linha 48:** `Boolean filtro = FiltroAtivo.interpretar(ativo);` — Interpreta o parâmetro `?ativo`.
-- **Linha 50-57:** Se null, busca todos; se true, ativos; se false, inativos.
+**Linha 46-59:** `listar`  
+- **Linha 48:** `Boolean filtro = FiltroAtivo.interpretar(ativo);` — Interpreta o parâmetro `?ativo` (valor inválido gera 400).
+- **Linha 50-56:** Se `filtro` for null, busca todos; se true, ativos; se false, inativos.
 - **Linha 57:** `setores.sort(Comparator.comparing(Setor::getId));` — Ordena por ID crescente (contrato: outros cadastros por ID crescente).
 - **Linha 58:** Converte para DTOs e devolve.
 
-**Linha 61-75:** `@Transactional public SetorDTO atualizar(Long id, SetorRequest request) {`  
-- Busca o setor pelo ID (404 se não existir).
-- **Linha 64-66:** Se `ativo` for null, lança `ValidationException("O campo ativo é obrigatório")` (400).
-- **Linha 67-69:** Se o nome mudou e já existe um setor ATIVO com esse nome, lança `AlreadyExistsException("Nome já cadastrado para um setor ativo")` (409).
-- **Linha 70-74:** Atualiza nome, descrição e ativo; salva; converte para DTO; devolve. Permite reativação.
+**Linha 61-77:** `atualizar`  
+- **Linha 63-64:** Busca o setor pelo ID (404 se não existir).
+- **Linha 65-67:** Se `ativo` for null, lança `ValidationException("O campo ativo é obrigatório")` (400).
+- **Linha 68-71:** Se `request.getAtivo()` for true e já existe outro setor ATIVO com esse nome, lança `AlreadyExistsException("Nome já cadastrado para um setor ativo")` (409).
+- **Linha 72-76:** Atualiza nome, descrição e ativo; salva; converte para DTO; devolve. Permite reativação.
 
-**Linha 78-88:** `@Transactional public void excluirOuInativar(Long id) {`  
-- Busca o setor pelo ID (404 se não existir).
-- **Linha 82:** `if (movimentacaoRepository.existsBySetorId(id))` — Verifica se existem movimentações vinculadas a este setor.
-- **Linha 83-84:** Se há vínculos, inativa logicamente (`setAtivo(false)` e salva). Preserva o histórico de saídas.
-- **Linha 85-87:** Se não há vínculos, exclui definitivamente.
+**Linha 79-89:** `excluirOuInativar`  
+- **Linha 81-82:** Busca o setor pelo ID (404 se não existir).
+- **Linha 83:** `if (movimentacaoRepository.existsBySetorId(id))` — Verifica se existem movimentações vinculadas a este setor.
+- **Linha 84-85:** Se há vínculos, inativa logicamente (`setAtivo(false)` e salva). Preserva o histórico de saídas.
+- **Linha 86-88:** Se não há vínculos, exclui definitivamente.
 - Responde 204 sem corpo (tratado no controller).
 
-**Linha 90-92:** `private SetorDTO toDTO(Setor s) {`  
+**Linha 91-93:** `private SetorDTO toDTO(Setor s) {`  
 Converte entidade `Setor` em `SetorDTO` (ID, nome, descrição, ativo).
 
-**Linha 93:** `}`  
+**Linha 94:** `}`  
 Fecha a classe.
 
 ---

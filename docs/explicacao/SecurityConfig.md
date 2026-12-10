@@ -26,22 +26,30 @@ Marca como classe de configuração do Spring.
 **Linha 19:** `@EnableWebSecurity`  
 Habilita a segurança web do Spring Security na aplicação.
 
-**Linha 22-23:**  
-`@Autowired private JwtAuthFilter jwtAuthFilter;`  
-`@Autowired private RestAuthenticationEntryPoint restAuthenticationEntryPoint;`  
-Injeta o filtro JWT e o ponto de entrada de autenticação personalizado.
+**Linha 20:** `public class SecurityConfig {`  
+Declara a classe.
 
-**Linha 28-33:** `@Bean public DaoAuthenticationProvider authenticationProvider(...) {`  
+**Linha 22-23:**  
+`@Autowired`  
+`private JwtAuthFilter jwtAuthFilter;`  
+Injeta o filtro JWT.
+
+**Linha 25-26:**  
+`@Autowired`  
+`private RestAuthenticationEntryPoint restAuthenticationEntryPoint;`  
+Injeta o ponto de entrada de autenticação personalizado.
+
+**Linha 28-33:** `authenticationProvider`  
 Cria um provedor de autenticação baseado em `UserDetailsService` (busca o usuário no banco) e `PasswordEncoder` (verifica a senha com BCrypt). Usado para autenticar no login.
 
-**Linha 36-38:** `@Bean public AuthenticationManager authenticationManager(...) {`  
+**Linha 35-38:** `authenticationManager`  
 Expõe o `AuthenticationManager` do Spring Security, usado pelo `AuthController` para autenticar login e senha.
 
-**Linha 41-43:** `@Bean public PasswordEncoder passwordEncoder() {`  
+**Linha 40-43:** `passwordEncoder`  
 `return new BCryptPasswordEncoder();`  
 Configura o codificador de senhas como BCrypt. A senha é armazenada como hash irreversível no banco.
 
-**Linha 46-61:** `@Bean public SecurityFilterChain filterChain(HttpSecurity http) {`  
+**Linha 45-62:** `filterChain`  
 Define a cadeia de filtros de segurança:
 - **Linha 47:** `http.csrf(csrf -> csrf.disable())` — Desabilita CSRF (não necessário em API stateless com JWT).
 - **Linha 48:** `.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))` — Não cria nem usa sessões HTTP. Cada requisição é independente e traz seu token JWT.
@@ -55,7 +63,7 @@ Define a cadeia de filtros de segurança:
 - **Linha 60:** `http.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)` — Adiciona o filtro JWT ANTES do filtro de autenticação do Spring, para validar o token antes de qualquer outra coisa.
 - **Linha 61:** `return http.build();` — Constrói e retorna a configuração de segurança.
 
-**Linha 62:** `}`  
+**Linha 63:** `}`  
 Fecha a classe.
 
 ---

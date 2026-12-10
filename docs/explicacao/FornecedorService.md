@@ -20,45 +20,48 @@ Este serviço contém as regras de negócio dos fornecedores. Ele:
 
 ## Explicação linha por linha (sem imports)
 
-**Linha 21-22:** `@Service` e construtor escrito manualmente (sem Lombok).
-Marca como serviço e injeta `FornecedorRepository` e `InsumoRepository`.
+**Linha 18:** `@Service`  
+Marca a classe como serviço gerenciado pelo Spring.
 
-**Linha 25-26:**  
+**Linha 21-22:**  
 `private final FornecedorRepository fornecedorRepository;`  
 `private final InsumoRepository insumoRepository;`  
 Acessos ao banco de fornecedores e insumos (precisa do repositório de insumo para verificar vínculos antes de excluir).
 
-**Linha 28-42:** `@Transactional public FornecedorDTO cadastrar(FornecedorRequest request) {`  
-- **Linha 30-32:** `if (fornecedorRepository.existsByCnpj(request.getCnpj()))` — Se já existe fornecedor com este CNPJ, lança `AlreadyExistsException("CNPJ já cadastrado")` (erro 409).
-- **Linha 34-38:** Cria um novo `Fornecedor` pelo construtor da entidade `new Fornecedor(nome, cnpj, telefone)`. O construtor deixa `ativo = true` (padrão da entidade).
-- **Linha 39-41:** Salva no banco e converte para DTO.
+**Linha 24-27:** Construtor escrito manualmente (sem Lombok), que injeta os dois repositórios.
 
-**Linha 44-50:** `@Transactional(readOnly = true) public FornecedorDTO buscarPorId(Long id) {`  
+**Linha 29-43:** `cadastrar`  
+- **Linha 29:** `@Transactional` — toda a operação roda em uma transação.
+- **Linha 31-33:** `if (fornecedorRepository.existsByCnpj(request.getCnpj()))` — Se já existe fornecedor com este CNPJ, lança `AlreadyExistsException("CNPJ já cadastrado")` (erro 409).
+- **Linha 35-39:** Cria um novo `Fornecedor` pelo construtor da entidade `new Fornecedor(nome, cnpj, telefone)`. O construtor deixa `ativo = true` (padrão da entidade).
+- **Linha 40-42:** Salva no banco e converte para DTO.
+
+**Linha 45-51:** `buscarPorId`  
 Busca o fornecedor pelo ID. Se não encontrar, lança `NotFoundIdException("Fornecedor não encontrado")` (erro 404). Converte para DTO e devolve. Inativos também são retornados por ID.
 
-**Linha 52-67:** `@Transactional(readOnly = true) public List<FornecedorDTO> listar(String ativo) {`  
-- **Linha 54:** `Boolean filtro = FiltroAtivo.interpretar(ativo);` — Interpreta o parâmetro `?ativo` (null = todos, true = apenas ativos, false = apenas inativos).
-- **Linha 56-63:** Se filtro for null, busca todos; se true, busca ativos; se false, busca inativos.
-- **Linha 64:** `fornecedores.sort(Comparator.comparing(Fornecedor::getId));` — Ordena por ID crescente (contrato: outros cadastros por ID crescente).
-- **Linha 66:** Converte a lista para DTOs e devolve.
+**Linha 53-68:** `listar`  
+- **Linha 55:** `Boolean filtro = FiltroAtivo.interpretar(ativo);` — Interpreta o parâmetro `?ativo` (ausente = apenas ativos; `todos` = `null`/sem filtro; true = apenas ativos; false = apenas inativos; valor inválido gera 400).
+- **Linha 58-64:** Se filtro for null, busca todos; se true, busca ativos; se false, busca inativos.
+- **Linha 65:** `fornecedores.sort(Comparator.comparing(Fornecedor::getId));` — Ordena por ID crescente (contrato: outros cadastros por ID crescente).
+- **Linha 67:** Converte a lista para DTOs e devolve.
 
-**Linha 69-87:** `@Transactional public FornecedorDTO atualizar(Long id, FornecedorRequest request) {`  
-- Busca o fornecedor pelo ID (404 se não existir).
-- **Linha 73-75:** Se o CNPJ mudou e já existe outro fornecedor com esse CNPJ, lança `AlreadyExistsException("CNPJ já cadastrado")` (409).
-- **Linha 76-78:** Se `ativo` for null, lança `ValidationException("O campo ativo é obrigatório")` (400).
-- **Linha 80-86:** Atualiza nome, CNPJ, telefone e ativo; salva; converte para DTO; devolve. Permite reativação (definindo `ativo = true`).
+**Linha 70-88:** `atualizar`  
+- **Linha 72-73:** Busca o fornecedor pelo ID (404 se não existir).
+- **Linha 74-76:** Se o CNPJ mudou e já existe outro fornecedor com esse CNPJ, lança `AlreadyExistsException("CNPJ já cadastrado")` (409).
+- **Linha 77-79:** Se `ativo` for null, lança `ValidationException("O campo ativo é obrigatório")` (400).
+- **Linha 81-87:** Atualiza nome, CNPJ, telefone e ativo; salva; converte para DTO; devolve. Se `request.getAtivo()` for true, reativa o fornecedor.
 
-**Linha 89-102:** `@Transactional public void excluirOuInativar(Long id) {`  
-- Busca o fornecedor pelo ID (404 se não existir).
-- **Linha 94:** `boolean temVinculos = insumoRepository.existsByFornecedorId(id);` — Verifica se existem insumos vinculados a este fornecedor.
-- **Linha 96-98:** Se há vínculos, inativa logicamente (`setAtivo(false)` e salva). Não exclui, para preservar o histórico dos insumos.
-- **Linha 99-101:** Se não há vínculos, exclui definitivamente (`delete`).
+**Linha 90-103:** `excluirOuInativar`  
+- **Linha 92-93:** Busca o fornecedor pelo ID (404 se não existir).
+- **Linha 95:** `boolean temVinculos = insumoRepository.existsByFornecedorId(id);` — Verifica se existem insumos vinculados a este fornecedor.
+- **Linha 97-99:** Se há vínculos, inativa logicamente (`setAtivo(false)` e salva). Não exclui, para preservar o histórico dos insumos.
+- **Linha 100-102:** Se não há vínculos, exclui definitivamente (`delete`).
 - Sempre responde 204 sem corpo (tratado no controller).
 
-**Linha 104-106:** `private FornecedorDTO toDTO(Fornecedor f) {`  
+**Linha 105-107:** `private FornecedorDTO toDTO(Fornecedor f) {`  
 Método privado que converte uma entidade `Fornecedor` em um `FornecedorDTO` (ID, nome, CNPJ, telefone, ativo).
 
-**Linha 107:** `}`  
+**Linha 108:** `}`  
 Fecha a classe.
 
 ---
