@@ -6,6 +6,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.MediaType;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -14,6 +15,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.time.OffsetDateTime;
 
 /**
  * Filtro JWT.
@@ -51,23 +54,11 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
                     if (usuario == null || !usuario.isAtivo()) {
                         // Usuario inativo nao pode acessar rotas protegidas nem com token valido.
-                        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                        response.setContentType("application/json");
-                        MensagemErroDTO erro = new MensagemErroDTO(
-                                401,
-                                "Autenticacao necessaria",
-                                java.time.OffsetDateTime.now().toString());
-                        response.getWriter().write(new com.fasterxml.jackson.databind.ObjectMapper()
-                                .writeValueAsString(erro));
+                        escreverErro(response);
                         return;
                     }
 
-                    UserDetails userDetails = org.springframework.security.core.userdetails.User
-                            .builder()
-                            .username(usuario.getLogin())
-                            .password("")
-                            .roles("USUARIO")
-                            .build();
+                    UserDetails userDetails = UserDetailsImpl.build(usuario);
 
                     UsernamePasswordAuthenticationToken auth =
                             new UsernamePasswordAuthenticationToken(
@@ -77,18 +68,23 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 }
             } catch (Exception e) {
                 // Token invalido ou expirado: resposta 401 com corpo padronizado.
-                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                response.setContentType("application/json");
-                MensagemErroDTO erro = new MensagemErroDTO(
-                        401,
-                        "Autenticacao necessaria",
-                        java.time.OffsetDateTime.now().toString());
-                response.getWriter().write(new com.fasterxml.jackson.databind.ObjectMapper()
-                        .writeValueAsString(erro));
+                escreverErro(response);
                 return;
             }
         }
 
         filterChain.doFilter(request, response);
+    }
+
+    private void escreverErro(HttpServletResponse response) throws IOException {
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        response.setCharacterEncoding(StandardCharsets.UTF_8.name());
+        MensagemErroDTO erro = new MensagemErroDTO(
+                401,
+                "Autenticação necessária",
+                OffsetDateTime.now().toString());
+        response.getWriter().write(new com.fasterxml.jackson.databind.ObjectMapper()
+                .writeValueAsString(erro));
     }
 }

@@ -45,6 +45,6 @@ public class AuthController {
         }
         final UserDetails userDetails = userDetailsService.loadUserByUsername(request.getLogin());
         final String jwt = jwtUtil.generateToken(userDetails);
-        return ResponseEntity.ok(new LoginResponse(jwt, "Bearer", 3600L));
+        return ResponseEntity.ok(new LoginResponse(jwt, "Bearer", jwtUtil.getExpirationSeconds()));
     }
 }

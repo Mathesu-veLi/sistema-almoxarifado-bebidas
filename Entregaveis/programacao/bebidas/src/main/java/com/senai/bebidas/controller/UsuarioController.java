@@ -3,14 +3,12 @@ package com.senai.bebidas.controller;
 import com.senai.bebidas.dto.UsuarioDTO;
 import com.senai.bebidas.dto.UsuarioRequest;
 import com.senai.bebidas.dto.UsuarioUpdateRequest;
-import com.senai.bebidas.exception.AuthenticationException;
-import com.senai.bebidas.exception.ValidationException;
-import com.senai.bebidas.security.JwtUtil;
+import com.senai.bebidas.security.UserDetailsImpl;
 import com.senai.bebidas.service.UsuarioService;
-import com.senai.bebidas.util.FiltroAtivo;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,11 +18,9 @@ import java.util.List;
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
-    private final JwtUtil jwtUtil;
 
-    public UsuarioController(UsuarioService usuarioService, JwtUtil jwtUtil) {
+    public UsuarioController(UsuarioService usuarioService) {
         this.usuarioService = usuarioService;
-        this.jwtUtil = jwtUtil;
     }
 
     @PostMapping
@@ -34,19 +30,13 @@ public class UsuarioController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<UsuarioDTO> me(@RequestHeader("Authorization") String authorization) {
-        if (authorization == null || !authorization.startsWith("Bearer ")) {
-            throw new AuthenticationException("Autenticação necessária");
-        }
-        String token = authorization.substring("Bearer ".length());
-        String login = jwtUtil.extractUsername(token);
-        UsuarioDTO dto = usuarioService.buscarPorLogin(login);
+    public ResponseEntity<UsuarioDTO> me(@AuthenticationPrincipal UserDetailsImpl usuario) {
+        UsuarioDTO dto = usuarioService.buscarPorId(usuario.getId());
         return ResponseEntity.ok(dto);
     }
 
     @GetMapping
     public ResponseEntity<List<UsuarioDTO>> listar(@RequestParam(required = false) String ativo) {
-        FiltroAtivo.interpretar(ativo);
         List<UsuarioDTO> lista = usuarioService.listar(ativo);
         return ResponseEntity.ok(lista);
     }

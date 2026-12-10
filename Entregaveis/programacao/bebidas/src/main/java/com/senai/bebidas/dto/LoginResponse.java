@@ -4,7 +4,7 @@ public class LoginResponse {
 
     private String token;
     private String tipo = "Bearer";
-    private Long expiraEm = 3600L;
+    private Long expiraEm;
 
     public LoginResponse() {
     }
