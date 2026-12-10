@@ -128,7 +128,7 @@ Leia primeiro:
 
 ## Correlações entre classes
 
-Em cada arquivo `.md` individual, na seção **"Relação com o contrato da API e regras de negócio"** ou no corpo da explicação, já estão citadas as classes com as quais aquela classe interage (ex: `UsuarioService` usa `UsuarioRepository` e `PasswordEncoder`; `MovimentacaoController` usa `JwtUtil` e `UsuarioService`). Você não precisa pular de um arquivo para outro para entender — as conexões já estão descritas ali.
+Em cada arquivo `.md` individual, na seção **"Relação com o contrato da API e regras de negócio"** ou no corpo da explicação, já estão citadas as classes com as quais aquela classe interage (ex: `UsuarioService` usa `UsuarioRepository` e `PasswordEncoder`; `MovimentacaoController` usa `MovimentacaoService` e `UserDetailsImpl`). Você não precisa pular de um arquivo para outro para entender — as conexões já estão descritas ali.
 
 ---
 
