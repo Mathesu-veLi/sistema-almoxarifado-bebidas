@@ -4,10 +4,7 @@ import com.senai.bebidas.dto.UsuarioDTO;
 import com.senai.bebidas.dto.UsuarioRequest;
 import com.senai.bebidas.dto.UsuarioUpdateRequest;
 import com.senai.bebidas.entity.Usuario;
-import com.senai.bebidas.exception.EntityNotFoundException;
 import com.senai.bebidas.exception.NotFoundIdException;
-import com.senai.bebidas.exception.BusinessException;
-import com.senai.bebidas.exception.ValidationException;
 import com.senai.bebidas.exception.AlreadyExistsException;
 import com.senai.bebidas.repository.UsuarioRepository;
 import com.senai.bebidas.util.FiltroAtivo;
@@ -15,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -60,11 +58,14 @@ public class UsuarioService {
     public List<UsuarioDTO> listar(String ativo) {
         Boolean filtro = FiltroAtivo.interpretar(ativo);
         List<Usuario> usuarios;
-        if (filtro == null || filtro) {
+        if (filtro == null) {
+            usuarios = usuarioRepository.findAll();
+        } else if (filtro) {
             usuarios = usuarioRepository.findByAtivoTrue();
         } else {
             usuarios = usuarioRepository.findByAtivoFalse();
         }
+        usuarios.sort(Comparator.comparing(Usuario::getId));
         return usuarios.stream().map(this::toDTO).toList();
     }
 

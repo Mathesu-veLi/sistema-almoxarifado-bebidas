@@ -3,9 +3,7 @@ package com.senai.bebidas.service;
 import com.senai.bebidas.dto.SetorDTO;
 import com.senai.bebidas.dto.SetorRequest;
 import com.senai.bebidas.entity.Setor;
-import com.senai.bebidas.exception.EntityNotFoundException;
 import com.senai.bebidas.exception.NotFoundIdException;
-import com.senai.bebidas.exception.BusinessException;
 import com.senai.bebidas.exception.ValidationException;
 import com.senai.bebidas.exception.AlreadyExistsException;
 import com.senai.bebidas.repository.MovimentacaoRepository;
@@ -49,7 +47,9 @@ public class SetorService {
     public List<SetorDTO> listar(String ativo) {
         Boolean filtro = FiltroAtivo.interpretar(ativo);
         List<Setor> setores;
-        if (filtro == null || filtro) {
+        if (filtro == null) {
+            setores = setorRepository.findAll();
+        } else if (filtro) {
             setores = setorRepository.findByAtivoTrue();
         } else {
             setores = setorRepository.findByAtivoFalse();
@@ -65,7 +65,8 @@ public class SetorService {
         if (request.getAtivo() == null) {
             throw new ValidationException("O campo ativo é obrigatório");
         }
-        if (!setor.getNome().equals(request.getNome()) && setorRepository.existsByNomeAndAtivoTrue(request.getNome())) {
+        if (request.getAtivo()
+                && setorRepository.existsByNomeAndAtivoTrueAndIdNot(request.getNome(), id)) {
             throw new AlreadyExistsException("Nome já cadastrado para um setor ativo");
         }
         setor.setNome(request.getNome());

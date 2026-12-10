@@ -3,9 +3,7 @@ package com.senai.bebidas.service;
 import com.senai.bebidas.dto.FornecedorDTO;
 import com.senai.bebidas.dto.FornecedorRequest;
 import com.senai.bebidas.entity.Fornecedor;
-import com.senai.bebidas.exception.EntityNotFoundException;
 import com.senai.bebidas.exception.NotFoundIdException;
-import com.senai.bebidas.exception.BusinessException;
 import com.senai.bebidas.exception.ValidationException;
 import com.senai.bebidas.exception.AlreadyExistsException;
 import com.senai.bebidas.repository.FornecedorRepository;
@@ -57,7 +55,9 @@ public class FornecedorService {
         Boolean filtro = FiltroAtivo.interpretar(ativo);
 
         List<Fornecedor> fornecedores;
-        if (filtro == null || filtro) {
+        if (filtro == null) {
+            fornecedores = fornecedorRepository.findAll();
+        } else if (filtro) {
             fornecedores = fornecedorRepository.findByAtivoTrue();
         } else {
             fornecedores = fornecedorRepository.findByAtivoFalse();
