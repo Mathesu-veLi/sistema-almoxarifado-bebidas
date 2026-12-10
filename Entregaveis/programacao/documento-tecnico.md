@@ -12,8 +12,8 @@ O front-end é externo e consome exatamente as URLs, métodos HTTP e formatos JS
 |--------|------------|--------|
 | Linguagem | Java | 21 |
 | Framework | Spring Boot | 4.2.0 |
-| Camada HTTP | Spring Web MVC | 4.2.0 |
-| Persistência | Spring Data JPA + Hibernate | 4.2.0 |
+| Camada HTTP | Spring Web MVC | via Spring Boot 4.2.0 |
+| Persistência | Spring Data JPA + Hibernate | Hibernate 7.4.x (via Spring Boot 4.2.0) |
 | Banco (desenvolvimento) | H2 | 2.5.252 |
 | Banco (produção/modelagem) | MySQL | 8.0.16+ |
 | Segurança | Spring Security + JWT | jjwt 0.12.3 |
@@ -25,13 +25,12 @@ O front-end é externo e consome exatamente as URLs, métodos HTTP e formatos JS
 
 ### Desenvolvimento
 - **H2 em memória:** `jdbc:h2:mem:bebidas_db`
-- **Porta:** 8085 (configurável via `server.port`)
-- **Scripts:** `Entregaveis/programacao/bebidas/src/main/resources/banco/schema-h2.sql` e `seed-h2.sql`
+- **Porta:** 8080 (configurável via `server.port`)
+- **Scripts:** `Entregaveis/programacao/bebidas/src/main/resources/banco/schema-h2.sql`
 - **Execução:** automática na inicialização via `spring.sql.init.mode=always`
 
 ### Produção (modelagem)
-- **MySQL 8.0.16+:** script em `Entregaveis/banco/schema.sql`
-- **Seed:** `Entregaveis/banco/seed.sql`
+- **MySQL 8.0.16+:** script em `Entregaveis/banco/schema.sql` (estrutura; sem script de carga)
 
 ### Tabelas
 `usuarios`, `setores`, `fornecedores`, `insumos`, `movimentacoes`
@@ -42,11 +41,11 @@ Arquivo: `Entregaveis/programacao/bebidas/src/main/resources/application.propert
 
 | Propriedade | Valor | Observação |
 |-------------|-------|------------|
-| `server.port` | 8085 | porta da aplicação |
+| `server.port` | 8080 | porta da aplicação |
 | `spring.datasource.url` | `jdbc:h2:mem:bebidas_db` | H2 em memória |
 | `spring.jpa.hibernate.ddl-auto` | none | esquema gerenciado manualmente |
-| `spring.sql.init.mode` | always | carrega schema e seed na inicialização |
-| `app.jwt.secret` | `${APP_JWT_SECRET:<default>}` | chave Base64 (mínimo 32 bytes); definir `APP_JWT_SECRET` em produção |
+| `spring.sql.init.mode` | always | carrega o schema na inicialização (sem seed; banco inicia vazio) |
+| `app.jwt.secret` | `${APP_JWT_SECRET}` | chave Base64 (mínimo 32 bytes) lida da variável de ambiente; **sem valor padrão** — a aplicação não inicia sem ela |
 | `app.jwt.expiration` | 3600000 | 3600 segundos (1 hora) |
 | `spring.jackson.time-zone` | America/Sao_Paulo | fuso horário para serialização |
 | `spring.jpa.properties.hibernate.jdbc.time_zone` | America/Sao_Paulo | fuso do banco |
@@ -123,10 +122,10 @@ cd Entregaveis/programacao/bebidas
 ./mvnw spring-boot:run
 ```
 
-A API sobe na porta 8085 com H2 em memória e seed carregado automaticamente.
+A API sobe na porta 8080 com H2 em memória e banco vazio (sem seed).
 
 ## 11. Testes
 
 - **Testes manuais:** via collection Postman (26 operações).
-- **Relatório de testes:** `Entregaveis/relatorio-testes.md` (CT01 a CT22).
-- **Demonstração prática:** `Entregaveis/demonstracao-pratica.md`.
+- **Relatório de testes:** `Entregaveis/programacao/relatorio-testes.md` (CT01 a CT22).
+- **Demonstração prática:** `Entregaveis/programacao/demonstracao-pratica.md`.

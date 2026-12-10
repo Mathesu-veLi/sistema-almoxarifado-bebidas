@@ -9,14 +9,11 @@
 ### Passos
 1. Acesse a pasta: `cd Entregaveis/programacao/bebidas`
 2. Execute: `./mvnw spring-boot:run`
-3. A API sobe na porta 8085 (H2 em memória, banco e seed carregados automaticamente)
+3. A API sobe na porta 8080 (H2 em memória, banco vazio — sem seed)
 4. Importe a collection Postman: `Entregaveis/programacao/bebidas/AlmoxarifadoBebidas.postman_collection.json`
 
-### Usuários de teste (seed)
-| Login | Senha | Papel |
-|-------|-------|-------|
-| admin | admin123 | administrador |
-| operador | operador123 | operador de almoxarifado |
+### Cadastro inicial
+Não há usuários pré-cadastrados. O primeiro passo do fluxo abaixo cria `joao.silva` via `POST /api/usuarios` e obtém o token pelo login.
 
 ## 2. Fluxo de demonstração (passo a passo)
 
@@ -91,6 +88,6 @@ Tentar SAIDA maior que o saldo disponível → HTTP 409, sem efeitos parciais.
 ## 5. Evidências
 
 - **Collection Postman:** `Entregaveis/programacao/bebidas/AlmoxarifadoBebidas.postman_collection.json` (todas as 26 operações)
-- **Relatório de testes:** `Entregaveis/relatorio-testes.md` (CT01 a CT22, com resultado esperado, observado e evidência)
-- **Documento técnico:** `Entregaveis/documento-tecnico.md` (tecnologias, banco, configurações, arquitetura, endpoints, regras de negócio)
+- **Relatório de testes:** `Entregaveis/programacao/relatorio-testes.md` (CT01 a CT22, com resultado esperado, observado e evidência)
+- **Documento técnico:** `Entregaveis/programacao/documento-tecnico.md` (tecnologias, banco, configurações, arquitetura, endpoints, regras de negócio)
 - **Logs do servidor:** respostas HTTP 200/201/409/400/401 conforme contrato
