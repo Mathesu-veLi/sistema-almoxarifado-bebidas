@@ -4,16 +4,14 @@ import com.senai.bebidas.dto.InsumoDTO;
 import com.senai.bebidas.dto.InsumoRequest;
 import com.senai.bebidas.entity.Fornecedor;
 import com.senai.bebidas.entity.Insumo;
-import com.senai.bebidas.exception.EntityNotFoundException;
 import com.senai.bebidas.exception.NotFoundIdException;
-import com.senai.bebidas.exception.BusinessException;
 import com.senai.bebidas.exception.ValidationException;
+import com.senai.bebidas.exception.BusinessException;
 import com.senai.bebidas.exception.EntidadeInativaException;
 import com.senai.bebidas.repository.FornecedorRepository;
 import com.senai.bebidas.repository.InsumoRepository;
 import com.senai.bebidas.repository.MovimentacaoRepository;
 import com.senai.bebidas.util.FiltroAtivo;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -66,12 +64,7 @@ public class InsumoService {
     public List<InsumoDTO> listar(String nome, String ativo) {
         Boolean filtro = FiltroAtivo.interpretar(ativo);
 
-        List<Insumo> lista;
-        if (filtro == null || filtro) {
-            lista = insumoRepository.findByNomeAndAtivo(nome, true);
-        } else {
-            lista = insumoRepository.findByNomeAndAtivo(nome, false);
-        }
+        List<Insumo> lista = insumoRepository.findByNomeAndAtivo(nome, filtro);
 
         return lista.stream().map(this::toDTO).toList();
     }
@@ -81,8 +74,9 @@ public class InsumoService {
         Insumo insumo = insumoRepository.findById(id)
                 .orElseThrow(() -> new NotFoundIdException("Insumo não encontrado"));
 
-        if (!insumo.getUnidadeMedida().name().equals(request.getUnidadeMedida())) {
-            throw new BusinessException("A unidadeMedida é imutável e não pode ser alterada");
+        boolean unidadeAlterada = !insumo.getUnidadeMedida().name().equals(request.getUnidadeMedida());
+        if (unidadeAlterada && movimentacaoRepository.existsByInsumoId(id)) {
+            throw new BusinessException("A unidadeMedida é imutável após existir movimentação");
         }
         
         if (request.getFornecedorId() != null && !request.getFornecedorId().equals(insumo.getFornecedor().getId())) {
@@ -97,6 +91,9 @@ public class InsumoService {
         insumo.setNome(request.getNome());
 
         validarEscala(request.getUnidadeMedida(), request.getEstoqueMinimo());
+        if (unidadeAlterada) {
+            insumo.setUnidadeMedida(Insumo.UnidadeMedida.valueOf(request.getUnidadeMedida()));
+        }
         insumo.setEstoqueMinimo(request.getEstoqueMinimo());
         if (request.getAtivo() == null) {
             throw new ValidationException("O campo ativo é obrigatório");
@@ -127,10 +124,10 @@ public class InsumoService {
         if (estoqueMinimo != null) {
             int scale = estoqueMinimo.stripTrailingZeros().scale();
             if (scale > 3) {
-                throw new BusinessException("O estoqueMinimo não pode ter mais de 3 casas decimais");
+                throw new ValidationException("O estoqueMinimo não pode ter mais de 3 casas decimais");
             }
             if ("UN".equals(unidadeMedida) && scale > 0) {
-                throw new BusinessException("Insumo UN não aceita valores fracionários no estoqueMinimo");
+                throw new ValidationException("Insumo UN não aceita valores fracionários no estoqueMinimo");
             }
         }
     }
