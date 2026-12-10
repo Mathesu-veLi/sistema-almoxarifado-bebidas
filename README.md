@@ -39,7 +39,7 @@ O roadmap organiza a leitura em ciclos:
 5. **Ciclo do Insumo** — `Insumo`, `InsumoDTO`, `InsumoRequest`, `InsumoRepository`, `InsumoService`, `InsumoController`.
 6. **Ciclo da Movimentação (estoque)** — `Movimentacao`, `MovimentacaoDTO`, `MovimentacaoRequest`, `MovimentacaoRepository`, `MovimentacaoService`, `MovimentacaoController`.
 7. **Ciclo do Alerta de Estoque** — `AlertaDTO`, `AlertaService`, `AlertaController`.
-8. **Erros e exceções** — `MensagemErroDTO`, `ValidationException`, `BusinessException`, `AlreadyExistsException`, `EntidadeDuplicadaException`, `EntidadeInativaException`, `EstoqueInsuficienteException`, `NotFoundIdException`, `EntityNotFoundException`, `GlobalExceptionHandler`.
+8. **Erros e exceções** — `MensagemErroDTO`, `ValidationException`, `BusinessException`, `AlreadyExistsException`, `EntidadeInativaException`, `EstoqueInsuficienteException`, `NotFoundIdException`, `GlobalExceptionHandler`.
 9. **Segurança JWT** — `JwtUtil`, `JwtAuthFilter`, `RestAuthenticationEntryPoint`, `UserDetailsImpl`, `UserDetailsServiceImpl`.
 10. **Utilitário e teste** — `FiltroAtivo`, `BebidasApplicationTests`.
 
@@ -53,21 +53,21 @@ A numeração abaixo é a **ordem de execução**, usada nos documentos de entre
 |---|---|---|
 | 1 | Documento de regras de negócio (RN-01 a RN-16) | adicional |
 | 2 | Documento de requisitos funcionais (um RF por operação, 26 no total) | adicional |
-| 3 | Documento de requisitos não funcionais + matriz de rastreabilidade | adicional |
+| 3 | Documento de requisitos não funcionais | adicional |
 | 4 | Diagrama de casos de uso | adicional |
 | 5 | Documento de casos de uso (descrição textual de cada elipse) | adicional |
 | 6 | Diagrama de banco de dados (MySQL) | adicional |
 | 7 | Diagrama de classes (UML) | adicional |
 | 8 | `schema.sql` — script de estrutura | item 2 |
-| 9 | `seed.sql` — dados de demonstração | item 2 |
+| 9 | Dados de demonstração criados via API (sem script de seed) | item 2 |
 | 10 | Código-fonte completo do Spring Boot | item 1 |
 | 11 | Coleção Postman com as 26 operações | item 3 |
-| 12 | Pasta de documentos de explicação (schema, seed e uma por classe do código) | adicional |
+| 12 | Pasta de documentos de explicação (schema e uma por classe do código) | adicional |
 | 13 | Relatório curto de testes (CT01 a CT22) | item 4 |
 | 14 | Documento técnico | item 5 |
 | 15 | Demonstração prática | item 6 |
 
-No repositório, as entregas ficam em `Entregaveis/`, separadas por matéria: `banco/`, `modelagem/` (Modelagem de Sistemas) e a pasta de Programação de Aplicativos.
+No repositório, as entregas ficam em `Entregaveis/`, separadas por matéria: `banco/`, `Modelagem/` (Modelagem de Sistemas) e `programacao/` (Programação de Aplicativos).
 
 ## Regras de negócio que não podem falhar (RN-01 a RN-16)
 
@@ -146,7 +146,7 @@ Nunca devolva stack trace ou detalhes internos ao cliente.
 | Produtividade | Java nativo (getters, setters e construtores escritos manualmente) nas entidades, DTOs e classes de domínio |
 | Verificação | Postman ou ferramenta equivalente; evidências de testes |
 
-Ferramentas sugeridas: **IntelliJ IDEA** (ou outra IDE Java), **MySQL** (ou o banco relacional definido na disciplina de Modelagem), **Maven** e **Postman**.
+Ferramentas sugeridas: **IntelliJ IDEA** (ou outra IDE Java), **H2** (banco da execução local) ou **MySQL** (schema de modelagem), **Maven** e **Postman**.
 
 ## Arquitetura esperada
 
